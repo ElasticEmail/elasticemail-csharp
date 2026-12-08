@@ -58,7 +58,7 @@ namespace ElasticEmail.Model
         /// <param name="result">result.</param>
         /// <param name="predictedScore">Predicted score.</param>
         /// <param name="predictedStatus">predictedStatus.</param>
-        public EmailValidationResult(string account = default(string), string domain = default(string), string email = default(string), string suggestedSpelling = default(string), bool disposable = default(bool), bool role = default(bool), string reason = default(string), DateTime dateAdded = default(DateTime), EmailValidationStatus? result = default(EmailValidationStatus?), decimal predictedScore = default(decimal), EmailPredictedValidationStatus? predictedStatus = default(EmailPredictedValidationStatus?))
+        public EmailValidationResult(string account = default, string domain = default, string email = default, string suggestedSpelling = default, bool disposable = default, bool role = default, string reason = default, DateTime dateAdded = default, EmailValidationStatus? result = default, decimal predictedScore = default, EmailPredictedValidationStatus? predictedStatus = default)
         {
             this.Account = account;
             this.Domain = domain;
@@ -176,7 +176,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

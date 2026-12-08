@@ -44,7 +44,7 @@ namespace ElasticEmail.Model
         /// <param name="name">Display name of the file (required).</param>
         /// <param name="contentType">MIME content type.</param>
         /// <param name="size">Size of the attachement in B.</param>
-        public MessageAttachment(byte[] binaryContent = default(byte[]), string name = default(string), string contentType = default(string), int size = default(int))
+        public MessageAttachment(byte[] binaryContent = default, string name = default, string contentType = default, int size = default)
         {
             // to ensure "binaryContent" is required (not null)
             if (binaryContent == null)
@@ -120,7 +120,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

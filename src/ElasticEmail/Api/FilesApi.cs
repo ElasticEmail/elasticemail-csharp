@@ -107,7 +107,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;FileInfo&gt;</returns>
-        List<FileInfo> FilesGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<FileInfo> FilesGet(int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// List Files
@@ -120,7 +120,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;FileInfo&gt;</returns>
-        ApiResponse<List<FileInfo>> FilesGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<FileInfo>> FilesGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Upload File
         /// </summary>
@@ -132,7 +132,7 @@ namespace ElasticEmail.Api
         /// <param name="expiresAfterDays">After how many days should the file be deleted. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>FileInfo</returns>
-        FileInfo FilesPost(FilePayload filePayload, int? expiresAfterDays = default(int?), int operationIndex = 0);
+        FileInfo FilesPost(FilePayload filePayload, int? expiresAfterDays = default, int operationIndex = 0);
 
         /// <summary>
         /// Upload File
@@ -145,7 +145,7 @@ namespace ElasticEmail.Api
         /// <param name="expiresAfterDays">After how many days should the file be deleted. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of FileInfo</returns>
-        ApiResponse<FileInfo> FilesPostWithHttpInfo(FilePayload filePayload, int? expiresAfterDays = default(int?), int operationIndex = 0);
+        ApiResponse<FileInfo> FilesPostWithHttpInfo(FilePayload filePayload, int? expiresAfterDays = default, int operationIndex = 0);
         #endregion Synchronous Operations
     }
 
@@ -166,7 +166,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task FilesByNameDeleteAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task FilesByNameDeleteAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete File
@@ -179,7 +179,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> FilesByNameDeleteWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> FilesByNameDeleteWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Download File
         /// </summary>
@@ -191,7 +191,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of System.IO.Stream</returns>
-        System.Threading.Tasks.Task<System.IO.Stream> FilesByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<System.IO.Stream> FilesByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Download File
@@ -204,7 +204,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (System.IO.Stream)</returns>
-        System.Threading.Tasks.Task<ApiResponse<System.IO.Stream>> FilesByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<System.IO.Stream>> FilesByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load File Details
         /// </summary>
@@ -216,7 +216,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of FileInfo</returns>
-        System.Threading.Tasks.Task<FileInfo> FilesByNameInfoGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<FileInfo> FilesByNameInfoGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load File Details
@@ -229,7 +229,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FileInfo)</returns>
-        System.Threading.Tasks.Task<ApiResponse<FileInfo>> FilesByNameInfoGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<FileInfo>> FilesByNameInfoGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Files
         /// </summary>
@@ -242,7 +242,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;FileInfo&gt;</returns>
-        System.Threading.Tasks.Task<List<FileInfo>> FilesGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<FileInfo>> FilesGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Files
@@ -256,7 +256,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;FileInfo&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<FileInfo>>> FilesGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<FileInfo>>> FilesGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Upload File
         /// </summary>
@@ -269,7 +269,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of FileInfo</returns>
-        System.Threading.Tasks.Task<FileInfo> FilesPostAsync(FilePayload filePayload, int? expiresAfterDays = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<FileInfo> FilesPostAsync(FilePayload filePayload, int? expiresAfterDays = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Upload File
@@ -283,7 +283,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FileInfo)</returns>
-        System.Threading.Tasks.Task<ApiResponse<FileInfo>> FilesPostWithHttpInfoAsync(FilePayload filePayload, int? expiresAfterDays = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<FileInfo>> FilesPostWithHttpInfoAsync(FilePayload filePayload, int? expiresAfterDays = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -486,7 +486,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task FilesByNameDeleteAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task FilesByNameDeleteAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await FilesByNameDeleteWithHttpInfoAsync(name, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -499,7 +499,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> FilesByNameDeleteWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> FilesByNameDeleteWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -639,7 +639,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of System.IO.Stream</returns>
-        public async System.Threading.Tasks.Task<System.IO.Stream> FilesByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<System.IO.Stream> FilesByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<System.IO.Stream> localVarResponse = await FilesByNameGetWithHttpInfoAsync(name, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -653,7 +653,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (System.IO.Stream)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<System.IO.Stream>> FilesByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<System.IO.Stream>> FilesByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -794,7 +794,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of FileInfo</returns>
-        public async System.Threading.Tasks.Task<FileInfo> FilesByNameInfoGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<FileInfo> FilesByNameInfoGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<FileInfo> localVarResponse = await FilesByNameInfoGetWithHttpInfoAsync(name, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -808,7 +808,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FileInfo)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<FileInfo>> FilesByNameInfoGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<FileInfo>> FilesByNameInfoGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -873,7 +873,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;FileInfo&gt;</returns>
-        public List<FileInfo> FilesGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<FileInfo> FilesGet(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<FileInfo>> localVarResponse = FilesGetWithHttpInfo(limit, offset);
             return localVarResponse.Data;
@@ -887,7 +887,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;FileInfo&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<FileInfo>> FilesGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<FileInfo>> FilesGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -953,7 +953,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;FileInfo&gt;</returns>
-        public async System.Threading.Tasks.Task<List<FileInfo>> FilesGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<FileInfo>> FilesGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<FileInfo>> localVarResponse = await FilesGetWithHttpInfoAsync(limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -968,7 +968,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;FileInfo&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<FileInfo>>> FilesGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<FileInfo>>> FilesGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1034,7 +1034,7 @@ namespace ElasticEmail.Api
         /// <param name="expiresAfterDays">After how many days should the file be deleted. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>FileInfo</returns>
-        public FileInfo FilesPost(FilePayload filePayload, int? expiresAfterDays = default(int?), int operationIndex = 0)
+        public FileInfo FilesPost(FilePayload filePayload, int? expiresAfterDays = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<FileInfo> localVarResponse = FilesPostWithHttpInfo(filePayload, expiresAfterDays);
             return localVarResponse.Data;
@@ -1048,7 +1048,7 @@ namespace ElasticEmail.Api
         /// <param name="expiresAfterDays">After how many days should the file be deleted. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of FileInfo</returns>
-        public ElasticEmail.Client.ApiResponse<FileInfo> FilesPostWithHttpInfo(FilePayload filePayload, int? expiresAfterDays = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<FileInfo> FilesPostWithHttpInfo(FilePayload filePayload, int? expiresAfterDays = default, int operationIndex = 0)
         {
             // verify the required parameter 'filePayload' is set
             if (filePayload == null)
@@ -1118,7 +1118,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of FileInfo</returns>
-        public async System.Threading.Tasks.Task<FileInfo> FilesPostAsync(FilePayload filePayload, int? expiresAfterDays = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<FileInfo> FilesPostAsync(FilePayload filePayload, int? expiresAfterDays = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<FileInfo> localVarResponse = await FilesPostWithHttpInfoAsync(filePayload, expiresAfterDays, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1133,7 +1133,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FileInfo)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<FileInfo>> FilesPostWithHttpInfoAsync(FilePayload filePayload, int? expiresAfterDays = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<FileInfo>> FilesPostWithHttpInfoAsync(FilePayload filePayload, int? expiresAfterDays = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'filePayload' is set
             if (filePayload == null)

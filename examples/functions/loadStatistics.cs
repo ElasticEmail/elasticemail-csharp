@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.4.0
+#:package ElasticEmail@4.5.0
 
 // Loads delivery statistics for your account for the last 30 days.
 // Required API key access level: ViewReports

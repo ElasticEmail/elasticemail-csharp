@@ -50,7 +50,7 @@ namespace ElasticEmail.Model
         /// <param name="reputation">Numeric reputation.</param>
         /// <param name="status">status.</param>
         /// <param name="contactsCount">How many contacts this SubAccount has stored.</param>
-        public SubAccountInfo(string publicAccountID = default(string), string email = default(string), SubaccountSettingsInfo settings = default(SubaccountSettingsInfo), DateTime lastActivity = default(DateTime), int emailCredits = default(int), long totalEmailsSent = default(long), double reputation = default(double), AccountStatusEnum? status = default(AccountStatusEnum?), int contactsCount = default(int))
+        public SubAccountInfo(string publicAccountID = default, string email = default, SubaccountSettingsInfo settings = default, DateTime lastActivity = default, int emailCredits = default, long totalEmailsSent = default, double reputation = default, AccountStatusEnum? status = default, int contactsCount = default)
         {
             this.PublicAccountID = publicAccountID;
             this.Email = email;
@@ -168,7 +168,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

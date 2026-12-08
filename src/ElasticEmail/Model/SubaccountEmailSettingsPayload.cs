@@ -42,7 +42,7 @@ namespace ElasticEmail.Model
         /// <param name="enablePrivateIPPurchase">Can the SubAccount purchase Private IP for themselves.</param>
         /// <param name="poolName">Name of your custom IP Pool to be used in the sending process.</param>
         /// <param name="validSenderDomainOnly">validSenderDomainOnly.</param>
-        public SubaccountEmailSettingsPayload(bool requiresEmailCredits = default(bool), int emailSizeLimit = default(int), int dailySendLimit = default(int), int maxContacts = default(int), bool enablePrivateIPPurchase = default(bool), string poolName = default(string), bool? validSenderDomainOnly = default(bool?))
+        public SubaccountEmailSettingsPayload(bool requiresEmailCredits = default, int emailSizeLimit = default, int dailySendLimit = default, int maxContacts = default, bool enablePrivateIPPurchase = default, string poolName = default, bool? validSenderDomainOnly = default)
         {
             this.RequiresEmailCredits = requiresEmailCredits;
             this.EmailSizeLimit = emailSizeLimit;
@@ -146,7 +146,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

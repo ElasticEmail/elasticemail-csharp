@@ -45,7 +45,7 @@ namespace ElasticEmail.Model
         /// <param name="expires">Date this ApiKey expires..</param>
         /// <param name="restrictAccessToIPRange">Which IPs can use this ApiKey.</param>
         /// <param name="subaccount">Email of the subaccount for which this ApiKey should be created.</param>
-        public ApiKeyPayload(string name = default(string), List<AccessLevel> accessLevel = default(List<AccessLevel>), DateTime? expires = default(DateTime?), List<string> restrictAccessToIPRange = default(List<string>), string subaccount = default(string))
+        public ApiKeyPayload(string name = default, List<AccessLevel> accessLevel = default, DateTime? expires = default, List<string> restrictAccessToIPRange = default, string subaccount = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -130,7 +130,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

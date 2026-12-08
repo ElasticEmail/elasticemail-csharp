@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.4.0
+#:package ElasticEmail@4.5.0
 
 // Uploads contacts from files/contacts.csv into the list "example list".
 // Run it from the examples/functions folder so the relative path resolves.

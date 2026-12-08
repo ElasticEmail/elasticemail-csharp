@@ -44,7 +44,7 @@ namespace ElasticEmail.Model
         /// <param name="consentIP">IP address of consent to send this contact(s) your email. If not provided your current public IP address is used for consent..</param>
         /// <param name="consentDate">Date of consent to send this contact(s) your email. If not provided current date is used for consent..</param>
         /// <param name="consentTracking">consentTracking.</param>
-        public ConsentData(string consentIP = default(string), DateTime? consentDate = default(DateTime?), ConsentTracking? consentTracking = default(ConsentTracking?))
+        public ConsentData(string consentIP = default, DateTime? consentDate = default, ConsentTracking? consentTracking = default)
         {
             this.ConsentIP = consentIP;
             this.ConsentDate = consentDate;
@@ -97,7 +97,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

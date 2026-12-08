@@ -43,7 +43,7 @@ namespace ElasticEmail.Model
         /// <param name="listName">Name of your list. (required).</param>
         /// <param name="allowUnsubscribe">True: Allow unsubscribing from this list. Otherwise, false.</param>
         /// <param name="emails">Comma delimited list of existing contact emails that should be added to this list. Leave empty for all contacts.</param>
-        public ListPayload(string listName = default(string), bool allowUnsubscribe = default(bool), List<string> emails = default(List<string>))
+        public ListPayload(string listName = default, bool allowUnsubscribe = default, List<string> emails = default)
         {
             // to ensure "listName" is required (not null)
             if (listName == null)
@@ -114,7 +114,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

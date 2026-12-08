@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.4.0
+#:package ElasticEmail@4.5.0
 
 // Loads the details of the list "Best contacts".
 // Required API key access level: ViewContacts

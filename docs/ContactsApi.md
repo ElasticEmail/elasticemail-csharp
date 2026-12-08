@@ -722,7 +722,7 @@ namespace Example
             var apiInstance = new ContactsApi(config);
             var listName = "listName_example";  // string | Name of an existing list to add these contacts to (optional) 
             var encodingName = "encodingName_example";  // string | In what encoding the file is uploaded (optional) 
-            var fileUrl = "fileUrl_example";  // string | Optional url of csv to import (optional) 
+            var fileUrl = "fileUrl_example";  // string | Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional) 
             var file = new System.IO.MemoryStream(System.IO.File.ReadAllBytes("/path/to/file.txt"));  // System.IO.Stream |  (optional) 
 
             try
@@ -764,7 +764,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **listName** | **string** | Name of an existing list to add these contacts to | [optional]  |
 | **encodingName** | **string** | In what encoding the file is uploaded | [optional]  |
-| **fileUrl** | **string** | Optional url of csv to import | [optional]  |
+| **fileUrl** | **string** | Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. | [optional]  |
 | **file** | **System.IO.Stream****System.IO.Stream** |  | [optional]  |
 
 ### Return type

@@ -37,7 +37,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="transactionID">ID number of transaction.</param>
         /// <param name="messageID">Unique identifier for this email..</param>
-        public EmailSend(string transactionID = default(string), string messageID = default(string))
+        public EmailSend(string transactionID = default, string messageID = default)
         {
             this.TransactionID = transactionID;
             this.MessageID = messageID;
@@ -91,7 +91,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

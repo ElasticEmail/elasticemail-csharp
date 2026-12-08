@@ -42,7 +42,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="name">Segment name (required).</param>
         /// <param name="rule">SQL-like rule to determine which Contacts belong to this Segment. Help for building a segment rule can be found here: https://help.elasticemail.com/en/articles/5162182-segment-rules (required).</param>
-        public SegmentPayload(string name = default(string), string rule = default(string))
+        public SegmentPayload(string name = default, string rule = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -100,7 +100,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

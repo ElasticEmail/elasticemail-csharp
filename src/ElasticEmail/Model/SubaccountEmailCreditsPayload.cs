@@ -42,7 +42,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="credits">Positive or negative value; this will be added or subtracted from Subaccount&#39;s current email Credits pool. (required).</param>
         /// <param name="notes">Note to append to this credits change, for history..</param>
-        public SubaccountEmailCreditsPayload(int credits = default(int), string notes = default(string))
+        public SubaccountEmailCreditsPayload(int credits = default, string notes = default)
         {
             this.Credits = credits;
             this.Notes = notes;
@@ -90,7 +90,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -50,7 +50,7 @@ namespace ElasticEmail.Model
         /// <param name="subject">Default subject of email..</param>
         /// <param name="body">Email content of this template.</param>
         /// <param name="templateScope">templateScope.</param>
-        public TemplatePayload(string name = default(string), string subject = default(string), List<BodyPart> body = default(List<BodyPart>), TemplateScope? templateScope = default(TemplateScope?))
+        public TemplatePayload(string name = default, string subject = default, List<BodyPart> body = default, TemplateScope? templateScope = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -117,7 +117,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

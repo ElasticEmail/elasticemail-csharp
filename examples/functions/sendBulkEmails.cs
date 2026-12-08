@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.4.0
+#:package ElasticEmail@4.5.0
 
 // Sends one bulk email job; each recipient gets its own {name} merge field.
 // Passes an Idempotency-Key so a retry can't send the job twice.

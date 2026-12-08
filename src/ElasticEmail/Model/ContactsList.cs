@@ -39,7 +39,7 @@ namespace ElasticEmail.Model
         /// <param name="publicListID">ID code of list. Please note that this is different from the listid field..</param>
         /// <param name="dateAdded">Date of creation in YYYY-MM-DDThh:ii:ss format.</param>
         /// <param name="allowUnsubscribe">True: Allow unsubscribing from this list. Otherwise, false.</param>
-        public ContactsList(string listName = default(string), string publicListID = default(string), DateTime dateAdded = default(DateTime), bool allowUnsubscribe = default(bool))
+        public ContactsList(string listName = default, string publicListID = default, DateTime dateAdded = default, bool allowUnsubscribe = default)
         {
             this.ListName = listName;
             this.PublicListID = publicListID;
@@ -114,7 +114,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -59,7 +59,7 @@ namespace ElasticEmail.Model
         /// <param name="dateUpdated">Last change date.</param>
         /// <param name="statusChangeDate">Date of last status change..</param>
         /// <param name="activity">activity.</param>
-        public Contact(string email = default(string), ContactStatus? status = default(ContactStatus?), string firstName = default(string), string lastName = default(string), Dictionary<string, string> customFields = default(Dictionary<string, string>), ConsentData consent = default(ConsentData), ContactSource? source = default(ContactSource?), string sourceInfo = default(string), DateTime dateAdded = default(DateTime), DateTime? dateUpdated = default(DateTime?), DateTime? statusChangeDate = default(DateTime?), ContactActivity activity = default(ContactActivity))
+        public Contact(string email = default, ContactStatus? status = default, string firstName = default, string lastName = default, Dictionary<string, string> customFields = default, ConsentData consent = default, ContactSource? source = default, string sourceInfo = default, DateTime dateAdded = default, DateTime? dateUpdated = default, DateTime? statusChangeDate = default, ContactActivity activity = default)
         {
             this.Email = email;
             this.Status = status;
@@ -110,7 +110,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <value>A key-value collection of custom contact fields which can be used in the system.</value>
         /*
-        <example>{&quot;city&quot;:&quot;New York&quot;,&quot;age&quot;:&quot;34&quot;}</example>
+        <example>{&quot;age&quot;:&quot;34&quot;,&quot;city&quot;:&quot;New York&quot;}</example>
         */
         [DataMember(Name = "CustomFields", EmitDefaultValue = false)]
         public Dictionary<string, string> CustomFields { get; set; }
@@ -192,7 +192,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

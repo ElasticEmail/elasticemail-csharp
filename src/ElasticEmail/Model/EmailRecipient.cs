@@ -42,7 +42,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="email">Proper email address. (required).</param>
         /// <param name="fields">A key-value collection of merge fields which can be used in e-mail body..</param>
-        public EmailRecipient(string email = default(string), Dictionary<string, string> fields = default(Dictionary<string, string>))
+        public EmailRecipient(string email = default, Dictionary<string, string> fields = default)
         {
             // to ensure "email" is required (not null)
             if (email == null)
@@ -68,7 +68,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <value>A key-value collection of merge fields which can be used in e-mail body.</value>
         /*
-        <example>{&quot;city&quot;:&quot;New York&quot;,&quot;age&quot;:&quot;34&quot;}</example>
+        <example>{&quot;age&quot;:&quot;34&quot;,&quot;city&quot;:&quot;New York&quot;}</example>
         */
         [DataMember(Name = "Fields", EmitDefaultValue = false)]
         public Dictionary<string, string> Fields { get; set; }
@@ -101,7 +101,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -132,7 +132,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Webhook&gt;</returns>
-        List<Webhook> WebhookGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<Webhook> WebhookGet(int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Webhooks
@@ -145,7 +145,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Webhook&gt;</returns>
-        ApiResponse<List<Webhook>> WebhookGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<Webhook>> WebhookGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Add Webhook
         /// </summary>
@@ -189,7 +189,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task WebhookByPublicidDeleteAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task WebhookByPublicidDeleteAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete Webhook
@@ -202,7 +202,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> WebhookByPublicidDeleteWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> WebhookByPublicidDeleteWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Webhook
         /// </summary>
@@ -214,7 +214,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Webhook</returns>
-        System.Threading.Tasks.Task<Webhook> WebhookByPublicidGetAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Webhook> WebhookByPublicidGetAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Webhook
@@ -227,7 +227,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Webhook)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Webhook>> WebhookByPublicidGetWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Webhook>> WebhookByPublicidGetWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Webhook
         /// </summary>
@@ -240,7 +240,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Webhook</returns>
-        System.Threading.Tasks.Task<Webhook> WebhookByPublicidPutAsync(string publicid, WebhookUpdatePayload webhookUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Webhook> WebhookByPublicidPutAsync(string publicid, WebhookUpdatePayload webhookUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Webhook
@@ -254,7 +254,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Webhook)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Webhook>> WebhookByPublicidPutWithHttpInfoAsync(string publicid, WebhookUpdatePayload webhookUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Webhook>> WebhookByPublicidPutWithHttpInfoAsync(string publicid, WebhookUpdatePayload webhookUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Rotate Webhook Secret
         /// </summary>
@@ -266,7 +266,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Webhook</returns>
-        System.Threading.Tasks.Task<Webhook> WebhookByPublicidSecretRotatePostAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Webhook> WebhookByPublicidSecretRotatePostAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Rotate Webhook Secret
@@ -279,7 +279,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Webhook)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Webhook>> WebhookByPublicidSecretRotatePostWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Webhook>> WebhookByPublicidSecretRotatePostWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Webhooks
         /// </summary>
@@ -292,7 +292,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Webhook&gt;</returns>
-        System.Threading.Tasks.Task<List<Webhook>> WebhookGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Webhook>> WebhookGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Webhooks
@@ -306,7 +306,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Webhook&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Webhook>>> WebhookGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Webhook>>> WebhookGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Webhook
         /// </summary>
@@ -318,7 +318,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Webhook</returns>
-        System.Threading.Tasks.Task<Webhook> WebhookPostAsync(WebhookCreatePayload webhookCreatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Webhook> WebhookPostAsync(WebhookCreatePayload webhookCreatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Webhook
@@ -331,7 +331,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Webhook)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Webhook>> WebhookPostWithHttpInfoAsync(WebhookCreatePayload webhookCreatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Webhook>> WebhookPostWithHttpInfoAsync(WebhookCreatePayload webhookCreatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -534,7 +534,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task WebhookByPublicidDeleteAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task WebhookByPublicidDeleteAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await WebhookByPublicidDeleteWithHttpInfoAsync(publicid, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -547,7 +547,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> WebhookByPublicidDeleteWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> WebhookByPublicidDeleteWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'publicid' is set
             if (publicid == null)
@@ -687,7 +687,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Webhook</returns>
-        public async System.Threading.Tasks.Task<Webhook> WebhookByPublicidGetAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Webhook> WebhookByPublicidGetAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Webhook> localVarResponse = await WebhookByPublicidGetWithHttpInfoAsync(publicid, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -701,7 +701,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Webhook)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Webhook>> WebhookByPublicidGetWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Webhook>> WebhookByPublicidGetWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'publicid' is set
             if (publicid == null)
@@ -853,7 +853,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Webhook</returns>
-        public async System.Threading.Tasks.Task<Webhook> WebhookByPublicidPutAsync(string publicid, WebhookUpdatePayload webhookUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Webhook> WebhookByPublicidPutAsync(string publicid, WebhookUpdatePayload webhookUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Webhook> localVarResponse = await WebhookByPublicidPutWithHttpInfoAsync(publicid, webhookUpdatePayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -868,7 +868,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Webhook)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Webhook>> WebhookByPublicidPutWithHttpInfoAsync(string publicid, WebhookUpdatePayload webhookUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Webhook>> WebhookByPublicidPutWithHttpInfoAsync(string publicid, WebhookUpdatePayload webhookUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'publicid' is set
             if (publicid == null)
@@ -1017,7 +1017,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Webhook</returns>
-        public async System.Threading.Tasks.Task<Webhook> WebhookByPublicidSecretRotatePostAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Webhook> WebhookByPublicidSecretRotatePostAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Webhook> localVarResponse = await WebhookByPublicidSecretRotatePostWithHttpInfoAsync(publicid, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1031,7 +1031,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Webhook)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Webhook>> WebhookByPublicidSecretRotatePostWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Webhook>> WebhookByPublicidSecretRotatePostWithHttpInfoAsync(string publicid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'publicid' is set
             if (publicid == null)
@@ -1096,7 +1096,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Webhook&gt;</returns>
-        public List<Webhook> WebhookGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<Webhook> WebhookGet(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<Webhook>> localVarResponse = WebhookGetWithHttpInfo(limit, offset);
             return localVarResponse.Data;
@@ -1110,7 +1110,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Webhook&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<Webhook>> WebhookGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<Webhook>> WebhookGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1176,7 +1176,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Webhook&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Webhook>> WebhookGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Webhook>> WebhookGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Webhook>> localVarResponse = await WebhookGetWithHttpInfoAsync(limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1191,7 +1191,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Webhook&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Webhook>>> WebhookGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Webhook>>> WebhookGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1334,7 +1334,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Webhook</returns>
-        public async System.Threading.Tasks.Task<Webhook> WebhookPostAsync(WebhookCreatePayload webhookCreatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Webhook> WebhookPostAsync(WebhookCreatePayload webhookCreatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Webhook> localVarResponse = await WebhookPostWithHttpInfoAsync(webhookCreatePayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1348,7 +1348,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Webhook)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Webhook>> WebhookPostWithHttpInfoAsync(WebhookCreatePayload webhookCreatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Webhook>> WebhookPostWithHttpInfoAsync(WebhookCreatePayload webhookCreatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'webhookCreatePayload' is set
             if (webhookCreatePayload == null)

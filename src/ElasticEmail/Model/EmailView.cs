@@ -38,7 +38,7 @@ namespace ElasticEmail.Model
         /// <param name="body">Body (HTML, otherwise plain text) of email.</param>
         /// <param name="subject">Default subject of email..</param>
         /// <param name="from">From email address.</param>
-        public EmailView(string body = default(string), string subject = default(string), string from = default(string))
+        public EmailView(string body = default, string subject = default, string from = default)
         {
             this.Body = body;
             this.Subject = subject;
@@ -98,7 +98,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

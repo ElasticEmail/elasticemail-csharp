@@ -43,7 +43,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="optimizeFor">optimizeFor.</param>
         /// <param name="optimizePeriodMinutes">For how long should the results be measured until determining the winner template (content).</param>
-        public SplitOptions(SplitOptimizationType? optimizeFor = default(SplitOptimizationType?), int optimizePeriodMinutes = default(int))
+        public SplitOptions(SplitOptimizationType? optimizeFor = default, int optimizePeriodMinutes = default)
         {
             this.OptimizeFor = optimizeFor;
             this.OptimizePeriodMinutes = optimizePeriodMinutes;
@@ -87,7 +87,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

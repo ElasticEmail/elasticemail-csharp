@@ -39,7 +39,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Suppression&gt;</returns>
-        List<Suppression> SuppressionsBouncesGet(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<Suppression> SuppressionsBouncesGet(string search = default, int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Get Bounce List
@@ -53,7 +53,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Suppression&gt;</returns>
-        ApiResponse<List<Suppression>> SuppressionsBouncesGetWithHttpInfo(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<Suppression>> SuppressionsBouncesGetWithHttpInfo(string search = default, int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Add Bounces Async
         /// </summary>
@@ -64,7 +64,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        void SuppressionsBouncesImportPost(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        void SuppressionsBouncesImportPost(System.IO.Stream file = default, int operationIndex = 0);
 
         /// <summary>
         /// Add Bounces Async
@@ -76,7 +76,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> SuppressionsBouncesImportPostWithHttpInfo(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        ApiResponse<Object> SuppressionsBouncesImportPostWithHttpInfo(System.IO.Stream file = default, int operationIndex = 0);
         /// <summary>
         /// Add Bounces
         /// </summary>
@@ -158,7 +158,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Suppression&gt;</returns>
-        List<Suppression> SuppressionsComplaintsGet(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<Suppression> SuppressionsComplaintsGet(string search = default, int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Get Complaints List
@@ -172,7 +172,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Suppression&gt;</returns>
-        ApiResponse<List<Suppression>> SuppressionsComplaintsGetWithHttpInfo(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<Suppression>> SuppressionsComplaintsGetWithHttpInfo(string search = default, int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Add Complaints Async
         /// </summary>
@@ -183,7 +183,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        void SuppressionsComplaintsImportPost(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        void SuppressionsComplaintsImportPost(System.IO.Stream file = default, int operationIndex = 0);
 
         /// <summary>
         /// Add Complaints Async
@@ -195,7 +195,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> SuppressionsComplaintsImportPostWithHttpInfo(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        ApiResponse<Object> SuppressionsComplaintsImportPostWithHttpInfo(System.IO.Stream file = default, int operationIndex = 0);
         /// <summary>
         /// Add Complaints
         /// </summary>
@@ -230,7 +230,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Suppression&gt;</returns>
-        List<Suppression> SuppressionsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<Suppression> SuppressionsGet(int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Get Suppressions
@@ -243,7 +243,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Suppression&gt;</returns>
-        ApiResponse<List<Suppression>> SuppressionsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<Suppression>> SuppressionsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Get Unsubscribes List
         /// </summary>
@@ -256,7 +256,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Suppression&gt;</returns>
-        List<Suppression> SuppressionsUnsubscribesGet(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<Suppression> SuppressionsUnsubscribesGet(string search = default, int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Get Unsubscribes List
@@ -270,7 +270,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Suppression&gt;</returns>
-        ApiResponse<List<Suppression>> SuppressionsUnsubscribesGetWithHttpInfo(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<Suppression>> SuppressionsUnsubscribesGetWithHttpInfo(string search = default, int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Add Unsubscribes Async
         /// </summary>
@@ -281,7 +281,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        void SuppressionsUnsubscribesImportPost(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        void SuppressionsUnsubscribesImportPost(System.IO.Stream file = default, int operationIndex = 0);
 
         /// <summary>
         /// Add Unsubscribes Async
@@ -293,7 +293,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> SuppressionsUnsubscribesImportPostWithHttpInfo(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        ApiResponse<Object> SuppressionsUnsubscribesImportPostWithHttpInfo(System.IO.Stream file = default, int operationIndex = 0);
         /// <summary>
         /// Add Unsubscribes
         /// </summary>
@@ -339,7 +339,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        System.Threading.Tasks.Task<List<Suppression>> SuppressionsBouncesGetAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Suppression>> SuppressionsBouncesGetAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Bounce List
@@ -354,7 +354,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsBouncesGetWithHttpInfoAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsBouncesGetWithHttpInfoAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Bounces Async
         /// </summary>
@@ -366,7 +366,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task SuppressionsBouncesImportPostAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task SuppressionsBouncesImportPostAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Bounces Async
@@ -379,7 +379,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SuppressionsBouncesImportPostWithHttpInfoAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> SuppressionsBouncesImportPostWithHttpInfoAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Bounces
         /// </summary>
@@ -391,7 +391,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        System.Threading.Tasks.Task<List<Suppression>> SuppressionsBouncesPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Suppression>> SuppressionsBouncesPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Bounces
@@ -404,7 +404,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsBouncesPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsBouncesPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete Suppression
         /// </summary>
@@ -416,7 +416,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task SuppressionsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task SuppressionsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete Suppression
@@ -429,7 +429,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SuppressionsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> SuppressionsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Suppression
         /// </summary>
@@ -441,7 +441,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Suppression</returns>
-        System.Threading.Tasks.Task<Suppression> SuppressionsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Suppression> SuppressionsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Suppression
@@ -454,7 +454,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Suppression)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Suppression>> SuppressionsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Suppression>> SuppressionsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Complaints List
         /// </summary>
@@ -468,7 +468,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        System.Threading.Tasks.Task<List<Suppression>> SuppressionsComplaintsGetAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Suppression>> SuppressionsComplaintsGetAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Complaints List
@@ -483,7 +483,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsComplaintsGetWithHttpInfoAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsComplaintsGetWithHttpInfoAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Complaints Async
         /// </summary>
@@ -495,7 +495,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task SuppressionsComplaintsImportPostAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task SuppressionsComplaintsImportPostAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Complaints Async
@@ -508,7 +508,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SuppressionsComplaintsImportPostWithHttpInfoAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> SuppressionsComplaintsImportPostWithHttpInfoAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Complaints
         /// </summary>
@@ -520,7 +520,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        System.Threading.Tasks.Task<List<Suppression>> SuppressionsComplaintsPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Suppression>> SuppressionsComplaintsPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Complaints
@@ -533,7 +533,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsComplaintsPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsComplaintsPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Suppressions
         /// </summary>
@@ -546,7 +546,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        System.Threading.Tasks.Task<List<Suppression>> SuppressionsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Suppression>> SuppressionsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Suppressions
@@ -560,7 +560,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Unsubscribes List
         /// </summary>
@@ -574,7 +574,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        System.Threading.Tasks.Task<List<Suppression>> SuppressionsUnsubscribesGetAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Suppression>> SuppressionsUnsubscribesGetAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Unsubscribes List
@@ -589,7 +589,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsUnsubscribesGetWithHttpInfoAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsUnsubscribesGetWithHttpInfoAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Unsubscribes Async
         /// </summary>
@@ -601,7 +601,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task SuppressionsUnsubscribesImportPostAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task SuppressionsUnsubscribesImportPostAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Unsubscribes Async
@@ -614,7 +614,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SuppressionsUnsubscribesImportPostWithHttpInfoAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> SuppressionsUnsubscribesImportPostWithHttpInfoAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Unsubscribes
         /// </summary>
@@ -626,7 +626,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        System.Threading.Tasks.Task<List<Suppression>> SuppressionsUnsubscribesPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Suppression>> SuppressionsUnsubscribesPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Unsubscribes
@@ -639,7 +639,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsUnsubscribesPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Suppression>>> SuppressionsUnsubscribesPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -769,7 +769,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Suppression&gt;</returns>
-        public List<Suppression> SuppressionsBouncesGet(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<Suppression> SuppressionsBouncesGet(string search = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = SuppressionsBouncesGetWithHttpInfo(search, limit, offset);
             return localVarResponse.Data;
@@ -784,7 +784,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Suppression&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<Suppression>> SuppressionsBouncesGetWithHttpInfo(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<Suppression>> SuppressionsBouncesGetWithHttpInfo(string search = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -855,7 +855,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsBouncesGetAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsBouncesGetAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = await SuppressionsBouncesGetWithHttpInfoAsync(search, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -871,7 +871,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsBouncesGetWithHttpInfoAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsBouncesGetWithHttpInfoAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -940,7 +940,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        public void SuppressionsBouncesImportPost(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public void SuppressionsBouncesImportPost(System.IO.Stream file = default, int operationIndex = 0)
         {
             SuppressionsBouncesImportPostWithHttpInfo(file);
         }
@@ -952,7 +952,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        public ElasticEmail.Client.ApiResponse<Object> SuppressionsBouncesImportPostWithHttpInfo(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<Object> SuppressionsBouncesImportPostWithHttpInfo(System.IO.Stream file = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1013,7 +1013,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task SuppressionsBouncesImportPostAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task SuppressionsBouncesImportPostAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await SuppressionsBouncesImportPostWithHttpInfoAsync(file, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1026,7 +1026,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SuppressionsBouncesImportPostWithHttpInfoAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SuppressionsBouncesImportPostWithHttpInfoAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1165,7 +1165,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsBouncesPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsBouncesPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = await SuppressionsBouncesPostWithHttpInfoAsync(requestBody, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1179,7 +1179,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsBouncesPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsBouncesPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'requestBody' is set
             if (requestBody == null)
@@ -1319,7 +1319,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task SuppressionsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task SuppressionsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await SuppressionsByEmailDeleteWithHttpInfoAsync(email, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1332,7 +1332,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SuppressionsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SuppressionsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'email' is set
             if (email == null)
@@ -1472,7 +1472,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Suppression</returns>
-        public async System.Threading.Tasks.Task<Suppression> SuppressionsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Suppression> SuppressionsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Suppression> localVarResponse = await SuppressionsByEmailGetWithHttpInfoAsync(email, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1486,7 +1486,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Suppression)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Suppression>> SuppressionsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Suppression>> SuppressionsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'email' is set
             if (email == null)
@@ -1552,7 +1552,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Suppression&gt;</returns>
-        public List<Suppression> SuppressionsComplaintsGet(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<Suppression> SuppressionsComplaintsGet(string search = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = SuppressionsComplaintsGetWithHttpInfo(search, limit, offset);
             return localVarResponse.Data;
@@ -1567,7 +1567,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Suppression&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<Suppression>> SuppressionsComplaintsGetWithHttpInfo(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<Suppression>> SuppressionsComplaintsGetWithHttpInfo(string search = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1638,7 +1638,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsComplaintsGetAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsComplaintsGetAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = await SuppressionsComplaintsGetWithHttpInfoAsync(search, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1654,7 +1654,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsComplaintsGetWithHttpInfoAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsComplaintsGetWithHttpInfoAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1723,7 +1723,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        public void SuppressionsComplaintsImportPost(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public void SuppressionsComplaintsImportPost(System.IO.Stream file = default, int operationIndex = 0)
         {
             SuppressionsComplaintsImportPostWithHttpInfo(file);
         }
@@ -1735,7 +1735,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        public ElasticEmail.Client.ApiResponse<Object> SuppressionsComplaintsImportPostWithHttpInfo(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<Object> SuppressionsComplaintsImportPostWithHttpInfo(System.IO.Stream file = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1796,7 +1796,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task SuppressionsComplaintsImportPostAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task SuppressionsComplaintsImportPostAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await SuppressionsComplaintsImportPostWithHttpInfoAsync(file, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1809,7 +1809,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SuppressionsComplaintsImportPostWithHttpInfoAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SuppressionsComplaintsImportPostWithHttpInfoAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1948,7 +1948,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsComplaintsPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsComplaintsPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = await SuppressionsComplaintsPostWithHttpInfoAsync(requestBody, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1962,7 +1962,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsComplaintsPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsComplaintsPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'requestBody' is set
             if (requestBody == null)
@@ -2028,7 +2028,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Suppression&gt;</returns>
-        public List<Suppression> SuppressionsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<Suppression> SuppressionsGet(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = SuppressionsGetWithHttpInfo(limit, offset);
             return localVarResponse.Data;
@@ -2042,7 +2042,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Suppression&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<Suppression>> SuppressionsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<Suppression>> SuppressionsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -2108,7 +2108,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = await SuppressionsGetWithHttpInfoAsync(limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2123,7 +2123,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -2190,7 +2190,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Suppression&gt;</returns>
-        public List<Suppression> SuppressionsUnsubscribesGet(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<Suppression> SuppressionsUnsubscribesGet(string search = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = SuppressionsUnsubscribesGetWithHttpInfo(search, limit, offset);
             return localVarResponse.Data;
@@ -2205,7 +2205,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Suppression&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<Suppression>> SuppressionsUnsubscribesGetWithHttpInfo(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<Suppression>> SuppressionsUnsubscribesGetWithHttpInfo(string search = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -2276,7 +2276,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsUnsubscribesGetAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsUnsubscribesGetAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = await SuppressionsUnsubscribesGetWithHttpInfoAsync(search, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2292,7 +2292,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsUnsubscribesGetWithHttpInfoAsync(string search = default(string), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsUnsubscribesGetWithHttpInfoAsync(string search = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -2361,7 +2361,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        public void SuppressionsUnsubscribesImportPost(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public void SuppressionsUnsubscribesImportPost(System.IO.Stream file = default, int operationIndex = 0)
         {
             SuppressionsUnsubscribesImportPostWithHttpInfo(file);
         }
@@ -2373,7 +2373,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        public ElasticEmail.Client.ApiResponse<Object> SuppressionsUnsubscribesImportPostWithHttpInfo(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<Object> SuppressionsUnsubscribesImportPostWithHttpInfo(System.IO.Stream file = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -2434,7 +2434,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task SuppressionsUnsubscribesImportPostAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task SuppressionsUnsubscribesImportPostAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await SuppressionsUnsubscribesImportPostWithHttpInfoAsync(file, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -2447,7 +2447,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SuppressionsUnsubscribesImportPostWithHttpInfoAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SuppressionsUnsubscribesImportPostWithHttpInfoAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -2586,7 +2586,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Suppression&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsUnsubscribesPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Suppression>> SuppressionsUnsubscribesPostAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Suppression>> localVarResponse = await SuppressionsUnsubscribesPostWithHttpInfoAsync(requestBody, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2600,7 +2600,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Suppression&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsUnsubscribesPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Suppression>>> SuppressionsUnsubscribesPostWithHttpInfoAsync(List<string> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'requestBody' is set
             if (requestBody == null)

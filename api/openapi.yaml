@@ -22,6 +22,10 @@ servers:
 security:
 - apikey: []
 tags:
+- description: Account methods
+  name: Account
+- description: Accounts available to the authenticated account.
+  name: Accounts
 - description: Sending and monitoring progress of your Campaigns
   name: Campaigns
 - description: Methods used to manage your Contacts.
@@ -57,6 +61,61 @@ tags:
 - description: Manage your webhooks
   name: Webhook
 paths:
+  /account:
+    get:
+      description: "Loads public information about the account authorized by the API\
+        \ key. Required Access Level: ViewAccount"
+      operationId: accountGet
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+          description: OK
+      summary: Load Account
+      tags:
+      - Account
+  /accounts:
+    get:
+      description: "Returns the authenticated account and, when permitted, its direct\
+        \ subaccounts. Required Access Level: ViewAccount"
+      operationId: accountsGet
+      parameters:
+      - description: Maximum number of accounts to return. Use 0 to return all accounts.
+          Must not be negative.
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          description: integer
+          format: int32
+          type: integer
+        style: form
+      - description: Number of accounts to skip. Must not be negative.
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          description: integer
+          format: int32
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                description: Accounts available to the authenticated API key.
+                items:
+                  $ref: "#/components/schemas/AccountSummary"
+                type: array
+          description: Accounts available to the authenticated API key.
+      summary: Load Available Accounts
+      tags:
+      - Accounts
   /campaigns:
     get:
       description: "Returns a list all of your campaigns. Limited to 1000 results.\
@@ -102,7 +161,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Campaign'
+                  $ref: "#/components/schemas/Campaign"
                 type: array
           description: OK
       summary: Load Campaigns
@@ -115,7 +174,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Campaign'
+              $ref: "#/components/schemas/Campaign"
         description: JSON representation of a campaign
         required: true
       responses:
@@ -123,7 +182,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Campaign'
+                $ref: "#/components/schemas/Campaign"
           description: Created
       summary: Add Campaign
       tags:
@@ -170,7 +229,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Campaign'
+                $ref: "#/components/schemas/Campaign"
           description: OK
       summary: Load Campaign
       tags:
@@ -194,7 +253,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Campaign'
+              $ref: "#/components/schemas/Campaign"
         description: JSON representation of a campaign
         required: true
       responses:
@@ -202,7 +261,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Campaign'
+                $ref: "#/components/schemas/Campaign"
           description: OK
       summary: Update Campaign
       tags:
@@ -292,7 +351,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Contact'
+                  $ref: "#/components/schemas/Contact"
                 type: array
           description: OK
       summary: Load Contacts
@@ -321,7 +380,7 @@ paths:
           application/json:
             schema:
               items:
-                $ref: '#/components/schemas/ContactPayload'
+                $ref: "#/components/schemas/ContactPayload"
               type: array
         required: true
       responses:
@@ -330,7 +389,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Contact'
+                  $ref: "#/components/schemas/Contact"
                 type: array
           description: OK
       summary: Add Contact
@@ -379,7 +438,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Contact'
+                $ref: "#/components/schemas/Contact"
           description: OK
       summary: Load Contact
       tags:
@@ -404,14 +463,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ContactUpdatePayload'
+              $ref: "#/components/schemas/ContactUpdatePayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Contact'
+                $ref: "#/components/schemas/Contact"
           description: OK
       summary: Update Contact
       tags:
@@ -424,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmailsPayload'
+              $ref: "#/components/schemas/EmailsPayload"
         description: "Provide either rule or a list of emails, not both."
         required: true
       responses:
@@ -445,7 +504,7 @@ paths:
         name: fileFormat
         required: false
         schema:
-          $ref: '#/components/schemas/ExportFileFormats'
+          $ref: "#/components/schemas/ExportFileFormats"
         style: form
       - description: Query used for filtering.
         explode: true
@@ -478,7 +537,7 @@ paths:
         name: compressionFormat
         required: false
         schema:
-          $ref: '#/components/schemas/CompressionFormat'
+          $ref: "#/components/schemas/CompressionFormat"
         style: form
       - description: Name of your file including extension.
         explode: true
@@ -496,7 +555,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExportLink'
+                $ref: "#/components/schemas/ExportLink"
           description: Accepted
       summary: Export Contacts
       tags:
@@ -523,7 +582,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExportStatus'
+                $ref: "#/components/schemas/ExportStatus"
           description: OK
       summary: Check Export Status
       tags:
@@ -553,7 +612,9 @@ paths:
           format: string
           type: string
         style: form
-      - description: Optional url of csv to import
+      - description: "Optional http or https URL of a CSV file to import. It must\
+          \ lead to a public internet address, not a private, loopback or other internal\
+          \ one."
         explode: true
         in: query
         name: fileUrl
@@ -567,7 +628,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/contactsImportPost_request'
+              $ref: "#/components/schemas/contactsImportPost_request"
         description: "File in CSV format with columns to upload as Contact fields.\
           \ Required columns: Email. Suggested columns: AllowUnsubscribe, Status,\
           \ ConsentDate, ConsentIP, ConsentTracking."
@@ -589,7 +650,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/DomainDetail'
+                  $ref: "#/components/schemas/DomainDetail"
                 type: array
           description: OK
       summary: Load Domains
@@ -602,7 +663,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DomainPayload'
+              $ref: "#/components/schemas/DomainPayload"
         description: Domain to add
         required: true
       responses:
@@ -610,7 +671,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DomainDetail'
+                $ref: "#/components/schemas/DomainDetail"
           description: Created
       summary: Add Domain
       tags:
@@ -657,7 +718,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DomainData'
+                $ref: "#/components/schemas/DomainData"
           description: OK
       summary: Load Domain
       tags:
@@ -680,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DomainUpdatePayload'
+              $ref: "#/components/schemas/DomainUpdatePayload"
         description: Updated Domain resource
         required: true
       responses:
@@ -688,7 +749,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DomainDetail'
+                $ref: "#/components/schemas/DomainDetail"
           description: OK
       summary: Update Domain
       tags:
@@ -755,7 +816,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DomainData'
+                $ref: "#/components/schemas/DomainData"
           description: OK
       summary: Verify Domain
       tags:
@@ -781,7 +842,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DomainDetail'
+                $ref: "#/components/schemas/DomainDetail"
           description: OK
       summary: Set Default
       tags:
@@ -811,7 +872,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmailMessageData'
+              $ref: "#/components/schemas/EmailMessageData"
         description: Email data
         required: true
       responses:
@@ -819,7 +880,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EmailSend'
+                $ref: "#/components/schemas/EmailSend"
           description: OK
         "400":
           description: "Bad request, e.g. the Idempotency-Key header is not 1 to 255\
@@ -863,7 +924,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EmailData'
+                $ref: "#/components/schemas/EmailData"
           description: OK
       summary: View Email
       tags:
@@ -999,7 +1060,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EmailJobStatus'
+                $ref: "#/components/schemas/EmailJobStatus"
           description: OK
       summary: Get Status
       tags:
@@ -1036,7 +1097,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MergeEmailPayload'
+              $ref: "#/components/schemas/MergeEmailPayload"
         description: Email data
         required: true
       responses:
@@ -1044,7 +1105,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EmailSend'
+                $ref: "#/components/schemas/EmailSend"
           description: OK
         "400":
           description: "Bad request, e.g. the Idempotency-Key header is not 1 to 255\
@@ -1093,7 +1154,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmailTransactionalMessageData'
+              $ref: "#/components/schemas/EmailTransactionalMessageData"
         description: Email data
         required: true
       responses:
@@ -1101,7 +1162,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EmailSend'
+                $ref: "#/components/schemas/EmailSend"
           description: OK
         "400":
           description: "Bad request, e.g. the Idempotency-Key header is not 1 to 255\
@@ -1138,7 +1199,7 @@ paths:
         schema:
           description: array
           items:
-            $ref: '#/components/schemas/EventType'
+            $ref: "#/components/schemas/EventType"
           type: array
         style: form
       - description: Starting date for search in YYYY-MM-DDThh:mm:ss format.
@@ -1168,7 +1229,7 @@ paths:
         name: orderBy
         required: false
         schema:
-          $ref: '#/components/schemas/EventsOrderBy'
+          $ref: "#/components/schemas/EventsOrderBy"
         style: form
       - description: How many items to load. Maximum for this request is 1000 items
         explode: true
@@ -1197,7 +1258,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/RecipientEvent'
+                  $ref: "#/components/schemas/RecipientEvent"
                 type: array
           description: OK
       summary: Load Events
@@ -1247,7 +1308,7 @@ paths:
         name: orderBy
         required: false
         schema:
-          $ref: '#/components/schemas/EventsOrderBy'
+          $ref: "#/components/schemas/EventsOrderBy"
         style: form
       - description: Maximum number of returned items.
         explode: true
@@ -1277,7 +1338,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/RecipientEvent'
+                  $ref: "#/components/schemas/RecipientEvent"
                 type: array
           description: OK
       summary: Load Email Events
@@ -1308,7 +1369,7 @@ paths:
         schema:
           description: array
           items:
-            $ref: '#/components/schemas/EventType'
+            $ref: "#/components/schemas/EventType"
           type: array
         style: form
       - description: Starting date for search in YYYY-MM-DDThh:mm:ss format.
@@ -1338,7 +1399,7 @@ paths:
         name: orderBy
         required: false
         schema:
-          $ref: '#/components/schemas/EventsOrderBy'
+          $ref: "#/components/schemas/EventsOrderBy"
         style: form
       - description: How many items to load. Maximum for this request is 1000 items
         explode: true
@@ -1367,7 +1428,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/RecipientEvent'
+                  $ref: "#/components/schemas/RecipientEvent"
                 type: array
           description: OK
       summary: Load Channel Events
@@ -1398,7 +1459,7 @@ paths:
         schema:
           description: array
           items:
-            $ref: '#/components/schemas/EventType'
+            $ref: "#/components/schemas/EventType"
           type: array
         style: form
       - description: Starting date for search in YYYY-MM-DDThh:mm:ss format.
@@ -1429,7 +1490,7 @@ paths:
         name: fileFormat
         required: false
         schema:
-          $ref: '#/components/schemas/ExportFileFormats'
+          $ref: "#/components/schemas/ExportFileFormats"
         style: form
       - description: FileResponse compression format. None or Zip.
         explode: true
@@ -1437,7 +1498,7 @@ paths:
         name: compressionFormat
         required: false
         schema:
-          $ref: '#/components/schemas/CompressionFormat'
+          $ref: "#/components/schemas/CompressionFormat"
         style: form
       - description: Name of your file including extension.
         explode: true
@@ -1455,7 +1516,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExportLink'
+                $ref: "#/components/schemas/ExportLink"
           description: Accepted
       summary: Export Channel Events
       tags:
@@ -1482,7 +1543,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExportStatus'
+                $ref: "#/components/schemas/ExportStatus"
           description: OK
       summary: Check Channel Export Status
       tags:
@@ -1501,7 +1562,7 @@ paths:
         schema:
           description: array
           items:
-            $ref: '#/components/schemas/EventType'
+            $ref: "#/components/schemas/EventType"
           type: array
         style: form
       - description: Starting date for search in YYYY-MM-DDThh:mm:ss format.
@@ -1532,7 +1593,7 @@ paths:
         name: fileFormat
         required: false
         schema:
-          $ref: '#/components/schemas/ExportFileFormats'
+          $ref: "#/components/schemas/ExportFileFormats"
         style: form
       - description: FileResponse compression format. None or Zip.
         explode: true
@@ -1540,7 +1601,7 @@ paths:
         name: compressionFormat
         required: false
         schema:
-          $ref: '#/components/schemas/CompressionFormat'
+          $ref: "#/components/schemas/CompressionFormat"
         style: form
       - description: Name of your file including extension.
         explode: true
@@ -1558,7 +1619,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExportLink'
+                $ref: "#/components/schemas/ExportLink"
           description: Accepted
       summary: Export Events
       tags:
@@ -1585,7 +1646,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExportStatus'
+                $ref: "#/components/schemas/ExportStatus"
           description: OK
       summary: Check Export Status
       tags:
@@ -1624,7 +1685,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/FileInfo'
+                  $ref: "#/components/schemas/FileInfo"
                 type: array
           description: OK
       summary: List Files
@@ -1650,14 +1711,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FilePayload'
+              $ref: "#/components/schemas/FilePayload"
         required: true
       responses:
         "201":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FileInfo'
+                $ref: "#/components/schemas/FileInfo"
           description: Created
       summary: Upload File
       tags:
@@ -1732,7 +1793,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FileInfo'
+                $ref: "#/components/schemas/FileInfo"
           description: OK
       summary: Load File Details
       tags:
@@ -1747,7 +1808,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/InboundRoute'
+                  $ref: "#/components/schemas/InboundRoute"
                 type: array
           description: OK
       summary: Get Routes
@@ -1760,14 +1821,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InboundPayload'
+              $ref: "#/components/schemas/InboundPayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/InboundRoute'
+                $ref: "#/components/schemas/InboundRoute"
           description: OK
       summary: Create Route
       tags:
@@ -1812,7 +1873,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/InboundRoute'
+                $ref: "#/components/schemas/InboundRoute"
           description: OK
       summary: Get Route
       tags:
@@ -1834,14 +1895,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InboundPayload'
+              $ref: "#/components/schemas/InboundPayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/InboundRoute'
+                $ref: "#/components/schemas/InboundRoute"
           description: OK
       summary: Update Route
       tags:
@@ -1855,7 +1916,7 @@ paths:
           application/json:
             schema:
               items:
-                $ref: '#/components/schemas/SortOrderItem'
+                $ref: "#/components/schemas/SortOrderItem"
               type: array
         description: Change the ordering of inbound routes for when matching the inbound
         required: true
@@ -1865,7 +1926,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/InboundRoute'
+                  $ref: "#/components/schemas/InboundRoute"
                 type: array
           description: OK
       summary: Update Sorting
@@ -1904,7 +1965,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/ContactsList'
+                  $ref: "#/components/schemas/ContactsList"
                 type: array
           description: OK
       summary: Load Lists
@@ -1917,14 +1978,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ListPayload'
+              $ref: "#/components/schemas/ListPayload"
         required: true
       responses:
         "201":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ContactsList'
+                $ref: "#/components/schemas/ContactsList"
           description: Created
       summary: Add List
       tags:
@@ -1973,7 +2034,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Contact'
+                  $ref: "#/components/schemas/Contact"
                 type: array
           description: OK
       summary: Load Contacts in List
@@ -2023,7 +2084,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ContactsList'
+                $ref: "#/components/schemas/ContactsList"
           description: OK
       summary: Load List
       tags:
@@ -2047,14 +2108,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ListUpdatePayload'
+              $ref: "#/components/schemas/ListUpdatePayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ContactsList'
+                $ref: "#/components/schemas/ContactsList"
           description: OK
       summary: Update List
       tags:
@@ -2080,7 +2141,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmailsPayload'
+              $ref: "#/components/schemas/EmailsPayload"
         description: "Provide either rule or a list of emails, not both."
         required: true
       responses:
@@ -2088,7 +2149,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ContactsList'
+                $ref: "#/components/schemas/ContactsList"
           description: OK
       summary: Add Contacts to List
       tags:
@@ -2114,7 +2175,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmailsPayload'
+              $ref: "#/components/schemas/EmailsPayload"
         description: "Provide either rule or a list of emails, not both."
         required: true
       responses:
@@ -2145,7 +2206,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/ApiKey'
+                  $ref: "#/components/schemas/ApiKey"
                 type: array
           description: OK
       summary: List ApiKeys
@@ -2158,14 +2219,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApiKeyPayload'
+              $ref: "#/components/schemas/ApiKeyPayload"
         required: true
       responses:
         "201":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/NewApiKey'
+                $ref: "#/components/schemas/NewApiKey"
           description: Created
       summary: Add ApiKey
       tags:
@@ -2231,7 +2292,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ApiKey'
+                $ref: "#/components/schemas/ApiKey"
           description: OK
       summary: Load ApiKey
       tags:
@@ -2254,14 +2315,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApiKeyPayload'
+              $ref: "#/components/schemas/ApiKeyPayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ApiKey'
+                $ref: "#/components/schemas/ApiKey"
           description: OK
       summary: Update ApiKey
       tags:
@@ -2288,7 +2349,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/SmtpCredentials'
+                  $ref: "#/components/schemas/SmtpCredentials"
                 type: array
           description: OK
       summary: List SMTP Credentials
@@ -2301,14 +2362,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SmtpCredentialsPayload'
+              $ref: "#/components/schemas/SmtpCredentialsPayload"
         required: true
       responses:
         "201":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/NewSmtpCredentials'
+                $ref: "#/components/schemas/NewSmtpCredentials"
           description: Created
       summary: Add SMTP Credential
       tags:
@@ -2375,7 +2436,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SmtpCredentials'
+                $ref: "#/components/schemas/SmtpCredentials"
           description: OK
       summary: Load SMTP Credential
       tags:
@@ -2399,14 +2460,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SmtpCredentialsPayload'
+              $ref: "#/components/schemas/SmtpCredentialsPayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SmtpCredentials'
+                $ref: "#/components/schemas/SmtpCredentials"
           description: OK
       summary: Update SMTP Credential
       tags:
@@ -2445,7 +2506,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Segment'
+                  $ref: "#/components/schemas/Segment"
                 type: array
           description: OK
       summary: Load Segments
@@ -2459,14 +2520,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SegmentPayload'
+              $ref: "#/components/schemas/SegmentPayload"
         required: true
       responses:
         "201":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Segment'
+                $ref: "#/components/schemas/Segment"
           description: Created
       summary: Add Segment
       tags:
@@ -2514,7 +2575,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Segment'
+                $ref: "#/components/schemas/Segment"
           description: OK
       summary: Load Segment
       tags:
@@ -2539,14 +2600,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SegmentPayload'
+              $ref: "#/components/schemas/SegmentPayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Segment'
+                $ref: "#/components/schemas/Segment"
           description: OK
       summary: Update Segment
       tags:
@@ -2582,7 +2643,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/LogStatusSummary'
+                $ref: "#/components/schemas/LogStatusSummary"
           description: OK
       summary: Load Statistics
       tags:
@@ -2621,7 +2682,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/ChannelLogStatusSummary'
+                  $ref: "#/components/schemas/ChannelLogStatusSummary"
                 type: array
           description: OK
       summary: Load Campaigns Stats
@@ -2648,7 +2709,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChannelLogStatusSummary'
+                $ref: "#/components/schemas/ChannelLogStatusSummary"
           description: OK
       summary: Load Campaign Stats
       tags:
@@ -2687,7 +2748,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/ChannelLogStatusSummary'
+                  $ref: "#/components/schemas/ChannelLogStatusSummary"
                 type: array
           description: OK
       summary: Load Channels Stats
@@ -2713,7 +2774,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChannelLogStatusSummary'
+                $ref: "#/components/schemas/ChannelLogStatusSummary"
           description: OK
       summary: Load Channel Stats
       tags:
@@ -2752,7 +2813,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/SubAccountInfo'
+                  $ref: "#/components/schemas/SubAccountInfo"
                 type: array
           description: OK
       summary: Load SubAccounts
@@ -2767,14 +2828,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SubaccountPayload'
+              $ref: "#/components/schemas/SubaccountPayload"
         required: true
       responses:
         "201":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SubAccountInfo'
+                $ref: "#/components/schemas/SubAccountInfo"
           description: Created
       summary: Add SubAccount
       tags:
@@ -2823,7 +2884,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SubAccountInfo'
+                $ref: "#/components/schemas/SubAccountInfo"
           description: OK
       summary: Load SubAccount
       tags:
@@ -2878,7 +2939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SubaccountEmailCreditsPayload'
+              $ref: "#/components/schemas/SubaccountEmailCreditsPayload"
         description: Amount of email credits to add or subtract from the current SubAccount
           email credits pool (positive or negative value)
         required: true
@@ -2906,7 +2967,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SubaccountEmailSettings'
+              $ref: "#/components/schemas/SubaccountEmailSettings"
         description: Updated Email Settings
         required: true
       responses:
@@ -2914,7 +2975,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SubaccountEmailSettings'
+                $ref: "#/components/schemas/SubaccountEmailSettings"
           description: Created
       summary: Update SubAccount Email Settings
       tags:
@@ -2953,7 +3014,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Suppression'
+                  $ref: "#/components/schemas/Suppression"
                 type: array
           description: OK
       summary: Get Suppressions
@@ -3002,7 +3063,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Suppression'
+                $ref: "#/components/schemas/Suppression"
           description: OK
       summary: Get Suppression
       tags:
@@ -3052,7 +3113,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Suppression'
+                  $ref: "#/components/schemas/Suppression"
                 type: array
           description: OK
       summary: Get Bounce List
@@ -3077,7 +3138,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Suppression'
+                  $ref: "#/components/schemas/Suppression"
                 type: array
           description: Created
       summary: Add Bounces
@@ -3091,7 +3152,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/contactsImportPost_request'
+              $ref: "#/components/schemas/contactsImportPost_request"
         description: Emails to add as bounces.
         required: true
       responses:
@@ -3145,7 +3206,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Suppression'
+                  $ref: "#/components/schemas/Suppression"
                 type: array
           description: OK
       summary: Get Complaints List
@@ -3170,7 +3231,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Suppression'
+                  $ref: "#/components/schemas/Suppression"
                 type: array
           description: Created
       summary: Add Complaints
@@ -3184,7 +3245,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/contactsImportPost_request'
+              $ref: "#/components/schemas/contactsImportPost_request"
         description: Emails to add as complaints.
         required: true
       responses:
@@ -3238,7 +3299,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Suppression'
+                  $ref: "#/components/schemas/Suppression"
                 type: array
           description: OK
       summary: Get Unsubscribes List
@@ -3263,7 +3324,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Suppression'
+                  $ref: "#/components/schemas/Suppression"
                 type: array
           description: Created
       summary: Add Unsubscribes
@@ -3277,7 +3338,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/contactsImportPost_request'
+              $ref: "#/components/schemas/contactsImportPost_request"
         description: Emails to add as unsubscribes.
         required: true
       responses:
@@ -3300,7 +3361,7 @@ paths:
         schema:
           description: array
           items:
-            $ref: '#/components/schemas/TemplateScope'
+            $ref: "#/components/schemas/TemplateScope"
           type: array
         style: form
       - description: Return templates with specified type only
@@ -3311,7 +3372,7 @@ paths:
         schema:
           description: array
           items:
-            $ref: '#/components/schemas/TemplateType'
+            $ref: "#/components/schemas/TemplateType"
           type: array
         style: form
       - description: Maximum number of returned items.
@@ -3342,7 +3403,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Template'
+                  $ref: "#/components/schemas/Template"
                 type: array
           description: OK
       summary: Load Templates
@@ -3355,14 +3416,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TemplatePayload'
+              $ref: "#/components/schemas/TemplatePayload"
         required: true
       responses:
         "201":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Template'
+                $ref: "#/components/schemas/Template"
           description: Template
       summary: Add Template
       tags:
@@ -3411,7 +3472,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Template'
+                $ref: "#/components/schemas/Template"
           description: Serialized template
       summary: Load Template
       tags:
@@ -3436,14 +3497,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TemplatePayload'
+              $ref: "#/components/schemas/TemplatePayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Template'
+                $ref: "#/components/schemas/Template"
           description: OK
       summary: Update Template
       tags:
@@ -3482,7 +3543,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/EmailValidationResult'
+                  $ref: "#/components/schemas/EmailValidationResult"
                 type: array
           description: OK
       summary: Get Emails Verification Results
@@ -3529,7 +3590,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EmailValidationResult'
+                $ref: "#/components/schemas/EmailValidationResult"
           description: OK
       summary: Get Email Verification Result
       tags:
@@ -3554,7 +3615,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/EmailValidationResult'
+                $ref: "#/components/schemas/EmailValidationResult"
           description: OK
       summary: Verify Email
       tags:
@@ -3569,7 +3630,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/contactsImportPost_request'
+              $ref: "#/components/schemas/contactsImportPost_request"
         description: Uploaded file
         required: true
       responses:
@@ -3577,7 +3638,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/VerificationFileResult'
+                $ref: "#/components/schemas/VerificationFileResult"
           description: OK
       summary: Upload File with Emails
       tags:
@@ -3646,7 +3707,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/VerificationFileResultDetails'
+                $ref: "#/components/schemas/VerificationFileResultDetails"
           description: OK
       summary: Get Detailed File Verification Result
       tags:
@@ -3711,7 +3772,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/VerificationFileResult'
+                  $ref: "#/components/schemas/VerificationFileResult"
                 type: array
           description: OK
       summary: Get Files Verification Results
@@ -3751,7 +3812,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/Webhook'
+                  $ref: "#/components/schemas/Webhook"
                 type: array
           description: OK
       summary: Load Webhooks
@@ -3764,14 +3825,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WebhookCreatePayload'
+              $ref: "#/components/schemas/WebhookCreatePayload"
         required: true
       responses:
         "201":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Webhook'
+                $ref: "#/components/schemas/Webhook"
           description: Created
       summary: Add Webhook
       tags:
@@ -3815,7 +3876,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Webhook'
+                $ref: "#/components/schemas/Webhook"
           description: OK
       summary: Load Webhook
       tags:
@@ -3837,14 +3898,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WebhookUpdatePayload'
+              $ref: "#/components/schemas/WebhookUpdatePayload"
         required: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Webhook'
+                $ref: "#/components/schemas/Webhook"
           description: OK
       summary: Update Webhook
       tags:
@@ -3870,7 +3931,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Webhook'
+                $ref: "#/components/schemas/Webhook"
           description: OK
       summary: Rotate Webhook Secret
       tags:
@@ -3942,6 +4003,86 @@ components:
       - ViewPaidNewsletters
       - ModifyPaidNewsletters
       type: string
+    Account:
+      description: Public account information available to the account owner.
+      example:
+        Identity:
+          PublicAccountID: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
+          IsSub: false
+          IsUser: true
+          SubAccountsCount: 1
+          StatusNumber: 1
+          StatusFormatted: Active
+          DateCreated: 2000-01-23T04:56:07.000+00:00
+        Profile:
+          TaxCode: TaxCode
+          FirstName: Fred
+          LastName: Flintstone
+          Company: Slate
+          Address1: 12 Granite Road
+          Address2: Apartment B
+          City: Bedrock
+          State: CA
+          Zip: "00000"
+          CountryID: 12345
+          Phone: Phone
+          Email: mail@example.com
+          AffiliateLink: http://
+        Branding:
+          PaymentFormUrl: http://
+          LogoUrl: http://yourdomain.com/logo.png
+          Website: http://example.com
+          AddLogoToSubAccountsEmails: true
+          EnablePrivateBranding: true
+          EnablePrivateBrandingCustomHeader: true
+          SupportLink: http://help.yourdomain.com
+          PrivateBrandingUrl: mailing.yourdomain.com
+          PrivateBrandingCustomHeader: PrivateBrandingCustomHeader
+        Usage:
+          Reputation: 100
+          TotalEmailsSent: 1000
+          MonthlyEmailsSent: 1000
+          VerifiedEmails: 0
+          VerificationLimit: 6
+        Billing:
+          Credit: 1000
+          EmailCredits: 1000
+          PricePerEmail: 1000
+          AccountPaymentUrl: http://payments.yourdomain.com
+          AutoCreditStatus: "Off"
+          AutoCreditLevel: 100
+          AutoCreditAmount: 500
+        Sending:
+          DeliveryReason: Reason
+          Smtp: smtp.yourdomain.com
+          SmtpAlternative: smtp2.yourdomain.com
+          DailySendLimit: 100000
+          LinkTracking: true
+          ContentTransferEncoding: Base64
+        Features:
+          EnableContactFeatures: true
+          NeedsSMSVerification: true
+          IsGoogleAccount: true
+          IsEELogoRequired: true
+          IsTrusted: true
+          DisableGlobalContacts: true
+          UntrustedDeviceAlertDisabled: true
+      properties:
+        Identity:
+          $ref: "#/components/schemas/IdentityDetails"
+        Profile:
+          $ref: "#/components/schemas/ProfileDetails"
+        Branding:
+          $ref: "#/components/schemas/BrandingDetails"
+        Usage:
+          $ref: "#/components/schemas/UsageDetails"
+        Billing:
+          $ref: "#/components/schemas/BillingDetails"
+        Sending:
+          $ref: "#/components/schemas/SendingDetails"
+        Features:
+          $ref: "#/components/schemas/FeatureDetails"
+      type: object
     AccountStatusEnum:
       default: Disabled
       enum:
@@ -3950,24 +4091,52 @@ components:
       - NeverSignedIn
       - Active
       type: string
+    AccountSummary:
+      description: An account the authenticated API key can use.
+      example:
+        PublicAccountID: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
+        Email: mail@example.com
+        IsSubaccount: true
+        IsCurrentAccount: true
+      properties:
+        PublicAccountID:
+          description: Public key for limited access to your Account such as contact/add
+            so you can use it safely on public websites.
+          example: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
+          format: string
+          type: string
+        Email:
+          description: Proper email address.
+          example: mail@example.com
+          format: string
+          type: string
+        IsSubaccount:
+          description: "True, if this Account is a Sub-Account. Otherwise, false"
+          example: true
+          format: boolean
+          type: boolean
+        IsCurrentAccount:
+          format: boolean
+          type: boolean
+      type: object
     ApiKey:
       description: ApiKey info
       example:
-        RestrictAccessToIPRange:
-        - RestrictAccessToIPRange
-        - RestrictAccessToIPRange
-        DateCreated: 2000-01-23T04:56:07.000+00:00
-        LastUse: 2000-01-23T04:56:07.000+00:00
-        Expires: 2000-01-23T04:56:07.000+00:00
         AccessLevel:
         - None
         - None
         Name: Name
+        DateCreated: 2000-01-23T04:56:07.000+00:00
+        LastUse: 2000-01-23T04:56:07.000+00:00
+        Expires: 2000-01-23T04:56:07.000+00:00
+        RestrictAccessToIPRange:
+        - RestrictAccessToIPRange
+        - RestrictAccessToIPRange
       properties:
         AccessLevel:
           description: Access level or permission to be assigned to this ApiKey.
           items:
-            $ref: '#/components/schemas/AccessLevel'
+            $ref: "#/components/schemas/AccessLevel"
           type: array
         Name:
           description: Name of the ApiKey.
@@ -3999,15 +4168,15 @@ components:
     ApiKeyPayload:
       description: Create a new ApiKey
       example:
-        Subaccount: Subaccount
-        RestrictAccessToIPRange:
-        - RestrictAccessToIPRange
-        - RestrictAccessToIPRange
-        Expires: 2000-01-23T04:56:07.000+00:00
+        Name: Name
         AccessLevel:
         - None
         - None
-        Name: Name
+        Expires: 2000-01-23T04:56:07.000+00:00
+        RestrictAccessToIPRange:
+        - RestrictAccessToIPRange
+        - RestrictAccessToIPRange
+        Subaccount: Subaccount
       properties:
         Name:
           description: Name of the ApiKey for ease of reference.
@@ -4016,7 +4185,7 @@ components:
         AccessLevel:
           description: Access level or permission to be assigned to this ApiKey.
           items:
-            $ref: '#/components/schemas/AccessLevel'
+            $ref: "#/components/schemas/AccessLevel"
           type: array
         Expires:
           description: Date this ApiKey expires.
@@ -4038,6 +4207,55 @@ components:
       - AccessLevel
       - Name
       type: object
+    BillingDetails:
+      description: "Current account balance, pricing, and automatic credit settings."
+      example:
+        Credit: 1000
+        EmailCredits: 1000
+        PricePerEmail: 1000
+        AccountPaymentUrl: http://payments.yourdomain.com
+        AutoCreditStatus: "Off"
+        AutoCreditLevel: 100
+        AutoCreditAmount: 500
+      properties:
+        Credit:
+          description: 'Current credit in Account for Pay as you go plans. '
+          example: 1000
+          format: number
+          type: number
+        EmailCredits:
+          description: Amount of email credits
+          example: 1000
+          format: int32
+          type: integer
+        PricePerEmail:
+          description: Amount of emails sent from this Account
+          example: 1000
+          format: number
+          type: number
+        AccountPaymentUrl:
+          description: URL for making payments.
+          example: http://payments.yourdomain.com
+          format: string
+          type: string
+        AutoCreditStatus:
+          description: Status of automatic payments configuration.
+          example: "Off"
+          format: string
+          type: string
+        AutoCreditLevel:
+          description: "When AutoCreditStatus is Enabled, the credit level that triggers\
+            \ the credit to be recharged."
+          example: 100
+          format: number
+          type: number
+        AutoCreditAmount:
+          description: "When AutoCreditStatus is Enabled, the amount of credit to\
+            \ be recharged."
+          example: 500
+          format: number
+          type: number
+      type: object
     BodyContentType:
       default: HTML
       description: Type of body part
@@ -4056,7 +4274,7 @@ components:
         Charset: Charset
       properties:
         ContentType:
-          $ref: '#/components/schemas/BodyContentType'
+          $ref: "#/components/schemas/BodyContentType"
         Content:
           description: Actual content of the body part
           format: string
@@ -4069,79 +4287,133 @@ components:
       required:
       - ContentType
       type: object
+    BrandingDetails:
+      description: Customer-visible branding configuration.
+      example:
+        PaymentFormUrl: http://
+        LogoUrl: http://yourdomain.com/logo.png
+        Website: http://example.com
+        AddLogoToSubAccountsEmails: true
+        EnablePrivateBranding: true
+        EnablePrivateBrandingCustomHeader: true
+        SupportLink: http://help.yourdomain.com
+        PrivateBrandingUrl: mailing.yourdomain.com
+        PrivateBrandingCustomHeader: PrivateBrandingCustomHeader
+      properties:
+        PaymentFormUrl:
+          description: URL form for payments.
+          example: http://
+          format: string
+          type: string
+        LogoUrl:
+          description: URL to your logo image.
+          example: http://yourdomain.com/logo.png
+          format: string
+          type: string
+        Website:
+          description: HTTP address of your website.
+          example: http://example.com
+          format: string
+          type: string
+        AddLogoToSubAccountsEmails:
+          format: boolean
+          type: boolean
+        EnablePrivateBranding:
+          description: "True: Turn on or off ability to send mails under your brand.\
+            \ Otherwise, false"
+          example: true
+          format: boolean
+          type: boolean
+        EnablePrivateBrandingCustomHeader:
+          format: boolean
+          type: boolean
+        SupportLink:
+          description: Address to your support.
+          example: http://help.yourdomain.com
+          format: string
+          type: string
+        PrivateBrandingUrl:
+          description: Subdomain for your rebranded service
+          example: mailing.yourdomain.com
+          format: string
+          type: string
+        PrivateBrandingCustomHeader:
+          format: string
+          type: string
+      type: object
     Campaign:
       example:
+        Content:
+        - Poolname: My Custom Pool
+          From: John Doe <email@domain.com>
+          ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
+          Subject: Hello!
+          TemplateName: Template01
+          AttachFiles:
+          - preuploaded.jpg
+          Utm:
+            Source: Source
+            Medium: Medium
+            Campaign: Campaign
+            Content: Content
+        - Poolname: My Custom Pool
+          From: John Doe <email@domain.com>
+          ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
+          Subject: Hello!
+          TemplateName: Template01
+          AttachFiles:
+          - preuploaded.jpg
+          Utm:
+            Source: Source
+            Medium: Medium
+            Campaign: Campaign
+            Content: Content
+        Name: Name
         Status: Deleted
+        Recipients:
+          ListNames:
+          - ListNames
+          - ListNames
+          SegmentNames:
+          - SegmentNames
+          - SegmentNames
+        ExcludedRecipients:
+          ListNames:
+          - ListNames
+          - ListNames
+          SegmentNames:
+          - SegmentNames
+          - SegmentNames
         Options:
-          TrackClicks: true
-          TriggerCount: 6
-          ScheduleFor: 2000-01-23T04:56:07.000+00:00
-          SendAtLocalTime: true
-          TriggerFrequency: 0.8008281904610115
           DeliveryOptimization: None
           TrackOpens: true
+          TrackClicks: true
+          ScheduleFor: 2000-01-23T04:56:07.000+00:00
+          TriggerFrequency: 0.8008281904610115
+          TriggerCount: 6
           SplitOptions:
             OptimizeFor: Opens
             OptimizePeriodMinutes: 30
-        Recipients:
-          SegmentNames:
-          - SegmentNames
-          - SegmentNames
-          ListNames:
-          - ListNames
-          - ListNames
-        Content:
-        - ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
-          Poolname: My Custom Pool
-          TemplateName: Template01
-          From: John Doe <email@domain.com>
-          AttachFiles:
-          - preuploaded.jpg
-          Subject: Hello!
-          Utm:
-            Campaign: Campaign
-            Medium: Medium
-            Content: Content
-            Source: Source
-        - ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
-          Poolname: My Custom Pool
-          TemplateName: Template01
-          From: John Doe <email@domain.com>
-          AttachFiles:
-          - preuploaded.jpg
-          Subject: Hello!
-          Utm:
-            Campaign: Campaign
-            Medium: Medium
-            Content: Content
-            Source: Source
-        ExcludedRecipients:
-          SegmentNames:
-          - SegmentNames
-          - SegmentNames
-          ListNames:
-          - ListNames
-          - ListNames
-        Name: Name
+          SendAtLocalTime: true
       properties:
         Content:
           description: Campaign's email content. Provide multiple items to send an
             A/X Split Campaign
           items:
-            $ref: '#/components/schemas/CampaignTemplate'
+            $ref: "#/components/schemas/CampaignTemplate"
           type: array
         Name:
           description: Campaign name
           format: string
           type: string
         Status:
-          $ref: '#/components/schemas/CampaignStatus'
+          $ref: "#/components/schemas/CampaignStatus"
         Recipients:
-          $ref: '#/components/schemas/CampaignRecipient'
+          $ref: "#/components/schemas/CampaignRecipient"
         ExcludedRecipients:
-          $ref: '#/components/schemas/CampaignRecipient'
+          $ref: "#/components/schemas/CampaignRecipient"
         Options:
-          $ref: '#/components/schemas/CampaignOptions'
+          $ref: "#/components/schemas/CampaignOptions"
       required:
       - Name
       - Recipients
@@ -4149,19 +4421,19 @@ components:
     CampaignOptions:
       description: Different send options for a Campaign
       example:
-        TrackClicks: true
-        TriggerCount: 6
-        ScheduleFor: 2000-01-23T04:56:07.000+00:00
-        SendAtLocalTime: true
-        TriggerFrequency: 0.8008281904610115
         DeliveryOptimization: None
         TrackOpens: true
+        TrackClicks: true
+        ScheduleFor: 2000-01-23T04:56:07.000+00:00
+        TriggerFrequency: 0.8008281904610115
+        TriggerCount: 6
         SplitOptions:
           OptimizeFor: Opens
           OptimizePeriodMinutes: 30
+        SendAtLocalTime: true
       properties:
         DeliveryOptimization:
-          $ref: '#/components/schemas/DeliveryOptimizationType'
+          $ref: "#/components/schemas/DeliveryOptimizationType"
         TrackOpens:
           description: "Should the opens be tracked? If no value has been provided,\
             \ Account's default setting will be used."
@@ -4191,7 +4463,7 @@ components:
           format: int32
           type: integer
         SplitOptions:
-          $ref: '#/components/schemas/SplitOptions'
+          $ref: "#/components/schemas/SplitOptions"
         SendAtLocalTime:
           description: Send email at local time of contact.
           format: boolean
@@ -4202,12 +4474,12 @@ components:
     CampaignRecipient:
       description: A set of lists and segments names to read recipients from
       example:
-        SegmentNames:
-        - SegmentNames
-        - SegmentNames
         ListNames:
         - ListNames
         - ListNames
+        SegmentNames:
+        - SegmentNames
+        - SegmentNames
       properties:
         ListNames:
           description: Names of lists from your Account to read recipients from
@@ -4237,18 +4509,18 @@ components:
     CampaignTemplate:
       description: Content of a Campaign
       example:
-        ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
         Poolname: My Custom Pool
-        TemplateName: Template01
         From: John Doe <email@domain.com>
+        ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
+        Subject: Hello!
+        TemplateName: Template01
         AttachFiles:
         - preuploaded.jpg
-        Subject: Hello!
         Utm:
-          Campaign: Campaign
-          Medium: Medium
-          Content: Content
           Source: Source
+          Medium: Medium
+          Campaign: Campaign
+          Content: Content
       properties:
         Poolname:
           description: Name of your custom IP Pool to be used in the sending process
@@ -4286,7 +4558,7 @@ components:
             type: string
           type: array
         Utm:
-          $ref: '#/components/schemas/Utm'
+          $ref: "#/components/schemas/Utm"
       required:
       - From
       type: object
@@ -4302,20 +4574,20 @@ components:
     ChannelLogStatusSummary:
       description: Summary of channel log status
       example:
-        NotDelivered: 0
-        Opened: 1000
-        Recipients: 1234
-        Delivered: 1000
-        Clicked: 1000
-        EmailTotal: 1234
-        Inbound: 1000
-        SmsTotal: 12
         ChannelName: ChannelName
+        Recipients: 1234
+        EmailTotal: 1234
+        SmsTotal: 12
+        Delivered: 1000
         Bounced: 1000
         InProgress: 1234
-        Complaints: 1000
-        ManualCancel: 1000
+        Opened: 1000
+        Clicked: 1000
         Unsubscribed: 1000
+        Complaints: 1000
+        Inbound: 1000
+        ManualCancel: 1000
+        NotDelivered: 0
       properties:
         ChannelName:
           description: Channel name
@@ -4396,9 +4668,9 @@ components:
       type: string
     ConsentData:
       example:
-        ConsentTracking: Unknown
-        ConsentDate: 2000-01-23T04:56:07.000+00:00
         ConsentIP: 192.168.0.1
+        ConsentDate: 2000-01-23T04:56:07.000+00:00
+        ConsentTracking: Unknown
       properties:
         ConsentIP:
           description: IP address of consent to send this contact(s) your email. If
@@ -4413,7 +4685,7 @@ components:
           nullable: true
           type: string
         ConsentTracking:
-          $ref: '#/components/schemas/ConsentTracking'
+          $ref: "#/components/schemas/ConsentTracking"
       type: object
     ConsentTracking:
       default: Unknown
@@ -4425,34 +4697,34 @@ components:
     Contact:
       description: Contact
       example:
-        Status: Transactional
-        CustomFields:
-          city: New York
-          age: "34"
         Email: mail@example.com
-        SourceInfo: SourceInfo
-        StatusChangeDate: 2000-01-23T04:56:07.000+00:00
-        Consent:
-          ConsentTracking: Unknown
-          ConsentDate: 2000-01-23T04:56:07.000+00:00
-          ConsentIP: 192.168.0.1
+        Status: Transactional
         FirstName: Fred
+        LastName: Flintstone
+        CustomFields:
+          age: "34"
+          city: New York
+        Consent:
+          ConsentIP: 192.168.0.1
+          ConsentDate: 2000-01-23T04:56:07.000+00:00
+          ConsentTracking: Unknown
+        Source: DeliveryApi
+        SourceInfo: SourceInfo
+        DateAdded: 2000-01-23T04:56:07.000+00:00
         DateUpdated: 2000-01-23T04:56:07.000+00:00
+        StatusChangeDate: 2000-01-23T04:56:07.000+00:00
         Activity:
-          LastIP: LastIP
-          LastOpened: 2000-01-23T04:56:07.000+00:00
+          TotalSent: 1000
+          TotalOpened: 1000
+          TotalClicked: 1000
           TotalFailed: 1000
           LastSent: 2000-01-23T04:56:07.000+00:00
-          LastFailed: 2000-01-23T04:56:07.000+00:00
+          LastOpened: 2000-01-23T04:56:07.000+00:00
           LastClicked: 2000-01-23T04:56:07.000+00:00
-          TotalSent: 1000
-          FriendlyErrorMessage: FriendlyErrorMessage
-          TotalClicked: 1000
+          LastFailed: 2000-01-23T04:56:07.000+00:00
+          LastIP: LastIP
           ErrorCode: 0
-          TotalOpened: 1000
-        LastName: Flintstone
-        DateAdded: 2000-01-23T04:56:07.000+00:00
-        Source: DeliveryApi
+          FriendlyErrorMessage: FriendlyErrorMessage
       properties:
         Email:
           description: Proper email address.
@@ -4460,7 +4732,7 @@ components:
           format: string
           type: string
         Status:
-          $ref: '#/components/schemas/ContactStatus'
+          $ref: "#/components/schemas/ContactStatus"
         FirstName:
           description: First name.
           example: Fred
@@ -4477,13 +4749,13 @@ components:
           description: A key-value collection of custom contact fields which can be
             used in the system.
           example:
-            city: New York
             age: "34"
+            city: New York
           type: object
         Consent:
-          $ref: '#/components/schemas/ConsentData'
+          $ref: "#/components/schemas/ConsentData"
         Source:
-          $ref: '#/components/schemas/ContactSource'
+          $ref: "#/components/schemas/ContactSource"
         SourceInfo:
           format: string
           type: string
@@ -4502,21 +4774,21 @@ components:
           nullable: true
           type: string
         Activity:
-          $ref: '#/components/schemas/ContactActivity'
+          $ref: "#/components/schemas/ContactActivity"
       type: object
     ContactActivity:
       example:
-        LastIP: LastIP
-        LastOpened: 2000-01-23T04:56:07.000+00:00
+        TotalSent: 1000
+        TotalOpened: 1000
+        TotalClicked: 1000
         TotalFailed: 1000
         LastSent: 2000-01-23T04:56:07.000+00:00
-        LastFailed: 2000-01-23T04:56:07.000+00:00
+        LastOpened: 2000-01-23T04:56:07.000+00:00
         LastClicked: 2000-01-23T04:56:07.000+00:00
-        TotalSent: 1000
-        FriendlyErrorMessage: FriendlyErrorMessage
-        TotalClicked: 1000
+        LastFailed: 2000-01-23T04:56:07.000+00:00
+        LastIP: LastIP
         ErrorCode: 0
-        TotalOpened: 1000
+        FriendlyErrorMessage: FriendlyErrorMessage
       properties:
         TotalSent:
           description: Total emails sent.
@@ -4579,17 +4851,17 @@ components:
       type: object
     ContactPayload:
       example:
-        Status: Transactional
-        CustomFields:
-          city: New York
-          age: "34"
         Email: mail@example.com
-        Consent:
-          ConsentTracking: Unknown
-          ConsentDate: 2000-01-23T04:56:07.000+00:00
-          ConsentIP: 192.168.0.1
+        Status: Transactional
         FirstName: Fred
         LastName: Flintstone
+        CustomFields:
+          age: "34"
+          city: New York
+        Consent:
+          ConsentIP: 192.168.0.1
+          ConsentDate: 2000-01-23T04:56:07.000+00:00
+          ConsentTracking: Unknown
       properties:
         Email:
           description: Proper email address.
@@ -4597,7 +4869,7 @@ components:
           format: string
           type: string
         Status:
-          $ref: '#/components/schemas/ContactStatus'
+          $ref: "#/components/schemas/ContactStatus"
         FirstName:
           description: First name.
           example: Fred
@@ -4614,11 +4886,11 @@ components:
           description: A key-value collection of custom contact fields which can be
             used in the system. Only already existing custom fields will be saved.
           example:
-            city: New York
             age: "34"
+            city: New York
           type: object
         Consent:
-          $ref: '#/components/schemas/ConsentData'
+          $ref: "#/components/schemas/ConsentData"
       required:
       - Email
       type: object
@@ -4650,11 +4922,11 @@ components:
       type: string
     ContactUpdatePayload:
       example:
-        CustomFields:
-          city: New York
-          age: "34"
         FirstName: Fred
         LastName: Flintstone
+        CustomFields:
+          age: "34"
+          city: New York
       properties:
         FirstName:
           description: First name.
@@ -4672,25 +4944,48 @@ components:
           description: A key-value collection of custom contact fields which can be
             used in the system.
           example:
-            city: New York
             age: "34"
+            city: New York
           type: object
       type: object
-    DeliveryOptimizationType:
-      default: None
-      enum:
-      - None
-      - ToEngagedFirst
-      - ByOpenTime
-      type: string
+    ContactsList:
+      description: "List of Lists, with detailed data about its contents."
+      example:
+        ListName: My List 1
+        PublicListID: E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F
+        DateAdded: 2000-01-23T04:56:07.000+00:00
+        AllowUnsubscribe: false
+      properties:
+        ListName:
+          description: Name of your list.
+          example: My List 1
+          format: string
+          type: string
+        PublicListID:
+          description: ID code of list. Please note that this is different from the
+            listid field.
+          example: E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F
+          format: guid
+          nullable: true
+          type: string
+        DateAdded:
+          description: Date of creation in YYYY-MM-DDThh:ii:ss format
+          format: date-time
+          type: string
+        AllowUnsubscribe:
+          description: "True: Allow unsubscribing from this list. Otherwise, false"
+          example: false
+          format: boolean
+          type: boolean
+      type: object
     DKIMRecord:
       description: Content of the DKIM record to be added to DNS for the domain.
       example:
+        Selector: Selector
         PublicKey: PublicKey
+        HostName: HostName
         RecordValue: RecordValue
         Domain: example.com
-        HostName: HostName
-        Selector: Selector
       properties:
         Selector:
           format: string
@@ -4710,36 +5005,43 @@ components:
           format: string
           type: string
       type: object
+    DeliveryOptimizationType:
+      default: None
+      enum:
+      - None
+      - ToEngagedFirst
+      - ByOpenTime
+      type: string
     DomainData:
       description: "Domain data, with information about domain records."
       example:
         ValidationLog: ValidationLog
-        WasEverVerified: true
-        Ownership: Current
-        VERP: true
-        IsCustomBouncesDomainDefault: true
-        CertificateStatus: ErrorOccured
+        Domain: example.com
+        DefaultDomain: true
         Spf: true
         Dkim: true
         MX: true
         DMARC: true
-        IsMarkedForDeletion: true
-        CustomBouncesDomain: CustomBouncesDomain
-        DefaultDomain: true
         IsRewriteDomainValid: true
-        TrackingStatus: Validated
+        Verify: true
         Type: None
+        TrackingStatus: Validated
+        CertificateStatus: ErrorOccured
+        CertificateExpiryDate: 2000-01-23T04:56:07.000+00:00
         CertificateValidationError: CertificateValidationError
+        TrackingTypeUserRequest: null
+        VERP: true
+        CustomBouncesDomain: CustomBouncesDomain
+        IsCustomBouncesDomainDefault: true
+        WasEverVerified: true
+        IsMarkedForDeletion: true
+        Ownership: Current
         DKIMRecord:
+          Selector: Selector
           PublicKey: PublicKey
+          HostName: HostName
           RecordValue: RecordValue
           Domain: example.com
-          HostName: HostName
-          Selector: Selector
-        CertificateExpiryDate: 2000-01-23T04:56:07.000+00:00
-        Domain: example.com
-        Verify: true
-        TrackingTypeUserRequest: null
       properties:
         ValidationLog:
           description: Domain validation results - when domain has been running through
@@ -4784,11 +5086,11 @@ components:
           format: boolean
           type: boolean
         Type:
-          $ref: '#/components/schemas/TrackingType'
+          $ref: "#/components/schemas/TrackingType"
         TrackingStatus:
-          $ref: '#/components/schemas/TrackingValidationStatus'
+          $ref: "#/components/schemas/TrackingValidationStatus"
         CertificateStatus:
-          $ref: '#/components/schemas/CertificateValidationStatus'
+          $ref: "#/components/schemas/CertificateValidationStatus"
         CertificateExpiryDate:
           format: date-time
           nullable: true
@@ -4798,7 +5100,7 @@ components:
           format: string
           type: string
         TrackingTypeUserRequest:
-          $ref: '#/components/schemas/TrackingType'
+          $ref: "#/components/schemas/TrackingType"
         VERP:
           format: boolean
           type: boolean
@@ -4815,39 +5117,39 @@ components:
           format: boolean
           type: boolean
         Ownership:
-          $ref: '#/components/schemas/DomainOwner'
+          $ref: "#/components/schemas/DomainOwner"
         DKIMRecord:
-          $ref: '#/components/schemas/DKIMRecord'
+          $ref: "#/components/schemas/DKIMRecord"
       type: object
     DomainDetail:
       description: "Domain data, with information about domain records."
       example:
-        WasEverVerified: true
-        Ownership: Current
-        VERP: true
-        IsCustomBouncesDomainDefault: true
-        CertificateStatus: ErrorOccured
+        Domain: example.com
+        DefaultDomain: true
         Spf: true
         Dkim: true
         MX: true
         DMARC: true
-        IsMarkedForDeletion: true
-        CustomBouncesDomain: CustomBouncesDomain
-        DefaultDomain: true
         IsRewriteDomainValid: true
-        TrackingStatus: Validated
+        Verify: true
         Type: None
+        TrackingStatus: Validated
+        CertificateStatus: ErrorOccured
+        CertificateExpiryDate: 2000-01-23T04:56:07.000+00:00
         CertificateValidationError: CertificateValidationError
+        TrackingTypeUserRequest: null
+        VERP: true
+        CustomBouncesDomain: CustomBouncesDomain
+        IsCustomBouncesDomainDefault: true
+        WasEverVerified: true
+        IsMarkedForDeletion: true
+        Ownership: Current
         DKIMRecord:
+          Selector: Selector
           PublicKey: PublicKey
+          HostName: HostName
           RecordValue: RecordValue
           Domain: example.com
-          HostName: HostName
-          Selector: Selector
-        CertificateExpiryDate: 2000-01-23T04:56:07.000+00:00
-        Domain: example.com
-        Verify: true
-        TrackingTypeUserRequest: null
       properties:
         Domain:
           description: Name of selected domain.
@@ -4887,11 +5189,11 @@ components:
           format: boolean
           type: boolean
         Type:
-          $ref: '#/components/schemas/TrackingType'
+          $ref: "#/components/schemas/TrackingType"
         TrackingStatus:
-          $ref: '#/components/schemas/TrackingValidationStatus'
+          $ref: "#/components/schemas/TrackingValidationStatus"
         CertificateStatus:
-          $ref: '#/components/schemas/CertificateValidationStatus'
+          $ref: "#/components/schemas/CertificateValidationStatus"
         CertificateExpiryDate:
           format: date-time
           nullable: true
@@ -4901,7 +5203,7 @@ components:
           format: string
           type: string
         TrackingTypeUserRequest:
-          $ref: '#/components/schemas/TrackingType'
+          $ref: "#/components/schemas/TrackingType"
         VERP:
           format: boolean
           type: boolean
@@ -4918,9 +5220,9 @@ components:
           format: boolean
           type: boolean
         Ownership:
-          $ref: '#/components/schemas/DomainOwner'
+          $ref: "#/components/schemas/DomainOwner"
         DKIMRecord:
-          $ref: '#/components/schemas/DKIMRecord'
+          $ref: "#/components/schemas/DKIMRecord"
       type: object
     DomainOwner:
       default: Current
@@ -4930,8 +5232,8 @@ components:
       type: string
     DomainPayload:
       example:
-        SetAsDefault: true
         Domain: example.com
+        SetAsDefault: true
       properties:
         Domain:
           description: Name of selected domain.
@@ -4944,13 +5246,13 @@ components:
       type: object
     DomainUpdatePayload:
       example:
-        VERP: true
-        IsCustomBouncesDomainDefault: true
         CertificateStatus: ErrorOccured
+        VERP: true
         CustomBouncesDomain: CustomBouncesDomain
+        IsCustomBouncesDomainDefault: true
       properties:
         CertificateStatus:
-          $ref: '#/components/schemas/CertificateValidationStatus'
+          $ref: "#/components/schemas/CertificateValidationStatus"
         VERP:
           format: boolean
           type: boolean
@@ -4964,19 +5266,6 @@ components:
     EmailContent:
       description: Proper e-mail content
       example:
-        ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
-        Merge:
-          city: New York
-          age: "34"
-        Headers:
-          city: New York
-          age: "34"
-        Postback: Postback
-        EnvelopeFrom: John Doe <email@domain.com>
-        TemplateName: Template01
-        From: John Doe <email@domain.com>
-        AttachFiles:
-        - preuploaded.jpg
         Body:
         - ContentType: HTML
           Content: Content
@@ -4984,27 +5273,40 @@ components:
         - ContentType: HTML
           Content: Content
           Charset: Charset
+        Merge:
+          age: "34"
+          city: New York
         Attachments:
-        - ContentType: ContentType
-          Size: 0
-          BinaryContent: BinaryContent
+        - BinaryContent: BinaryContent
           Name: Name
-        - ContentType: ContentType
+          ContentType: ContentType
           Size: 0
-          BinaryContent: BinaryContent
+        - BinaryContent: BinaryContent
           Name: Name
+          ContentType: ContentType
+          Size: 0
+        Headers:
+          age: "34"
+          city: New York
+        Postback: Postback
+        EnvelopeFrom: John Doe <email@domain.com>
+        From: John Doe <email@domain.com>
+        ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
         Subject: Hello!
+        TemplateName: Template01
+        AttachFiles:
+        - preuploaded.jpg
         Utm:
-          Campaign: Campaign
-          Medium: Medium
-          Content: Content
           Source: Source
+          Medium: Medium
+          Campaign: Campaign
+          Content: Content
       properties:
         Body:
           description: "List of e-mail body parts, with user-provided MIME types (text/html,\
             \ text/plain etc)"
           items:
-            $ref: '#/components/schemas/BodyPart'
+            $ref: "#/components/schemas/BodyPart"
           type: array
         Merge:
           additionalProperties:
@@ -5013,21 +5315,21 @@ components:
             \ recipients. Should be used in e-mail body like so: {firstname}, {lastname}\
             \ etc."
           example:
-            city: New York
             age: "34"
+            city: New York
           type: object
         Attachments:
           description: Attachments provided by sending binary data
           items:
-            $ref: '#/components/schemas/MessageAttachment'
+            $ref: "#/components/schemas/MessageAttachment"
           type: array
         Headers:
           additionalProperties:
             type: string
           description: A key-value collection of custom e-mail headers.
           example:
-            city: New York
             age: "34"
+            city: New York
           type: object
         Postback:
           description: Postback header.
@@ -5070,58 +5372,58 @@ components:
             type: string
           type: array
         Utm:
-          $ref: '#/components/schemas/Utm'
+          $ref: "#/components/schemas/Utm"
       required:
       - From
       type: object
     EmailData:
       example:
-        Status:
-          Status: All
-          DateOpened: 2000-01-23T04:56:07.000+00:00
-          StatusName: StatusName
-          From: From
-          Date: 2000-01-23T04:56:07.000+00:00
-          TransactionID: TransactionID
-          DateSent: 2000-01-23T04:56:07.000+00:00
-          StatusChangeDate: 2000-01-23T04:56:07.000+00:00
-          ErrorCategory: Unknown
-          DateClicked: 2000-01-23T04:56:07.000+00:00
-          EnvelopeFrom: EnvelopeFrom
-          To: To
-          ErrorMessage: ErrorMessage
         Preview:
-          From: From
           Body: Body
           Subject: Hello!
+          From: From
         Attachments:
-        - ExpirationDate: 2000-01-23T04:56:07.000+00:00
-          ContentType: image/jpeg
+        - FileName: filename.txt
           Size: 100
-          FileName: filename.txt
           DateAdded: 2000-01-23T04:56:07.000+00:00
-        - ExpirationDate: 2000-01-23T04:56:07.000+00:00
+          ExpirationDate: 2000-01-23T04:56:07.000+00:00
           ContentType: image/jpeg
+        - FileName: filename.txt
           Size: 100
-          FileName: filename.txt
           DateAdded: 2000-01-23T04:56:07.000+00:00
+          ExpirationDate: 2000-01-23T04:56:07.000+00:00
+          ContentType: image/jpeg
+        Status:
+          From: From
+          To: To
+          Date: 2000-01-23T04:56:07.000+00:00
+          Status: All
+          StatusName: StatusName
+          StatusChangeDate: 2000-01-23T04:56:07.000+00:00
+          DateSent: 2000-01-23T04:56:07.000+00:00
+          DateOpened: 2000-01-23T04:56:07.000+00:00
+          DateClicked: 2000-01-23T04:56:07.000+00:00
+          ErrorMessage: ErrorMessage
+          TransactionID: TransactionID
+          EnvelopeFrom: EnvelopeFrom
+          ErrorCategory: Unknown
       properties:
         Preview:
-          $ref: '#/components/schemas/EmailView'
+          $ref: "#/components/schemas/EmailView"
         Attachments:
           description: Attachments sent with the email
           items:
-            $ref: '#/components/schemas/FileInfo'
+            $ref: "#/components/schemas/FileInfo"
           type: array
         Status:
-          $ref: '#/components/schemas/EmailStatus'
+          $ref: "#/components/schemas/EmailStatus"
       type: object
     EmailJobFailedStatus:
       example:
-        Category: Category
         Address: Address
         Error: Error
         ErrorCode: 550
+        Category: Category
       properties:
         Address:
           format: string
@@ -5140,46 +5442,46 @@ components:
       type: object
     EmailJobStatus:
       example:
-        Status: Status
-        PendingCount: 1
-        RecipientsCount: 0
-        Opened:
-        - "1000"
-        Delivered:
-        - "1000"
-        Clicked:
-        - "1000"
-        ClickedCount: 1000
-        Failed:
-        - Category: Category
-          Address: Address
-          Error: Error
-          ErrorCode: 550
-        - Category: Category
-          Address: Address
-          Error: Error
-          ErrorCode: 550
-        AbuseReportsCount: 5
-        OpenedCount: 1000
-        DeliveredCount: 6
-        FailedCount: 1000
-        AbuseReports:
-        - AbuseReports
-        - AbuseReports
-        MessageIDs:
-        - MessageIDs
-        - MessageIDs
         ID: "123456"
-        UnsubscribedCount: 1000
-        SentCount: 1000
-        Pending:
-        - Pending
-        - Pending
+        Status: Status
+        RecipientsCount: 0
+        Failed:
+        - Address: Address
+          Error: Error
+          ErrorCode: 550
+          Category: Category
+        - Address: Address
+          Error: Error
+          ErrorCode: 550
+          Category: Category
+        FailedCount: 1000
         Sent:
         - Sent
         - Sent
+        SentCount: 1000
+        Delivered:
+        - "1000"
+        DeliveredCount: 6
+        Pending:
+        - Pending
+        - Pending
+        PendingCount: 1
+        Opened:
+        - "1000"
+        OpenedCount: 1000
+        Clicked:
+        - "1000"
+        ClickedCount: 1000
         Unsubscribed:
         - "1000"
+        UnsubscribedCount: 1000
+        AbuseReports:
+        - AbuseReports
+        - AbuseReports
+        AbuseReportsCount: 5
+        MessageIDs:
+        - MessageIDs
+        - MessageIDs
       properties:
         ID:
           description: ID number of your attachment
@@ -5195,7 +5497,7 @@ components:
           type: integer
         Failed:
           items:
-            $ref: '#/components/schemas/EmailJobFailedStatus'
+            $ref: "#/components/schemas/EmailJobFailedStatus"
           type: array
         FailedCount:
           description: Total emails failed.
@@ -5288,36 +5590,16 @@ components:
     EmailMessageData:
       description: Email data
       example:
-        Options:
-          TrackClicks: true
-          ChannelName: Channel01
-          PoolName: My Custom Pool
-          Encoding: UserProvided
-          TimeOffset: 6
-          TrackOpens: true
         Recipients:
         - Email: mail@example.com
           Fields:
-            city: New York
             age: "34"
+            city: New York
         - Email: mail@example.com
           Fields:
-            city: New York
             age: "34"
+            city: New York
         Content:
-          ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
-          Merge:
-            city: New York
-            age: "34"
-          Headers:
-            city: New York
-            age: "34"
-          Postback: Postback
-          EnvelopeFrom: John Doe <email@domain.com>
-          TemplateName: Template01
-          From: John Doe <email@domain.com>
-          AttachFiles:
-          - preuploaded.jpg
           Body:
           - ContentType: HTML
             Content: Content
@@ -5325,31 +5607,51 @@ components:
           - ContentType: HTML
             Content: Content
             Charset: Charset
+          Merge:
+            age: "34"
+            city: New York
           Attachments:
-          - ContentType: ContentType
-            Size: 0
-            BinaryContent: BinaryContent
+          - BinaryContent: BinaryContent
             Name: Name
-          - ContentType: ContentType
+            ContentType: ContentType
             Size: 0
-            BinaryContent: BinaryContent
+          - BinaryContent: BinaryContent
             Name: Name
+            ContentType: ContentType
+            Size: 0
+          Headers:
+            age: "34"
+            city: New York
+          Postback: Postback
+          EnvelopeFrom: John Doe <email@domain.com>
+          From: John Doe <email@domain.com>
+          ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
           Subject: Hello!
+          TemplateName: Template01
+          AttachFiles:
+          - preuploaded.jpg
           Utm:
-            Campaign: Campaign
-            Medium: Medium
-            Content: Content
             Source: Source
+            Medium: Medium
+            Campaign: Campaign
+            Content: Content
+        Options:
+          TimeOffset: 6
+          PoolName: My Custom Pool
+          ChannelName: Channel01
+          Encoding: UserProvided
+          TrackOpens: true
+          TrackClicks: true
       properties:
         Recipients:
           description: List of recipients
           items:
-            $ref: '#/components/schemas/EmailRecipient'
+            $ref: "#/components/schemas/EmailRecipient"
           type: array
         Content:
-          $ref: '#/components/schemas/EmailContent'
+          $ref: "#/components/schemas/EmailContent"
         Options:
-          $ref: '#/components/schemas/Options'
+          $ref: "#/components/schemas/Options"
       required:
       - Content
       - Recipients
@@ -5368,8 +5670,8 @@ components:
       example:
         Email: mail@example.com
         Fields:
-          city: New York
           age: "34"
+          city: New York
       properties:
         Email:
           description: Proper email address.
@@ -5382,8 +5684,8 @@ components:
           description: A key-value collection of merge fields which can be used in
             e-mail body.
           example:
-            city: New York
             age: "34"
+            city: New York
           type: object
       required:
       - Email
@@ -5404,44 +5706,22 @@ components:
           format: string
           type: string
       type: object
-    EmailsPayload:
-      description: "Provide either rule or a list of emails, not both."
-      example:
-        Rule: Rule
-        Emails:
-        - john.doe@sample.com
-      properties:
-        Rule:
-          description: "SQL-like rule. Sending 'All' as a value loads all resources\
-            \ of the given type. Help for building a segment rule can be found here:\
-            \ https://help.elasticemail.com/en/articles/5162182-segment-rules"
-          format: string
-          type: string
-        Emails:
-          description: Comma delimited list of contact emails
-          example:
-          - john.doe@sample.com
-          items:
-            format: string
-            type: string
-          type: array
-      type: object
     EmailStatus:
       description: Status information of the specified email
       example:
-        Status: All
-        DateOpened: 2000-01-23T04:56:07.000+00:00
-        StatusName: StatusName
         From: From
-        Date: 2000-01-23T04:56:07.000+00:00
-        TransactionID: TransactionID
-        DateSent: 2000-01-23T04:56:07.000+00:00
-        StatusChangeDate: 2000-01-23T04:56:07.000+00:00
-        ErrorCategory: Unknown
-        DateClicked: 2000-01-23T04:56:07.000+00:00
-        EnvelopeFrom: EnvelopeFrom
         To: To
+        Date: 2000-01-23T04:56:07.000+00:00
+        Status: All
+        StatusName: StatusName
+        StatusChangeDate: 2000-01-23T04:56:07.000+00:00
+        DateSent: 2000-01-23T04:56:07.000+00:00
+        DateOpened: 2000-01-23T04:56:07.000+00:00
+        DateClicked: 2000-01-23T04:56:07.000+00:00
         ErrorMessage: ErrorMessage
+        TransactionID: TransactionID
+        EnvelopeFrom: EnvelopeFrom
+        ErrorCategory: Unknown
       properties:
         From:
           description: Email address this email was sent from.
@@ -5456,7 +5736,7 @@ components:
           format: date-time
           type: string
         Status:
-          $ref: '#/components/schemas/LogJobStatus'
+          $ref: "#/components/schemas/LogJobStatus"
         StatusName:
           description: Name of email's status
           format: string
@@ -5493,42 +5773,22 @@ components:
           format: string
           type: string
         ErrorCategory:
-          $ref: '#/components/schemas/MessageCategoryEnum'
+          $ref: "#/components/schemas/MessageCategoryEnum"
       type: object
     EmailTransactionalMessageData:
       description: Email data
       example:
-        Options:
-          TrackClicks: true
-          ChannelName: Channel01
-          PoolName: My Custom Pool
-          Encoding: UserProvided
-          TimeOffset: 6
-          TrackOpens: true
         Recipients:
+          To:
+          - To
+          - To
           CC:
           - CC
           - CC
           BCC:
           - BCC
           - BCC
-          To:
-          - To
-          - To
         Content:
-          ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
-          Merge:
-            city: New York
-            age: "34"
-          Headers:
-            city: New York
-            age: "34"
-          Postback: Postback
-          EnvelopeFrom: John Doe <email@domain.com>
-          TemplateName: Template01
-          From: John Doe <email@domain.com>
-          AttachFiles:
-          - preuploaded.jpg
           Body:
           - ContentType: HTML
             Content: Content
@@ -5536,45 +5796,65 @@ components:
           - ContentType: HTML
             Content: Content
             Charset: Charset
+          Merge:
+            age: "34"
+            city: New York
           Attachments:
-          - ContentType: ContentType
-            Size: 0
-            BinaryContent: BinaryContent
+          - BinaryContent: BinaryContent
             Name: Name
-          - ContentType: ContentType
+            ContentType: ContentType
             Size: 0
-            BinaryContent: BinaryContent
+          - BinaryContent: BinaryContent
             Name: Name
+            ContentType: ContentType
+            Size: 0
+          Headers:
+            age: "34"
+            city: New York
+          Postback: Postback
+          EnvelopeFrom: John Doe <email@domain.com>
+          From: John Doe <email@domain.com>
+          ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
           Subject: Hello!
+          TemplateName: Template01
+          AttachFiles:
+          - preuploaded.jpg
           Utm:
-            Campaign: Campaign
-            Medium: Medium
-            Content: Content
             Source: Source
+            Medium: Medium
+            Campaign: Campaign
+            Content: Content
+        Options:
+          TimeOffset: 6
+          PoolName: My Custom Pool
+          ChannelName: Channel01
+          Encoding: UserProvided
+          TrackOpens: true
+          TrackClicks: true
       properties:
         Recipients:
-          $ref: '#/components/schemas/TransactionalRecipient'
+          $ref: "#/components/schemas/TransactionalRecipient"
         Content:
-          $ref: '#/components/schemas/EmailContent'
+          $ref: "#/components/schemas/EmailContent"
         Options:
-          $ref: '#/components/schemas/Options'
+          $ref: "#/components/schemas/Options"
       required:
       - Content
       - Recipients
       type: object
     EmailValidationResult:
       example:
+        Account: Account
+        Domain: example.com
+        Email: Email
+        SuggestedSpelling: SuggestedSpelling
         Disposable: true
         Role: true
-        PredictedStatus: None
-        Account: Account
-        SuggestedSpelling: SuggestedSpelling
-        Email: Email
-        PredictedScore: 0.8008281904610115
-        Domain: example.com
-        DateAdded: 2000-01-23T04:56:07.000+00:00
         Reason: Reason
+        DateAdded: 2000-01-23T04:56:07.000+00:00
         Result: None
+        PredictedScore: 0.8008281904610115
+        PredictedStatus: None
       properties:
         Account:
           description: Local part of an email
@@ -5610,13 +5890,13 @@ components:
           format: date-time
           type: string
         Result:
-          $ref: '#/components/schemas/EmailValidationStatus'
+          $ref: "#/components/schemas/EmailValidationStatus"
         PredictedScore:
           description: Predicted score
           format: single
           type: number
         PredictedStatus:
-          $ref: '#/components/schemas/EmailPredictedValidationStatus'
+          $ref: "#/components/schemas/EmailPredictedValidationStatus"
       type: object
     EmailValidationStatus:
       default: None
@@ -5630,9 +5910,9 @@ components:
     EmailView:
       description: Email details formatted in json
       example:
-        From: From
         Body: Body
         Subject: Hello!
+        From: From
       properties:
         Body:
           description: "Body (HTML, otherwise plain text) of email"
@@ -5648,6 +5928,28 @@ components:
           format: string
           type: string
       type: object
+    EmailsPayload:
+      description: "Provide either rule or a list of emails, not both."
+      example:
+        Rule: Rule
+        Emails:
+        - john.doe@sample.com
+      properties:
+        Rule:
+          description: "SQL-like rule. Sending 'All' as a value loads all resources\
+            \ of the given type. Help for building a segment rule can be found here:\
+            \ https://help.elasticemail.com/en/articles/5162182-segment-rules"
+          format: string
+          type: string
+        Emails:
+          description: Comma delimited list of contact emails
+          example:
+          - john.doe@sample.com
+          items:
+            format: string
+            type: string
+          type: array
+      type: object
     EncodingType:
       default: UserProvided
       description: Encoding type for the email headers
@@ -5659,12 +5961,6 @@ components:
       - QuotedPrintable
       - Base64
       - Uue
-      type: string
-    EventsOrderBy:
-      default: DateDescending
-      enum:
-      - DateDescending
-      - DateAscending
       type: string
     EventType:
       default: Submission
@@ -5682,6 +5978,12 @@ components:
       - TransactionalUnsubscribe
       - Suppress
       type: string
+    EventsOrderBy:
+      default: DateDescending
+      enum:
+      - DateDescending
+      - DateAscending
+      type: string
     ExportFileFormats:
       default: Csv
       description: Format of the exported file.
@@ -5692,8 +5994,8 @@ components:
       type: string
     ExportLink:
       example:
-        PublicExportID: E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F
         Link: Link
+        PublicExportID: E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F
       properties:
         Link:
           description: Direct URL to the exported file
@@ -5714,14 +6016,49 @@ components:
       - Ready
       - Expired
       type: string
+    FeatureDetails:
+      description: Account capabilities and customer-configurable feature flags.
+      example:
+        EnableContactFeatures: true
+        NeedsSMSVerification: true
+        IsGoogleAccount: true
+        IsEELogoRequired: true
+        IsTrusted: true
+        DisableGlobalContacts: true
+        UntrustedDeviceAlertDisabled: true
+      properties:
+        EnableContactFeatures:
+          description: "True, if you want to use Contact Delivery Tools.  Otherwise,\
+            \ false"
+          format: boolean
+          type: boolean
+        NeedsSMSVerification:
+          format: boolean
+          type: boolean
+        IsGoogleAccount:
+          format: boolean
+          type: boolean
+        IsEELogoRequired:
+          format: boolean
+          type: boolean
+        IsTrusted:
+          format: boolean
+          type: boolean
+        DisableGlobalContacts:
+          format: boolean
+          type: boolean
+        UntrustedDeviceAlertDisabled:
+          format: boolean
+          type: boolean
+      type: object
     FileInfo:
       description: File information
       example:
+        FileName: filename.txt
+        Size: 100
+        DateAdded: 2000-01-23T04:56:07.000+00:00
         ExpirationDate: 2000-01-23T04:56:07.000+00:00
         ContentType: image/jpeg
-        Size: 100
-        FileName: filename.txt
-        DateAdded: 2000-01-23T04:56:07.000+00:00
       properties:
         FileName:
           description: Name of your file including extension.
@@ -5752,9 +6089,9 @@ components:
       type: object
     FilePayload:
       example:
-        ContentType: ContentType
         BinaryContent: BinaryContent
         Name: attachment.txt
+        ContentType: ContentType
       properties:
         BinaryContent:
           description: Content of the file sent as binary data
@@ -5786,14 +6123,60 @@ components:
           format: int32
           type: integer
       type: object
+    IdentityDetails:
+      description: Public identity and lifecycle state of the account.
+      example:
+        PublicAccountID: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
+        IsSub: false
+        IsUser: true
+        SubAccountsCount: 1
+        StatusNumber: 1
+        StatusFormatted: Active
+        DateCreated: 2000-01-23T04:56:07.000+00:00
+      properties:
+        PublicAccountID:
+          description: Public key for limited access to your Account such as contact/add
+            so you can use it safely on public websites.
+          example: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
+          format: string
+          type: string
+        IsSub:
+          description: "True, if Account is a Sub-Account. Otherwise, false"
+          example: false
+          format: boolean
+          type: boolean
+        IsUser:
+          format: boolean
+          type: boolean
+        SubAccountsCount:
+          description: The number of Sub-Accounts this Account has.
+          example: 1
+          format: int64
+          nullable: true
+          type: integer
+        StatusNumber:
+          description: "Number of status: 1 - Active"
+          example: 1
+          format: int32
+          type: integer
+        StatusFormatted:
+          description: "Account status: Active"
+          example: Active
+          format: string
+          type: string
+        DateCreated:
+          description: Creation date.
+          format: date-time
+          type: string
+      type: object
     InboundPayload:
       example:
+        Filter: Filter
+        Name: Name
         FilterType: EmailAddress
         ActionType: ForwardToEmail
-        HttpAddress: HttpAddress
-        Filter: Filter
         EmailAddress: EmailAddress
-        Name: Name
+        HttpAddress: HttpAddress
       properties:
         Filter:
           description: Filter of the inbound data
@@ -5804,9 +6187,9 @@ components:
           format: string
           type: string
         FilterType:
-          $ref: '#/components/schemas/InboundRouteFilterType'
+          $ref: "#/components/schemas/InboundRouteFilterType"
         ActionType:
-          $ref: '#/components/schemas/InboundRouteActionType'
+          $ref: "#/components/schemas/InboundRouteActionType"
         EmailAddress:
           description: Email to forward the inbound to
           format: string
@@ -5824,12 +6207,12 @@ components:
     InboundRoute:
       example:
         PublicId: PublicId
-        FilterType: EmailAddress
-        ActionType: ForwardToEmail
-        Filter: Filter
-        SortOrder: 0
-        ActionParameter: ActionParameter
         Name: Name
+        FilterType: EmailAddress
+        Filter: Filter
+        ActionType: ForwardToEmail
+        ActionParameter: ActionParameter
+        SortOrder: 0
       properties:
         PublicId:
           format: string
@@ -5839,13 +6222,13 @@ components:
           format: string
           type: string
         FilterType:
-          $ref: '#/components/schemas/InboundRouteFilterType'
+          $ref: "#/components/schemas/InboundRouteFilterType"
         Filter:
           description: Filter of the inbound data
           format: string
           type: string
         ActionType:
-          $ref: '#/components/schemas/InboundRouteActionType'
+          $ref: "#/components/schemas/InboundRouteActionType"
         ActionParameter:
           description: URL address or Email to notify about the inbound
           format: string
@@ -5868,40 +6251,10 @@ components:
       - EmailAddress
       - Subject
       type: string
-    ContactsList:
-      description: "List of Lists, with detailed data about its contents."
-      example:
-        AllowUnsubscribe: false
-        ListName: My List 1
-        PublicListID: E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F
-        DateAdded: 2000-01-23T04:56:07.000+00:00
-      properties:
-        ListName:
-          description: Name of your list.
-          example: My List 1
-          format: string
-          type: string
-        PublicListID:
-          description: ID code of list. Please note that this is different from the
-            listid field.
-          example: E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F
-          format: guid
-          nullable: true
-          type: string
-        DateAdded:
-          description: Date of creation in YYYY-MM-DDThh:ii:ss format
-          format: date-time
-          type: string
-        AllowUnsubscribe:
-          description: "True: Allow unsubscribing from this list. Otherwise, false"
-          example: false
-          format: boolean
-          type: boolean
-      type: object
     ListPayload:
       example:
-        AllowUnsubscribe: false
         ListName: My List 1
+        AllowUnsubscribe: false
         Emails:
         - john.doe@sample.com
       properties:
@@ -5929,8 +6282,8 @@ components:
       type: object
     ListUpdatePayload:
       example:
-        AllowUnsubscribe: false
         NewListName: My List 2
+        AllowUnsubscribe: false
       properties:
         NewListName:
           description: Name of your list if you want to change it.
@@ -5960,19 +6313,19 @@ components:
     LogStatusSummary:
       description: Summary of log status
       example:
-        NotDelivered: 0
-        Opened: 1000
         Recipients: 1234
-        Delivered: 1000
-        Clicked: 1000
         EmailTotal: 1234
-        Inbound: 1000
         SmsTotal: 12
+        Delivered: 1000
         Bounced: 1000
         InProgress: 1234
-        Complaints: 1000
-        ManualCancel: 1000
+        Opened: 1000
+        Clicked: 1000
         Unsubscribed: 1000
+        Complaints: 1000
+        Inbound: 1000
+        ManualCancel: 1000
+        NotDelivered: 0
       properties:
         Recipients:
           description: Number of recipients
@@ -6042,32 +6395,12 @@ components:
       type: object
     MergeEmailPayload:
       example:
-        Options:
-          TrackClicks: true
-          ChannelName: Channel01
-          PoolName: My Custom Pool
-          Encoding: UserProvided
-          TimeOffset: 6
-          TrackOpens: true
         MergeFile:
-          ContentType: ContentType
-          Size: 0
           BinaryContent: BinaryContent
           Name: Name
+          ContentType: ContentType
+          Size: 0
         Content:
-          ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
-          Merge:
-            city: New York
-            age: "34"
-          Headers:
-            city: New York
-            age: "34"
-          Postback: Postback
-          EnvelopeFrom: John Doe <email@domain.com>
-          TemplateName: Template01
-          From: John Doe <email@domain.com>
-          AttachFiles:
-          - preuploaded.jpg
           Body:
           - ContentType: HTML
             Content: Content
@@ -6075,38 +6408,58 @@ components:
           - ContentType: HTML
             Content: Content
             Charset: Charset
+          Merge:
+            age: "34"
+            city: New York
           Attachments:
-          - ContentType: ContentType
-            Size: 0
-            BinaryContent: BinaryContent
+          - BinaryContent: BinaryContent
             Name: Name
-          - ContentType: ContentType
+            ContentType: ContentType
             Size: 0
-            BinaryContent: BinaryContent
+          - BinaryContent: BinaryContent
             Name: Name
+            ContentType: ContentType
+            Size: 0
+          Headers:
+            age: "34"
+            city: New York
+          Postback: Postback
+          EnvelopeFrom: John Doe <email@domain.com>
+          From: John Doe <email@domain.com>
+          ReplyTo: "John Doe <email@domain.com>,John Doe2 <email2@domain.com>"
           Subject: Hello!
+          TemplateName: Template01
+          AttachFiles:
+          - preuploaded.jpg
           Utm:
-            Campaign: Campaign
-            Medium: Medium
-            Content: Content
             Source: Source
+            Medium: Medium
+            Campaign: Campaign
+            Content: Content
+        Options:
+          TimeOffset: 6
+          PoolName: My Custom Pool
+          ChannelName: Channel01
+          Encoding: UserProvided
+          TrackOpens: true
+          TrackClicks: true
       properties:
         MergeFile:
-          $ref: '#/components/schemas/MessageAttachment'
+          $ref: "#/components/schemas/MessageAttachment"
         Content:
-          $ref: '#/components/schemas/EmailContent'
+          $ref: "#/components/schemas/EmailContent"
         Options:
-          $ref: '#/components/schemas/Options'
+          $ref: "#/components/schemas/Options"
       required:
       - Content
       - MergeFile
       type: object
     MessageAttachment:
       example:
-        ContentType: ContentType
-        Size: 0
         BinaryContent: BinaryContent
         Name: Name
+        ContentType: ContentType
+        Size: 0
       properties:
         BinaryContent:
           description: File's content as byte array (or a Base64 string)
@@ -6173,17 +6526,17 @@ components:
     NewApiKey:
       description: Newly generated ApiKey with Token
       example:
-        RestrictAccessToIPRange:
-        - RestrictAccessToIPRange
-        - RestrictAccessToIPRange
-        DateCreated: 2000-01-23T04:56:07.000+00:00
         Token: Token
-        LastUse: 2000-01-23T04:56:07.000+00:00
-        Expires: 2000-01-23T04:56:07.000+00:00
         AccessLevel:
         - None
         - None
         Name: Name
+        DateCreated: 2000-01-23T04:56:07.000+00:00
+        LastUse: 2000-01-23T04:56:07.000+00:00
+        Expires: 2000-01-23T04:56:07.000+00:00
+        RestrictAccessToIPRange:
+        - RestrictAccessToIPRange
+        - RestrictAccessToIPRange
       properties:
         Token:
           description: Unique token to be used in the system
@@ -6192,7 +6545,7 @@ components:
         AccessLevel:
           description: Access level or permission to be assigned to this ApiKey.
           items:
-            $ref: '#/components/schemas/AccessLevel'
+            $ref: "#/components/schemas/AccessLevel"
           type: array
         Name:
           description: Name of the ApiKey.
@@ -6224,22 +6577,22 @@ components:
     NewSmtpCredentials:
       description: Newly generated SMTP Credentials with Token
       example:
+        Token: Token
+        AccessLevel: None
+        Name: Name
+        DateCreated: 2000-01-23T04:56:07.000+00:00
+        LastUse: 2000-01-23T04:56:07.000+00:00
+        Expires: 2000-01-23T04:56:07.000+00:00
         RestrictAccessToIPRange:
         - RestrictAccessToIPRange
         - RestrictAccessToIPRange
-        DateCreated: 2000-01-23T04:56:07.000+00:00
-        Token: Token
-        LastUse: 2000-01-23T04:56:07.000+00:00
-        Expires: 2000-01-23T04:56:07.000+00:00
-        AccessLevel: None
-        Name: Name
       properties:
         Token:
           description: Unique token to be used in the system
           format: string
           type: string
         AccessLevel:
-          $ref: '#/components/schemas/AccessLevel'
+          $ref: "#/components/schemas/AccessLevel"
         Name:
           description: Name of the key.
           format: string
@@ -6270,12 +6623,12 @@ components:
     Options:
       description: E-mail configuration
       example:
-        TrackClicks: true
-        ChannelName: Channel01
-        PoolName: My Custom Pool
-        Encoding: UserProvided
         TimeOffset: 6
+        PoolName: My Custom Pool
+        ChannelName: Channel01
+        Encoding: UserProvided
         TrackOpens: true
+        TrackClicks: true
       properties:
         TimeOffset:
           description: By how long should an e-mail be delayed (in minutes). Maximum
@@ -6295,7 +6648,7 @@ components:
           format: string
           type: string
         Encoding:
-          $ref: '#/components/schemas/EncodingType'
+          $ref: "#/components/schemas/EncodingType"
         TrackOpens:
           description: "Should the opens be tracked? If no value has been provided,\
             \ Account's default setting will be used."
@@ -6311,22 +6664,105 @@ components:
           nullable: true
           type: boolean
       type: object
+    ProfileDetails:
+      description: Contact and company profile of the account.
+      example:
+        TaxCode: TaxCode
+        FirstName: Fred
+        LastName: Flintstone
+        Company: Slate
+        Address1: 12 Granite Road
+        Address2: Apartment B
+        City: Bedrock
+        State: CA
+        Zip: "00000"
+        CountryID: 12345
+        Phone: Phone
+        Email: mail@example.com
+        AffiliateLink: http://
+      properties:
+        TaxCode:
+          description: Tax identifier. Can be null when it has not been provided.
+          format: string
+          type: string
+        FirstName:
+          description: First name.
+          example: Fred
+          format: string
+          type: string
+        LastName:
+          description: Last name.
+          example: Flintstone
+          format: string
+          type: string
+        Company:
+          description: Company name.
+          example: Slate
+          format: string
+          type: string
+        Address1:
+          description: First line of address.
+          example: 12 Granite Road
+          format: string
+          type: string
+        Address2:
+          description: Second line of address.
+          example: Apartment B
+          format: string
+          type: string
+        City:
+          description: City.
+          example: Bedrock
+          format: string
+          type: string
+        State:
+          description: State or province.
+          example: CA
+          format: string
+          type: string
+        Zip:
+          description: Zip/postal code.
+          example: "00000"
+          format: string
+          type: string
+        CountryID:
+          description: Numeric ID of country. A file with the list of countries is
+            available <a href="http://api.elasticemail.com/public/countries"><b>here</b></a>
+          example: 12345
+          format: int32
+          nullable: true
+          type: integer
+        Phone:
+          description: Phone number. Can be null when it has not been provided.
+          format: string
+          type: string
+        Email:
+          description: Proper email address.
+          example: mail@example.com
+          format: string
+          type: string
+        AffiliateLink:
+          description: URL for affiliating.
+          example: http://
+          format: string
+          type: string
+      type: object
     RecipientEvent:
       description: Detailed information about message recipient
       example:
+        TransactionID: TransactionID
+        MsgID: ABCDE_9RPhSWiaJq_ab1g1
+        FromEmail: sender@yourdomain.com
+        To: 2001-01-01T01:01:01
+        Subject: Hello!
+        EventType: Submission
         EventDate: 2000-01-23T04:56:07.000+00:00
+        ChannelName: Channel01
+        MessageCategory: Unknown
         NextTryOn: 2000-01-23T04:56:07.000+00:00
         Message: Message
-        EventType: Submission
-        MsgID: ABCDE_9RPhSWiaJq_ab1g1
-        Subject: Hello!
-        TransactionID: TransactionID
-        ChannelName: Channel01
-        PoolName: PoolName
-        To: 2001-01-01T01:01:01
-        MessageCategory: Unknown
         IPAddress: IPAddress
-        FromEmail: sender@yourdomain.com
+        PoolName: PoolName
       properties:
         TransactionID:
           description: ID number of transaction
@@ -6354,7 +6790,7 @@ components:
           format: string
           type: string
         EventType:
-          $ref: '#/components/schemas/EventType'
+          $ref: "#/components/schemas/EventType"
         EventDate:
           description: Creation date
           format: date-time
@@ -6365,7 +6801,7 @@ components:
           format: string
           type: string
         MessageCategory:
-          $ref: '#/components/schemas/MessageCategory'
+          $ref: "#/components/schemas/MessageCategory"
         NextTryOn:
           description: Date of next try
           format: date-time
@@ -6387,8 +6823,8 @@ components:
     Segment:
       description: "Dynamic collection of Contacts, managed by SQL-like rule."
       example:
-        Rule: Rule
         Name: Name
+        Rule: Rule
       properties:
         Name:
           description: Segment name
@@ -6401,8 +6837,8 @@ components:
       type: object
     SegmentPayload:
       example:
-        Rule: Rule
         Name: Name
+        Rule: Rule
       properties:
         Name:
           description: Segment name
@@ -6417,20 +6853,61 @@ components:
       - Name
       - Rule
       type: object
+    SendingDetails:
+      description: Customer-visible sending configuration.
+      example:
+        DeliveryReason: Reason
+        Smtp: smtp.yourdomain.com
+        SmtpAlternative: smtp2.yourdomain.com
+        DailySendLimit: 100000
+        LinkTracking: true
+        ContentTransferEncoding: Base64
+      properties:
+        DeliveryReason:
+          description: Why your clients are receiving your emails.
+          example: Reason
+          format: string
+          type: string
+        Smtp:
+          description: Address of SMTP server.
+          example: smtp.yourdomain.com
+          format: string
+          type: string
+        SmtpAlternative:
+          description: Address of alternative SMTP server.
+          example: smtp2.yourdomain.com
+          format: string
+          type: string
+        DailySendLimit:
+          description: Amount of emails Account can send daily
+          example: 100000
+          format: int32
+          type: integer
+        LinkTracking:
+          description: "True, if you have enabled link tracking. Otherwise, false"
+          example: true
+          format: boolean
+          type: boolean
+        ContentTransferEncoding:
+          description: Type of content encoding
+          example: Base64
+          format: string
+          type: string
+      type: object
     SmtpCredentials:
       description: SMTP Credentials info
       example:
-        RestrictAccessToIPRange:
-        - RestrictAccessToIPRange
-        - RestrictAccessToIPRange
+        AccessLevel: None
+        Name: Name
         DateCreated: 2000-01-23T04:56:07.000+00:00
         LastUse: 2000-01-23T04:56:07.000+00:00
         Expires: 2000-01-23T04:56:07.000+00:00
-        AccessLevel: None
-        Name: Name
+        RestrictAccessToIPRange:
+        - RestrictAccessToIPRange
+        - RestrictAccessToIPRange
       properties:
         AccessLevel:
-          $ref: '#/components/schemas/AccessLevel'
+          $ref: "#/components/schemas/AccessLevel"
         Name:
           description: Name of the key.
           format: string
@@ -6461,12 +6938,12 @@ components:
     SmtpCredentialsPayload:
       description: Create new SMTP Credentials
       example:
-        Subaccount: Subaccount
+        Name: Name
+        Expires: 2000-01-23T04:56:07.000+00:00
         RestrictAccessToIPRange:
         - RestrictAccessToIPRange
         - RestrictAccessToIPRange
-        Expires: 2000-01-23T04:56:07.000+00:00
-        Name: Name
+        Subaccount: Subaccount
       properties:
         Name:
           description: Name of the Credential for ease of reference. It must be a
@@ -6525,11 +7002,72 @@ components:
         OptimizePeriodMinutes: 30
       properties:
         OptimizeFor:
-          $ref: '#/components/schemas/SplitOptimizationType'
+          $ref: "#/components/schemas/SplitOptimizationType"
         OptimizePeriodMinutes:
           description: For how long should the results be measured until determining
             the winner template (content)
           example: 30
+          format: int32
+          type: integer
+      type: object
+    SubAccountInfo:
+      description: Detailed information about SubAccount.
+      example:
+        PublicAccountID: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
+        Email: mail@example.com
+        Settings:
+          Email:
+            MonthlyRefillCredits: 1000
+            RequiresEmailCredits: true
+            EmailSizeLimit: 10
+            DailySendLimit: 100000
+            MaxContacts: 0
+            EnablePrivateIPPurchase: true
+            PoolName: My Custom Pool
+            ValidSenderDomainOnly: true
+        LastActivity: 2000-01-23T04:56:07.000+00:00
+        EmailCredits: 1000
+        TotalEmailsSent: 1000
+        Reputation: 100
+        Status: Disabled
+        ContactsCount: 6
+      properties:
+        PublicAccountID:
+          description: Public key for limited access to your Account such as contact/add
+            so you can use it safely on public websites.
+          example: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
+          format: string
+          type: string
+        Email:
+          description: Proper email address.
+          example: mail@example.com
+          format: string
+          type: string
+        Settings:
+          $ref: "#/components/schemas/SubaccountSettingsInfo"
+        LastActivity:
+          description: Date of last activity on Account
+          format: date-time
+          type: string
+        EmailCredits:
+          description: Amount of email credits
+          example: 1000
+          format: int32
+          type: integer
+        TotalEmailsSent:
+          description: Amount of emails sent from this Account
+          example: 1000
+          format: int64
+          type: integer
+        Reputation:
+          description: Numeric reputation
+          example: 100
+          format: double
+          type: number
+        Status:
+          $ref: "#/components/schemas/AccountStatusEnum"
+        ContactsCount:
+          description: How many contacts this SubAccount has stored
           format: int32
           type: integer
       type: object
@@ -6555,14 +7093,14 @@ components:
     SubaccountEmailSettings:
       description: Settings related to sending emails
       example:
-        PoolName: My Custom Pool
-        RequiresEmailCredits: true
-        ValidSenderDomainOnly: true
         MonthlyRefillCredits: 1000
+        RequiresEmailCredits: true
         EmailSizeLimit: 10
         DailySendLimit: 100000
         MaxContacts: 0
         EnablePrivateIPPurchase: true
+        PoolName: My Custom Pool
+        ValidSenderDomainOnly: true
       properties:
         MonthlyRefillCredits:
           description: Amount of credits added to Account automatically
@@ -6608,13 +7146,13 @@ components:
     SubaccountEmailSettingsPayload:
       description: Settings related to sending emails
       example:
-        PoolName: My Custom Pool
         RequiresEmailCredits: true
-        ValidSenderDomainOnly: true
         EmailSizeLimit: 10
         DailySendLimit: 100000
         MaxContacts: 0
         EnablePrivateIPPurchase: true
+        PoolName: My Custom Pool
+        ValidSenderDomainOnly: true
       properties:
         RequiresEmailCredits:
           description: "True, if Account needs credits to send emails. Otherwise,\
@@ -6652,82 +7190,21 @@ components:
           type: boolean
           example: null
       type: object
-    SubAccountInfo:
-      description: Detailed information about SubAccount.
-      example:
-        EmailCredits: 1000
-        Status: Disabled
-        Email: mail@example.com
-        PublicAccountID: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
-        ContactsCount: 6
-        TotalEmailsSent: 1000
-        Reputation: 100
-        Settings:
-          Email:
-            PoolName: My Custom Pool
-            RequiresEmailCredits: true
-            ValidSenderDomainOnly: true
-            MonthlyRefillCredits: 1000
-            EmailSizeLimit: 10
-            DailySendLimit: 100000
-            MaxContacts: 0
-            EnablePrivateIPPurchase: true
-        LastActivity: 2000-01-23T04:56:07.000+00:00
-      properties:
-        PublicAccountID:
-          description: Public key for limited access to your Account such as contact/add
-            so you can use it safely on public websites.
-          example: EB3EBB7A-C20D-4D39-8F2F-5E6842F58E6F
-          format: string
-          type: string
-        Email:
-          description: Proper email address.
-          example: mail@example.com
-          format: string
-          type: string
-        Settings:
-          $ref: '#/components/schemas/SubaccountSettingsInfo'
-        LastActivity:
-          description: Date of last activity on Account
-          format: date-time
-          type: string
-        EmailCredits:
-          description: Amount of email credits
-          example: 1000
-          format: int32
-          type: integer
-        TotalEmailsSent:
-          description: Amount of emails sent from this Account
-          example: 1000
-          format: int64
-          type: integer
-        Reputation:
-          description: Numeric reputation
-          example: 100
-          format: double
-          type: number
-        Status:
-          $ref: '#/components/schemas/AccountStatusEnum'
-        ContactsCount:
-          description: How many contacts this SubAccount has stored
-          format: int32
-          type: integer
-      type: object
     SubaccountPayload:
       description: New SubAccount payload
       example:
         Email: mail@example.com
+        Password: '********'
+        SendActivation: true
         Settings:
           Email:
-            PoolName: My Custom Pool
             RequiresEmailCredits: true
-            ValidSenderDomainOnly: true
             EmailSizeLimit: 10
             DailySendLimit: 100000
             MaxContacts: 0
             EnablePrivateIPPurchase: true
-        Password: '********'
-        SendActivation: true
+            PoolName: My Custom Pool
+            ValidSenderDomainOnly: true
       properties:
         Email:
           description: Proper email address.
@@ -6746,7 +7223,7 @@ components:
           format: boolean
           type: boolean
         Settings:
-          $ref: '#/components/schemas/SubaccountSettingsInfoPayload'
+          $ref: "#/components/schemas/SubaccountSettingsInfoPayload"
       required:
       - Email
       - Password
@@ -6755,40 +7232,40 @@ components:
       description: SubAccount settings
       example:
         Email:
-          PoolName: My Custom Pool
-          RequiresEmailCredits: true
-          ValidSenderDomainOnly: true
           MonthlyRefillCredits: 1000
+          RequiresEmailCredits: true
           EmailSizeLimit: 10
           DailySendLimit: 100000
           MaxContacts: 0
           EnablePrivateIPPurchase: true
+          PoolName: My Custom Pool
+          ValidSenderDomainOnly: true
       properties:
         Email:
-          $ref: '#/components/schemas/SubaccountEmailSettings'
+          $ref: "#/components/schemas/SubaccountEmailSettings"
       type: object
     SubaccountSettingsInfoPayload:
       description: SubAccount settings
       example:
         Email:
-          PoolName: My Custom Pool
           RequiresEmailCredits: true
-          ValidSenderDomainOnly: true
           EmailSizeLimit: 10
           DailySendLimit: 100000
           MaxContacts: 0
           EnablePrivateIPPurchase: true
+          PoolName: My Custom Pool
+          ValidSenderDomainOnly: true
       properties:
         Email:
-          $ref: '#/components/schemas/SubaccountEmailSettingsPayload'
+          $ref: "#/components/schemas/SubaccountEmailSettingsPayload"
       type: object
     Suppression:
       description: Suppression - Email returning Hard Bounces
       example:
         Email: mail@example.com
         FriendlyErrorMessage: Mailbox not found
-        DateUpdated: 2000-01-23T04:56:07.000+00:00
         ErrorCode: 0
+        DateUpdated: 2000-01-23T04:56:07.000+00:00
       properties:
         Email:
           description: Proper email address.
@@ -6815,9 +7292,10 @@ components:
     Template:
       description: Template info
       example:
-        TemplateScope: Personal
         TemplateType: RawHTML
+        Name: Name
         DateAdded: 2000-01-23T04:56:07.000+00:00
+        Subject: Hello!
         Body:
         - ContentType: HTML
           Content: Content
@@ -6825,11 +7303,10 @@ components:
         - ContentType: HTML
           Content: Content
           Charset: Charset
-        Subject: Hello!
-        Name: Name
+        TemplateScope: Personal
       properties:
         TemplateType:
-          $ref: '#/components/schemas/TemplateType'
+          $ref: "#/components/schemas/TemplateType"
         Name:
           description: Template name
           format: string
@@ -6846,15 +7323,16 @@ components:
         Body:
           description: Email content of this template
           items:
-            $ref: '#/components/schemas/BodyPart'
+            $ref: "#/components/schemas/BodyPart"
           type: array
         TemplateScope:
-          $ref: '#/components/schemas/TemplateScope'
+          $ref: "#/components/schemas/TemplateScope"
       type: object
     TemplatePayload:
       description: New template object
       example:
-        TemplateScope: Personal
+        Name: Name
+        Subject: Hello!
         Body:
         - ContentType: HTML
           Content: Content
@@ -6862,8 +7340,7 @@ components:
         - ContentType: HTML
           Content: Content
           Charset: Charset
-        Subject: Hello!
-        Name: Name
+        TemplateScope: Personal
       properties:
         Name:
           description: Template name
@@ -6877,10 +7354,10 @@ components:
         Body:
           description: Email content of this template
           items:
-            $ref: '#/components/schemas/BodyPart'
+            $ref: "#/components/schemas/BodyPart"
           type: array
         TemplateScope:
-          $ref: '#/components/schemas/TemplateScope'
+          $ref: "#/components/schemas/TemplateScope"
       required:
       - Name
       type: object
@@ -6932,15 +7409,15 @@ components:
     TransactionalRecipient:
       description: List of transactional recipients
       example:
+        To:
+        - To
+        - To
         CC:
         - CC
         - CC
         BCC:
         - BCC
         - BCC
-        To:
-        - To
-        - To
       properties:
         To:
           description: List of recipients (visible to others)
@@ -6963,13 +7440,49 @@ components:
       required:
       - To
       type: object
+    UsageDetails:
+      description: Sending and email-verification usage totals.
+      example:
+        Reputation: 100
+        TotalEmailsSent: 1000
+        MonthlyEmailsSent: 1000
+        VerifiedEmails: 0
+        VerificationLimit: 6
+      properties:
+        Reputation:
+          description: Numeric reputation
+          example: 100
+          format: double
+          type: number
+        TotalEmailsSent:
+          description: Amount of emails sent from this Account
+          example: 1000
+          format: int64
+          type: integer
+        MonthlyEmailsSent:
+          description: Amount of emails sent from this Account
+          example: 1000
+          format: int64
+          nullable: true
+          type: integer
+        VerifiedEmails:
+          format: int32
+          nullable: true
+          type: integer
+          example: null
+        VerificationLimit:
+          format: int32
+          nullable: true
+          type: integer
+          example: null
+      type: object
     Utm:
       description: Utm marketing data to be attached to every link in this e-mail.
       example:
-        Campaign: Campaign
-        Medium: Medium
-        Content: Content
         Source: Source
+        Medium: Medium
+        Campaign: Campaign
+        Content: Content
       properties:
         Source:
           description: utmsource value
@@ -6991,12 +7504,12 @@ components:
     VerificationFileResult:
       description: Simple verification file result info
       example:
+        VerificationID: VerificationID
+        Filename: Filename
         VerificationStatus: Processing
         FileUploadResult:
           EmailsCount: 0
           DuplicatedEmailsCount: 6
-        VerificationID: VerificationID
-        Filename: Filename
         DateAdded: 2000-01-23T04:56:07.000+00:00
         Source: Source
       properties:
@@ -7009,9 +7522,9 @@ components:
           format: string
           type: string
         VerificationStatus:
-          $ref: '#/components/schemas/VerificationStatus'
+          $ref: "#/components/schemas/VerificationStatus"
         FileUploadResult:
-          $ref: '#/components/schemas/FileUploadResult'
+          $ref: "#/components/schemas/FileUploadResult"
         DateAdded:
           description: Date of creation in YYYY-MM-DDThh:ii:ss format
           format: date-time
@@ -7024,42 +7537,42 @@ components:
     VerificationFileResultDetails:
       description: Detailed verification file result info
       example:
+        VerificationResult:
+        - Account: Account
+          Domain: example.com
+          Email: Email
+          SuggestedSpelling: SuggestedSpelling
+          Disposable: true
+          Role: true
+          Reason: Reason
+          DateAdded: 2000-01-23T04:56:07.000+00:00
+          Result: None
+          PredictedScore: 0.8008281904610115
+          PredictedStatus: None
+        - Account: Account
+          Domain: example.com
+          Email: Email
+          SuggestedSpelling: SuggestedSpelling
+          Disposable: true
+          Role: true
+          Reason: Reason
+          DateAdded: 2000-01-23T04:56:07.000+00:00
+          Result: None
+          PredictedScore: 0.8008281904610115
+          PredictedStatus: None
+        VerificationID: VerificationID
+        Filename: Filename
         VerificationStatus: Processing
         FileUploadResult:
           EmailsCount: 0
           DuplicatedEmailsCount: 6
-        VerificationResult:
-        - Disposable: true
-          Role: true
-          PredictedStatus: None
-          Account: Account
-          SuggestedSpelling: SuggestedSpelling
-          Email: Email
-          PredictedScore: 0.8008281904610115
-          Domain: example.com
-          DateAdded: 2000-01-23T04:56:07.000+00:00
-          Reason: Reason
-          Result: None
-        - Disposable: true
-          Role: true
-          PredictedStatus: None
-          Account: Account
-          SuggestedSpelling: SuggestedSpelling
-          Email: Email
-          PredictedScore: 0.8008281904610115
-          Domain: example.com
-          DateAdded: 2000-01-23T04:56:07.000+00:00
-          Reason: Reason
-          Result: None
-        VerificationID: VerificationID
-        Filename: Filename
         DateAdded: 2000-01-23T04:56:07.000+00:00
         Source: Source
       properties:
         VerificationResult:
           description: Verification result's details
           items:
-            $ref: '#/components/schemas/EmailValidationResult'
+            $ref: "#/components/schemas/EmailValidationResult"
           type: array
         VerificationID:
           description: Identifier of this verification result
@@ -7070,9 +7583,9 @@ components:
           format: string
           type: string
         VerificationStatus:
-          $ref: '#/components/schemas/VerificationStatus'
+          $ref: "#/components/schemas/VerificationStatus"
         FileUploadResult:
-          $ref: '#/components/schemas/FileUploadResult'
+          $ref: "#/components/schemas/FileUploadResult"
         DateAdded:
           description: Date of creation in YYYY-MM-DDThh:ii:ss format
           format: date-time
@@ -7094,22 +7607,22 @@ components:
     Webhook:
       description: Notification webhook setting
       example:
-        DeliveryMethod: Get
-        IsEnabled: true
-        DateUpdated: 2000-01-23T04:56:07.000+00:00
-        NotificationForSent: true
-        NotificationForUnsubscribed: true
-        DateCreated: 2000-01-23T04:56:07.000+00:00
-        SigningSecret: SigningSecret
-        URL: http://address.for.notification.com
-        Name: attachment.txt
-        SigningEnabled: true
         WebhookID: WebhookID
-        NotificationForError: true
+        Name: attachment.txt
+        DateCreated: 2000-01-23T04:56:07.000+00:00
+        DateUpdated: 2000-01-23T04:56:07.000+00:00
+        URL: http://address.for.notification.com
+        NotifyOncePerEmail: true
+        NotificationForSent: true
         NotificationForOpened: true
         NotificationForClicked: true
+        NotificationForUnsubscribed: true
         NotificationForAbuseReport: true
-        NotifyOncePerEmail: true
+        NotificationForError: true
+        IsEnabled: true
+        SigningEnabled: true
+        DeliveryMethod: Get
+        SigningSecret: SigningSecret
       properties:
         WebhookID:
           description: Public webhook ID
@@ -7165,7 +7678,7 @@ components:
           format: boolean
           type: boolean
         DeliveryMethod:
-          $ref: '#/components/schemas/WebhookDeliveryMethod'
+          $ref: "#/components/schemas/WebhookDeliveryMethod"
         SigningSecret:
           description: "Signing secret - returned only once, when a webhook is created\
             \ with signing or its secret is rotated. Store it safely."
@@ -7175,17 +7688,17 @@ components:
     WebhookCreatePayload:
       description: Create webhook payload
       example:
+        Name: attachment.txt
+        URL: http://address.for.notification.com
+        NotifyOncePerEmail: true
+        NotificationForSent: true
+        NotificationForOpened: true
+        NotificationForClicked: true
+        NotificationForUnsubscribed: true
+        NotificationForAbuseReport: true
         NotificationForError: true
         EnableSigning: true
         DeliveryMethod: Get
-        NotificationForOpened: true
-        NotificationForSent: true
-        NotificationForUnsubscribed: true
-        NotificationForClicked: true
-        NotificationForAbuseReport: true
-        URL: http://address.for.notification.com
-        Name: attachment.txt
-        NotifyOncePerEmail: true
       properties:
         Name:
           description: Filename
@@ -7226,7 +7739,7 @@ components:
           type: boolean
           example: null
         DeliveryMethod:
-          $ref: '#/components/schemas/WebhookDeliveryMethod'
+          $ref: "#/components/schemas/WebhookDeliveryMethod"
       required:
       - Name
       - URL
@@ -7241,16 +7754,16 @@ components:
     WebhookUpdatePayload:
       description: Update webhook payload
       example:
-        NotificationForError: true
-        NotificationForOpened: true
-        IsEnabled: true
-        NotificationForSent: true
-        NotificationForUnsubscribed: true
-        NotificationForClicked: true
-        NotificationForAbuseReport: true
-        URL: http://address.for.notification.com
         Name: attachment.txt
+        URL: http://address.for.notification.com
         NotifyOncePerEmail: true
+        NotificationForSent: true
+        NotificationForOpened: true
+        NotificationForClicked: true
+        NotificationForUnsubscribed: true
+        NotificationForAbuseReport: true
+        NotificationForError: true
+        IsEnabled: true
       properties:
         Name:
           description: Filename

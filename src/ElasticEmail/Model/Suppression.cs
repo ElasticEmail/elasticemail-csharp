@@ -39,7 +39,7 @@ namespace ElasticEmail.Model
         /// <param name="friendlyErrorMessage">RFC error message.</param>
         /// <param name="errorCode">SMTP Error code.</param>
         /// <param name="dateUpdated">Last change date.</param>
-        public Suppression(string email = default(string), string friendlyErrorMessage = default(string), int? errorCode = default(int?), DateTime? dateUpdated = default(DateTime?))
+        public Suppression(string email = default, string friendlyErrorMessage = default, int? errorCode = default, DateTime? dateUpdated = default)
         {
             this.Email = email;
             this.FriendlyErrorMessage = friendlyErrorMessage;
@@ -111,7 +111,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

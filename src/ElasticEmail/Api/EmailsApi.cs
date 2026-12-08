@@ -70,7 +70,7 @@ namespace ElasticEmail.Api
         /// <param name="showMessageIDs">Include all MessageIDs for this transaction (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>EmailJobStatus</returns>
-        EmailJobStatus EmailsByTransactionidStatusGet(string transactionid, bool? showFailed = default(bool?), bool? showSent = default(bool?), bool? showDelivered = default(bool?), bool? showPending = default(bool?), bool? showOpened = default(bool?), bool? showClicked = default(bool?), bool? showAbuse = default(bool?), bool? showUnsubscribed = default(bool?), bool? showErrors = default(bool?), bool? showMessageIDs = default(bool?), int operationIndex = 0);
+        EmailJobStatus EmailsByTransactionidStatusGet(string transactionid, bool? showFailed = default, bool? showSent = default, bool? showDelivered = default, bool? showPending = default, bool? showOpened = default, bool? showClicked = default, bool? showAbuse = default, bool? showUnsubscribed = default, bool? showErrors = default, bool? showMessageIDs = default, int operationIndex = 0);
 
         /// <summary>
         /// Get Status
@@ -92,7 +92,7 @@ namespace ElasticEmail.Api
         /// <param name="showMessageIDs">Include all MessageIDs for this transaction (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of EmailJobStatus</returns>
-        ApiResponse<EmailJobStatus> EmailsByTransactionidStatusGetWithHttpInfo(string transactionid, bool? showFailed = default(bool?), bool? showSent = default(bool?), bool? showDelivered = default(bool?), bool? showPending = default(bool?), bool? showOpened = default(bool?), bool? showClicked = default(bool?), bool? showAbuse = default(bool?), bool? showUnsubscribed = default(bool?), bool? showErrors = default(bool?), bool? showMessageIDs = default(bool?), int operationIndex = 0);
+        ApiResponse<EmailJobStatus> EmailsByTransactionidStatusGetWithHttpInfo(string transactionid, bool? showFailed = default, bool? showSent = default, bool? showDelivered = default, bool? showPending = default, bool? showOpened = default, bool? showClicked = default, bool? showAbuse = default, bool? showUnsubscribed = default, bool? showErrors = default, bool? showMessageIDs = default, int operationIndex = 0);
         /// <summary>
         /// Send Bulk Emails CSV
         /// </summary>
@@ -104,7 +104,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>EmailSend</returns>
-        EmailSend EmailsMergefilePost(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default(string), int operationIndex = 0);
+        EmailSend EmailsMergefilePost(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default, int operationIndex = 0);
 
         /// <summary>
         /// Send Bulk Emails CSV
@@ -117,7 +117,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of EmailSend</returns>
-        ApiResponse<EmailSend> EmailsMergefilePostWithHttpInfo(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default(string), int operationIndex = 0);
+        ApiResponse<EmailSend> EmailsMergefilePostWithHttpInfo(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default, int operationIndex = 0);
         /// <summary>
         /// Send Bulk Emails
         /// </summary>
@@ -129,7 +129,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>EmailSend</returns>
-        EmailSend EmailsPost(EmailMessageData emailMessageData, string idempotencyKey = default(string), int operationIndex = 0);
+        EmailSend EmailsPost(EmailMessageData emailMessageData, string idempotencyKey = default, int operationIndex = 0);
 
         /// <summary>
         /// Send Bulk Emails
@@ -142,7 +142,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of EmailSend</returns>
-        ApiResponse<EmailSend> EmailsPostWithHttpInfo(EmailMessageData emailMessageData, string idempotencyKey = default(string), int operationIndex = 0);
+        ApiResponse<EmailSend> EmailsPostWithHttpInfo(EmailMessageData emailMessageData, string idempotencyKey = default, int operationIndex = 0);
         /// <summary>
         /// Send Transactional Email
         /// </summary>
@@ -154,7 +154,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>EmailSend</returns>
-        EmailSend EmailsTransactionalPost(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default(string), int operationIndex = 0);
+        EmailSend EmailsTransactionalPost(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default, int operationIndex = 0);
 
         /// <summary>
         /// Send Transactional Email
@@ -167,7 +167,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of EmailSend</returns>
-        ApiResponse<EmailSend> EmailsTransactionalPostWithHttpInfo(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default(string), int operationIndex = 0);
+        ApiResponse<EmailSend> EmailsTransactionalPostWithHttpInfo(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default, int operationIndex = 0);
         #endregion Synchronous Operations
     }
 
@@ -188,7 +188,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailData</returns>
-        System.Threading.Tasks.Task<EmailData> EmailsByMsgidViewGetAsync(string msgid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<EmailData> EmailsByMsgidViewGetAsync(string msgid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// View Email
@@ -201,7 +201,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailData)</returns>
-        System.Threading.Tasks.Task<ApiResponse<EmailData>> EmailsByMsgidViewGetWithHttpInfoAsync(string msgid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<EmailData>> EmailsByMsgidViewGetWithHttpInfoAsync(string msgid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Status
         /// </summary>
@@ -223,7 +223,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailJobStatus</returns>
-        System.Threading.Tasks.Task<EmailJobStatus> EmailsByTransactionidStatusGetAsync(string transactionid, bool? showFailed = default(bool?), bool? showSent = default(bool?), bool? showDelivered = default(bool?), bool? showPending = default(bool?), bool? showOpened = default(bool?), bool? showClicked = default(bool?), bool? showAbuse = default(bool?), bool? showUnsubscribed = default(bool?), bool? showErrors = default(bool?), bool? showMessageIDs = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<EmailJobStatus> EmailsByTransactionidStatusGetAsync(string transactionid, bool? showFailed = default, bool? showSent = default, bool? showDelivered = default, bool? showPending = default, bool? showOpened = default, bool? showClicked = default, bool? showAbuse = default, bool? showUnsubscribed = default, bool? showErrors = default, bool? showMessageIDs = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Status
@@ -246,7 +246,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailJobStatus)</returns>
-        System.Threading.Tasks.Task<ApiResponse<EmailJobStatus>> EmailsByTransactionidStatusGetWithHttpInfoAsync(string transactionid, bool? showFailed = default(bool?), bool? showSent = default(bool?), bool? showDelivered = default(bool?), bool? showPending = default(bool?), bool? showOpened = default(bool?), bool? showClicked = default(bool?), bool? showAbuse = default(bool?), bool? showUnsubscribed = default(bool?), bool? showErrors = default(bool?), bool? showMessageIDs = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<EmailJobStatus>> EmailsByTransactionidStatusGetWithHttpInfoAsync(string transactionid, bool? showFailed = default, bool? showSent = default, bool? showDelivered = default, bool? showPending = default, bool? showOpened = default, bool? showClicked = default, bool? showAbuse = default, bool? showUnsubscribed = default, bool? showErrors = default, bool? showMessageIDs = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Send Bulk Emails CSV
         /// </summary>
@@ -259,7 +259,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailSend</returns>
-        System.Threading.Tasks.Task<EmailSend> EmailsMergefilePostAsync(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<EmailSend> EmailsMergefilePostAsync(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Send Bulk Emails CSV
@@ -273,7 +273,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailSend)</returns>
-        System.Threading.Tasks.Task<ApiResponse<EmailSend>> EmailsMergefilePostWithHttpInfoAsync(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<EmailSend>> EmailsMergefilePostWithHttpInfoAsync(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Send Bulk Emails
         /// </summary>
@@ -286,7 +286,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailSend</returns>
-        System.Threading.Tasks.Task<EmailSend> EmailsPostAsync(EmailMessageData emailMessageData, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<EmailSend> EmailsPostAsync(EmailMessageData emailMessageData, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Send Bulk Emails
@@ -300,7 +300,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailSend)</returns>
-        System.Threading.Tasks.Task<ApiResponse<EmailSend>> EmailsPostWithHttpInfoAsync(EmailMessageData emailMessageData, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<EmailSend>> EmailsPostWithHttpInfoAsync(EmailMessageData emailMessageData, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Send Transactional Email
         /// </summary>
@@ -313,7 +313,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailSend</returns>
-        System.Threading.Tasks.Task<EmailSend> EmailsTransactionalPostAsync(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<EmailSend> EmailsTransactionalPostAsync(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Send Transactional Email
@@ -327,7 +327,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailSend)</returns>
-        System.Threading.Tasks.Task<ApiResponse<EmailSend>> EmailsTransactionalPostWithHttpInfoAsync(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<EmailSend>> EmailsTransactionalPostWithHttpInfoAsync(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -532,7 +532,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailData</returns>
-        public async System.Threading.Tasks.Task<EmailData> EmailsByMsgidViewGetAsync(string msgid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<EmailData> EmailsByMsgidViewGetAsync(string msgid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<EmailData> localVarResponse = await EmailsByMsgidViewGetWithHttpInfoAsync(msgid, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -546,7 +546,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailData)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailData>> EmailsByMsgidViewGetWithHttpInfoAsync(string msgid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailData>> EmailsByMsgidViewGetWithHttpInfoAsync(string msgid, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'msgid' is set
             if (msgid == null)
@@ -620,7 +620,7 @@ namespace ElasticEmail.Api
         /// <param name="showMessageIDs">Include all MessageIDs for this transaction (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>EmailJobStatus</returns>
-        public EmailJobStatus EmailsByTransactionidStatusGet(string transactionid, bool? showFailed = default(bool?), bool? showSent = default(bool?), bool? showDelivered = default(bool?), bool? showPending = default(bool?), bool? showOpened = default(bool?), bool? showClicked = default(bool?), bool? showAbuse = default(bool?), bool? showUnsubscribed = default(bool?), bool? showErrors = default(bool?), bool? showMessageIDs = default(bool?), int operationIndex = 0)
+        public EmailJobStatus EmailsByTransactionidStatusGet(string transactionid, bool? showFailed = default, bool? showSent = default, bool? showDelivered = default, bool? showPending = default, bool? showOpened = default, bool? showClicked = default, bool? showAbuse = default, bool? showUnsubscribed = default, bool? showErrors = default, bool? showMessageIDs = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<EmailJobStatus> localVarResponse = EmailsByTransactionidStatusGetWithHttpInfo(transactionid, showFailed, showSent, showDelivered, showPending, showOpened, showClicked, showAbuse, showUnsubscribed, showErrors, showMessageIDs);
             return localVarResponse.Data;
@@ -643,7 +643,7 @@ namespace ElasticEmail.Api
         /// <param name="showMessageIDs">Include all MessageIDs for this transaction (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of EmailJobStatus</returns>
-        public ElasticEmail.Client.ApiResponse<EmailJobStatus> EmailsByTransactionidStatusGetWithHttpInfo(string transactionid, bool? showFailed = default(bool?), bool? showSent = default(bool?), bool? showDelivered = default(bool?), bool? showPending = default(bool?), bool? showOpened = default(bool?), bool? showClicked = default(bool?), bool? showAbuse = default(bool?), bool? showUnsubscribed = default(bool?), bool? showErrors = default(bool?), bool? showMessageIDs = default(bool?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<EmailJobStatus> EmailsByTransactionidStatusGetWithHttpInfo(string transactionid, bool? showFailed = default, bool? showSent = default, bool? showDelivered = default, bool? showPending = default, bool? showOpened = default, bool? showClicked = default, bool? showAbuse = default, bool? showUnsubscribed = default, bool? showErrors = default, bool? showMessageIDs = default, int operationIndex = 0)
         {
             // verify the required parameter 'transactionid' is set
             if (transactionid == null)
@@ -757,7 +757,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailJobStatus</returns>
-        public async System.Threading.Tasks.Task<EmailJobStatus> EmailsByTransactionidStatusGetAsync(string transactionid, bool? showFailed = default(bool?), bool? showSent = default(bool?), bool? showDelivered = default(bool?), bool? showPending = default(bool?), bool? showOpened = default(bool?), bool? showClicked = default(bool?), bool? showAbuse = default(bool?), bool? showUnsubscribed = default(bool?), bool? showErrors = default(bool?), bool? showMessageIDs = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<EmailJobStatus> EmailsByTransactionidStatusGetAsync(string transactionid, bool? showFailed = default, bool? showSent = default, bool? showDelivered = default, bool? showPending = default, bool? showOpened = default, bool? showClicked = default, bool? showAbuse = default, bool? showUnsubscribed = default, bool? showErrors = default, bool? showMessageIDs = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<EmailJobStatus> localVarResponse = await EmailsByTransactionidStatusGetWithHttpInfoAsync(transactionid, showFailed, showSent, showDelivered, showPending, showOpened, showClicked, showAbuse, showUnsubscribed, showErrors, showMessageIDs, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -781,7 +781,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailJobStatus)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailJobStatus>> EmailsByTransactionidStatusGetWithHttpInfoAsync(string transactionid, bool? showFailed = default(bool?), bool? showSent = default(bool?), bool? showDelivered = default(bool?), bool? showPending = default(bool?), bool? showOpened = default(bool?), bool? showClicked = default(bool?), bool? showAbuse = default(bool?), bool? showUnsubscribed = default(bool?), bool? showErrors = default(bool?), bool? showMessageIDs = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailJobStatus>> EmailsByTransactionidStatusGetWithHttpInfoAsync(string transactionid, bool? showFailed = default, bool? showSent = default, bool? showDelivered = default, bool? showPending = default, bool? showOpened = default, bool? showClicked = default, bool? showAbuse = default, bool? showUnsubscribed = default, bool? showErrors = default, bool? showMessageIDs = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'transactionid' is set
             if (transactionid == null)
@@ -886,7 +886,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>EmailSend</returns>
-        public EmailSend EmailsMergefilePost(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default(string), int operationIndex = 0)
+        public EmailSend EmailsMergefilePost(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<EmailSend> localVarResponse = EmailsMergefilePostWithHttpInfo(mergeEmailPayload, idempotencyKey);
             return localVarResponse.Data;
@@ -900,7 +900,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of EmailSend</returns>
-        public ElasticEmail.Client.ApiResponse<EmailSend> EmailsMergefilePostWithHttpInfo(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<EmailSend> EmailsMergefilePostWithHttpInfo(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default, int operationIndex = 0)
         {
             // verify the required parameter 'mergeEmailPayload' is set
             if (mergeEmailPayload == null)
@@ -970,7 +970,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailSend</returns>
-        public async System.Threading.Tasks.Task<EmailSend> EmailsMergefilePostAsync(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<EmailSend> EmailsMergefilePostAsync(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<EmailSend> localVarResponse = await EmailsMergefilePostWithHttpInfoAsync(mergeEmailPayload, idempotencyKey, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -985,7 +985,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailSend)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailSend>> EmailsMergefilePostWithHttpInfoAsync(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailSend>> EmailsMergefilePostWithHttpInfoAsync(MergeEmailPayload mergeEmailPayload, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'mergeEmailPayload' is set
             if (mergeEmailPayload == null)
@@ -1055,7 +1055,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>EmailSend</returns>
-        public EmailSend EmailsPost(EmailMessageData emailMessageData, string idempotencyKey = default(string), int operationIndex = 0)
+        public EmailSend EmailsPost(EmailMessageData emailMessageData, string idempotencyKey = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<EmailSend> localVarResponse = EmailsPostWithHttpInfo(emailMessageData, idempotencyKey);
             return localVarResponse.Data;
@@ -1069,7 +1069,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of EmailSend</returns>
-        public ElasticEmail.Client.ApiResponse<EmailSend> EmailsPostWithHttpInfo(EmailMessageData emailMessageData, string idempotencyKey = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<EmailSend> EmailsPostWithHttpInfo(EmailMessageData emailMessageData, string idempotencyKey = default, int operationIndex = 0)
         {
             // verify the required parameter 'emailMessageData' is set
             if (emailMessageData == null)
@@ -1139,7 +1139,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailSend</returns>
-        public async System.Threading.Tasks.Task<EmailSend> EmailsPostAsync(EmailMessageData emailMessageData, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<EmailSend> EmailsPostAsync(EmailMessageData emailMessageData, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<EmailSend> localVarResponse = await EmailsPostWithHttpInfoAsync(emailMessageData, idempotencyKey, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1154,7 +1154,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailSend)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailSend>> EmailsPostWithHttpInfoAsync(EmailMessageData emailMessageData, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailSend>> EmailsPostWithHttpInfoAsync(EmailMessageData emailMessageData, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'emailMessageData' is set
             if (emailMessageData == null)
@@ -1224,7 +1224,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>EmailSend</returns>
-        public EmailSend EmailsTransactionalPost(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default(string), int operationIndex = 0)
+        public EmailSend EmailsTransactionalPost(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<EmailSend> localVarResponse = EmailsTransactionalPostWithHttpInfo(emailTransactionalMessageData, idempotencyKey);
             return localVarResponse.Data;
@@ -1238,7 +1238,7 @@ namespace ElasticEmail.Api
         /// <param name="idempotencyKey">Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of EmailSend</returns>
-        public ElasticEmail.Client.ApiResponse<EmailSend> EmailsTransactionalPostWithHttpInfo(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<EmailSend> EmailsTransactionalPostWithHttpInfo(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default, int operationIndex = 0)
         {
             // verify the required parameter 'emailTransactionalMessageData' is set
             if (emailTransactionalMessageData == null)
@@ -1308,7 +1308,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailSend</returns>
-        public async System.Threading.Tasks.Task<EmailSend> EmailsTransactionalPostAsync(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<EmailSend> EmailsTransactionalPostAsync(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<EmailSend> localVarResponse = await EmailsTransactionalPostWithHttpInfoAsync(emailTransactionalMessageData, idempotencyKey, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1323,7 +1323,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailSend)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailSend>> EmailsTransactionalPostWithHttpInfoAsync(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailSend>> EmailsTransactionalPostWithHttpInfoAsync(EmailTransactionalMessageData emailTransactionalMessageData, string idempotencyKey = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'emailTransactionalMessageData' is set
             if (emailTransactionalMessageData == null)

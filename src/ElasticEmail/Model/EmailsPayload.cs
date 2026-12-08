@@ -37,7 +37,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="rule">SQL-like rule. Sending &#39;All&#39; as a value loads all resources of the given type. Help for building a segment rule can be found here: https://help.elasticemail.com/en/articles/5162182-segment-rules.</param>
         /// <param name="emails">Comma delimited list of contact emails.</param>
-        public EmailsPayload(string rule = default(string), List<string> emails = default(List<string>))
+        public EmailsPayload(string rule = default, List<string> emails = default)
         {
             this.Rule = rule;
             this.Emails = emails;
@@ -88,7 +88,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

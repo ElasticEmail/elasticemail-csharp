@@ -54,7 +54,7 @@ namespace ElasticEmail.Model
         /// <param name="actionType">actionType.</param>
         /// <param name="actionParameter">URL address or Email to notify about the inbound.</param>
         /// <param name="sortOrder">Place of this route in your routes queue&#39;s order.</param>
-        public InboundRoute(string publicId = default(string), string name = default(string), InboundRouteFilterType? filterType = default(InboundRouteFilterType?), string filter = default(string), InboundRouteActionType? actionType = default(InboundRouteActionType?), string actionParameter = default(string), int sortOrder = default(int))
+        public InboundRoute(string publicId = default, string name = default, InboundRouteFilterType? filterType = default, string filter = default, InboundRouteActionType? actionType = default, string actionParameter = default, int sortOrder = default)
         {
             this.PublicId = publicId;
             this.Name = name;
@@ -132,7 +132,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -60,7 +60,7 @@ namespace ElasticEmail.Model
         /// <param name="message">Error message if sending has failed (FailedAttempt or Bounce).</param>
         /// <param name="iPAddress">IP which this email was sent through.</param>
         /// <param name="poolName">Name of an IP pool this email was sent through.</param>
-        public RecipientEvent(string transactionID = default(string), string msgID = default(string), string fromEmail = default(string), string to = default(string), string subject = default(string), EventType? eventType = default(EventType?), DateTime eventDate = default(DateTime), string channelName = default(string), MessageCategory? messageCategory = default(MessageCategory?), DateTime? nextTryOn = default(DateTime?), string message = default(string), string iPAddress = default(string), string poolName = default(string))
+        public RecipientEvent(string transactionID = default, string msgID = default, string fromEmail = default, string to = default, string subject = default, EventType? eventType = default, DateTime eventDate = default, string channelName = default, MessageCategory? messageCategory = default, DateTime? nextTryOn = default, string message = default, string iPAddress = default, string poolName = default)
         {
             this.TransactionID = transactionID;
             this.MsgID = msgID;
@@ -211,7 +211,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

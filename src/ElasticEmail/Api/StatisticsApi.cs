@@ -61,7 +61,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;ChannelLogStatusSummary&gt;</returns>
-        List<ChannelLogStatusSummary> StatisticsCampaignsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<ChannelLogStatusSummary> StatisticsCampaignsGet(int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Campaigns Stats
@@ -74,7 +74,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;ChannelLogStatusSummary&gt;</returns>
-        ApiResponse<List<ChannelLogStatusSummary>> StatisticsCampaignsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<ChannelLogStatusSummary>> StatisticsCampaignsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Load Channel Stats
         /// </summary>
@@ -109,7 +109,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;ChannelLogStatusSummary&gt;</returns>
-        List<ChannelLogStatusSummary> StatisticsChannelsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<ChannelLogStatusSummary> StatisticsChannelsGet(int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Channels Stats
@@ -122,7 +122,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;ChannelLogStatusSummary&gt;</returns>
-        ApiResponse<List<ChannelLogStatusSummary>> StatisticsChannelsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<ChannelLogStatusSummary>> StatisticsChannelsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Load Statistics
         /// </summary>
@@ -134,7 +134,7 @@ namespace ElasticEmail.Api
         /// <param name="to">Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>LogStatusSummary</returns>
-        LogStatusSummary StatisticsGet(DateTime from, DateTime? to = default(DateTime?), int operationIndex = 0);
+        LogStatusSummary StatisticsGet(DateTime from, DateTime? to = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Statistics
@@ -147,7 +147,7 @@ namespace ElasticEmail.Api
         /// <param name="to">Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of LogStatusSummary</returns>
-        ApiResponse<LogStatusSummary> StatisticsGetWithHttpInfo(DateTime from, DateTime? to = default(DateTime?), int operationIndex = 0);
+        ApiResponse<LogStatusSummary> StatisticsGetWithHttpInfo(DateTime from, DateTime? to = default, int operationIndex = 0);
         #endregion Synchronous Operations
     }
 
@@ -168,7 +168,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ChannelLogStatusSummary</returns>
-        System.Threading.Tasks.Task<ChannelLogStatusSummary> StatisticsCampaignsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ChannelLogStatusSummary> StatisticsCampaignsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Campaign Stats
@@ -181,7 +181,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ChannelLogStatusSummary)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ChannelLogStatusSummary>> StatisticsCampaignsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ChannelLogStatusSummary>> StatisticsCampaignsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Campaigns Stats
         /// </summary>
@@ -194,7 +194,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ChannelLogStatusSummary&gt;</returns>
-        System.Threading.Tasks.Task<List<ChannelLogStatusSummary>> StatisticsCampaignsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<ChannelLogStatusSummary>> StatisticsCampaignsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Campaigns Stats
@@ -208,7 +208,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ChannelLogStatusSummary&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<ChannelLogStatusSummary>>> StatisticsCampaignsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<ChannelLogStatusSummary>>> StatisticsCampaignsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Channel Stats
         /// </summary>
@@ -220,7 +220,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ChannelLogStatusSummary</returns>
-        System.Threading.Tasks.Task<ChannelLogStatusSummary> StatisticsChannelsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ChannelLogStatusSummary> StatisticsChannelsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Channel Stats
@@ -233,7 +233,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ChannelLogStatusSummary)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ChannelLogStatusSummary>> StatisticsChannelsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ChannelLogStatusSummary>> StatisticsChannelsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Channels Stats
         /// </summary>
@@ -246,7 +246,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ChannelLogStatusSummary&gt;</returns>
-        System.Threading.Tasks.Task<List<ChannelLogStatusSummary>> StatisticsChannelsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<ChannelLogStatusSummary>> StatisticsChannelsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Channels Stats
@@ -260,7 +260,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ChannelLogStatusSummary&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<ChannelLogStatusSummary>>> StatisticsChannelsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<ChannelLogStatusSummary>>> StatisticsChannelsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Statistics
         /// </summary>
@@ -273,7 +273,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of LogStatusSummary</returns>
-        System.Threading.Tasks.Task<LogStatusSummary> StatisticsGetAsync(DateTime from, DateTime? to = default(DateTime?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<LogStatusSummary> StatisticsGetAsync(DateTime from, DateTime? to = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Statistics
@@ -287,7 +287,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LogStatusSummary)</returns>
-        System.Threading.Tasks.Task<ApiResponse<LogStatusSummary>> StatisticsGetWithHttpInfoAsync(DateTime from, DateTime? to = default(DateTime?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<LogStatusSummary>> StatisticsGetWithHttpInfoAsync(DateTime from, DateTime? to = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -492,7 +492,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ChannelLogStatusSummary</returns>
-        public async System.Threading.Tasks.Task<ChannelLogStatusSummary> StatisticsCampaignsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ChannelLogStatusSummary> StatisticsCampaignsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ChannelLogStatusSummary> localVarResponse = await StatisticsCampaignsByNameGetWithHttpInfoAsync(name, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -506,7 +506,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ChannelLogStatusSummary)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ChannelLogStatusSummary>> StatisticsCampaignsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ChannelLogStatusSummary>> StatisticsCampaignsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -571,7 +571,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;ChannelLogStatusSummary&gt;</returns>
-        public List<ChannelLogStatusSummary> StatisticsCampaignsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<ChannelLogStatusSummary> StatisticsCampaignsGet(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>> localVarResponse = StatisticsCampaignsGetWithHttpInfo(limit, offset);
             return localVarResponse.Data;
@@ -585,7 +585,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;ChannelLogStatusSummary&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>> StatisticsCampaignsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>> StatisticsCampaignsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -651,7 +651,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ChannelLogStatusSummary&gt;</returns>
-        public async System.Threading.Tasks.Task<List<ChannelLogStatusSummary>> StatisticsCampaignsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<ChannelLogStatusSummary>> StatisticsCampaignsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>> localVarResponse = await StatisticsCampaignsGetWithHttpInfoAsync(limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -666,7 +666,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ChannelLogStatusSummary&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>>> StatisticsCampaignsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>>> StatisticsCampaignsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -808,7 +808,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ChannelLogStatusSummary</returns>
-        public async System.Threading.Tasks.Task<ChannelLogStatusSummary> StatisticsChannelsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ChannelLogStatusSummary> StatisticsChannelsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ChannelLogStatusSummary> localVarResponse = await StatisticsChannelsByNameGetWithHttpInfoAsync(name, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -822,7 +822,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ChannelLogStatusSummary)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ChannelLogStatusSummary>> StatisticsChannelsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ChannelLogStatusSummary>> StatisticsChannelsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -887,7 +887,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;ChannelLogStatusSummary&gt;</returns>
-        public List<ChannelLogStatusSummary> StatisticsChannelsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<ChannelLogStatusSummary> StatisticsChannelsGet(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>> localVarResponse = StatisticsChannelsGetWithHttpInfo(limit, offset);
             return localVarResponse.Data;
@@ -901,7 +901,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;ChannelLogStatusSummary&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>> StatisticsChannelsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>> StatisticsChannelsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -967,7 +967,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ChannelLogStatusSummary&gt;</returns>
-        public async System.Threading.Tasks.Task<List<ChannelLogStatusSummary>> StatisticsChannelsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<ChannelLogStatusSummary>> StatisticsChannelsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>> localVarResponse = await StatisticsChannelsGetWithHttpInfoAsync(limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -982,7 +982,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ChannelLogStatusSummary&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>>> StatisticsChannelsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<ChannelLogStatusSummary>>> StatisticsChannelsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1048,7 +1048,7 @@ namespace ElasticEmail.Api
         /// <param name="to">Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>LogStatusSummary</returns>
-        public LogStatusSummary StatisticsGet(DateTime from, DateTime? to = default(DateTime?), int operationIndex = 0)
+        public LogStatusSummary StatisticsGet(DateTime from, DateTime? to = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<LogStatusSummary> localVarResponse = StatisticsGetWithHttpInfo(from, to);
             return localVarResponse.Data;
@@ -1062,7 +1062,7 @@ namespace ElasticEmail.Api
         /// <param name="to">Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of LogStatusSummary</returns>
-        public ElasticEmail.Client.ApiResponse<LogStatusSummary> StatisticsGetWithHttpInfo(DateTime from, DateTime? to = default(DateTime?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<LogStatusSummary> StatisticsGetWithHttpInfo(DateTime from, DateTime? to = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1125,7 +1125,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of LogStatusSummary</returns>
-        public async System.Threading.Tasks.Task<LogStatusSummary> StatisticsGetAsync(DateTime from, DateTime? to = default(DateTime?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<LogStatusSummary> StatisticsGetAsync(DateTime from, DateTime? to = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<LogStatusSummary> localVarResponse = await StatisticsGetWithHttpInfoAsync(from, to, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1140,7 +1140,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LogStatusSummary)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<LogStatusSummary>> StatisticsGetWithHttpInfoAsync(DateTime from, DateTime? to = default(DateTime?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<LogStatusSummary>> StatisticsGetWithHttpInfoAsync(DateTime from, DateTime? to = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();

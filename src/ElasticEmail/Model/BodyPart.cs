@@ -49,7 +49,7 @@ namespace ElasticEmail.Model
         /// <param name="contentType">contentType (required).</param>
         /// <param name="content">Actual content of the body part.</param>
         /// <param name="charset">Text value of charset encoding for example: iso-8859-1, windows-1251, utf-8, us-ascii, windows-1250 and more....</param>
-        public BodyPart(BodyContentType contentType = default(BodyContentType), string content = default(string), string charset = default(string))
+        public BodyPart(BodyContentType contentType = default, string content = default, string charset = default)
         {
             this.ContentType = contentType;
             this.Content = content;
@@ -99,7 +99,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

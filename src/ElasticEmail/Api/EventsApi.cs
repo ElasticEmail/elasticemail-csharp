@@ -42,7 +42,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;RecipientEvent&gt;</returns>
-        List<RecipientEvent> EventsByTransactionidGet(string transactionid, DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<RecipientEvent> EventsByTransactionidGet(string transactionid, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Email Events
@@ -59,7 +59,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;RecipientEvent&gt;</returns>
-        ApiResponse<List<RecipientEvent>> EventsByTransactionidGetWithHttpInfo(string transactionid, DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<RecipientEvent>> EventsByTransactionidGetWithHttpInfo(string transactionid, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Export Channel Events
         /// </summary>
@@ -76,7 +76,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ExportLink</returns>
-        ExportLink EventsChannelsByNameExportPost(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0);
+        ExportLink EventsChannelsByNameExportPost(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0);
 
         /// <summary>
         /// Export Channel Events
@@ -94,7 +94,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ExportLink</returns>
-        ApiResponse<ExportLink> EventsChannelsByNameExportPostWithHttpInfo(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0);
+        ApiResponse<ExportLink> EventsChannelsByNameExportPostWithHttpInfo(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0);
         /// <summary>
         /// Load Channel Events
         /// </summary>
@@ -111,7 +111,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;RecipientEvent&gt;</returns>
-        List<RecipientEvent> EventsChannelsByNameGet(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<RecipientEvent> EventsChannelsByNameGet(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Channel Events
@@ -129,7 +129,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;RecipientEvent&gt;</returns>
-        ApiResponse<List<RecipientEvent>> EventsChannelsByNameGetWithHttpInfo(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<RecipientEvent>> EventsChannelsByNameGetWithHttpInfo(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Check Channel Export Status
         /// </summary>
@@ -191,7 +191,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ExportLink</returns>
-        ExportLink EventsExportPost(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0);
+        ExportLink EventsExportPost(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0);
 
         /// <summary>
         /// Export Events
@@ -208,7 +208,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ExportLink</returns>
-        ApiResponse<ExportLink> EventsExportPostWithHttpInfo(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0);
+        ApiResponse<ExportLink> EventsExportPostWithHttpInfo(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0);
         /// <summary>
         /// Load Events
         /// </summary>
@@ -224,7 +224,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;RecipientEvent&gt;</returns>
-        List<RecipientEvent> EventsGet(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<RecipientEvent> EventsGet(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Events
@@ -241,7 +241,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;RecipientEvent&gt;</returns>
-        ApiResponse<List<RecipientEvent>> EventsGetWithHttpInfo(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<RecipientEvent>> EventsGetWithHttpInfo(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0);
         #endregion Synchronous Operations
     }
 
@@ -267,7 +267,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;RecipientEvent&gt;</returns>
-        System.Threading.Tasks.Task<List<RecipientEvent>> EventsByTransactionidGetAsync(string transactionid, DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<RecipientEvent>> EventsByTransactionidGetAsync(string transactionid, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Email Events
@@ -285,7 +285,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;RecipientEvent&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<RecipientEvent>>> EventsByTransactionidGetWithHttpInfoAsync(string transactionid, DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<RecipientEvent>>> EventsByTransactionidGetWithHttpInfoAsync(string transactionid, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Export Channel Events
         /// </summary>
@@ -303,7 +303,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportLink</returns>
-        System.Threading.Tasks.Task<ExportLink> EventsChannelsByNameExportPostAsync(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ExportLink> EventsChannelsByNameExportPostAsync(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Export Channel Events
@@ -322,7 +322,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportLink)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ExportLink>> EventsChannelsByNameExportPostWithHttpInfoAsync(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ExportLink>> EventsChannelsByNameExportPostWithHttpInfoAsync(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Channel Events
         /// </summary>
@@ -340,7 +340,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;RecipientEvent&gt;</returns>
-        System.Threading.Tasks.Task<List<RecipientEvent>> EventsChannelsByNameGetAsync(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<RecipientEvent>> EventsChannelsByNameGetAsync(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Channel Events
@@ -359,7 +359,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;RecipientEvent&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<RecipientEvent>>> EventsChannelsByNameGetWithHttpInfoAsync(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<RecipientEvent>>> EventsChannelsByNameGetWithHttpInfoAsync(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Check Channel Export Status
         /// </summary>
@@ -371,7 +371,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportStatus</returns>
-        System.Threading.Tasks.Task<ExportStatus> EventsChannelsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ExportStatus> EventsChannelsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Check Channel Export Status
@@ -384,7 +384,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportStatus)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ExportStatus>> EventsChannelsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ExportStatus>> EventsChannelsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Check Export Status
         /// </summary>
@@ -396,7 +396,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportStatus</returns>
-        System.Threading.Tasks.Task<ExportStatus> EventsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ExportStatus> EventsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Check Export Status
@@ -409,7 +409,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportStatus)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ExportStatus>> EventsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ExportStatus>> EventsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Export Events
         /// </summary>
@@ -426,7 +426,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportLink</returns>
-        System.Threading.Tasks.Task<ExportLink> EventsExportPostAsync(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ExportLink> EventsExportPostAsync(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Export Events
@@ -444,7 +444,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportLink)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ExportLink>> EventsExportPostWithHttpInfoAsync(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ExportLink>> EventsExportPostWithHttpInfoAsync(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Events
         /// </summary>
@@ -461,7 +461,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;RecipientEvent&gt;</returns>
-        System.Threading.Tasks.Task<List<RecipientEvent>> EventsGetAsync(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<RecipientEvent>> EventsGetAsync(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Events
@@ -479,7 +479,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;RecipientEvent&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<RecipientEvent>>> EventsGetWithHttpInfoAsync(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<RecipientEvent>>> EventsGetWithHttpInfoAsync(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -612,7 +612,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;RecipientEvent&gt;</returns>
-        public List<RecipientEvent> EventsByTransactionidGet(string transactionid, DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<RecipientEvent> EventsByTransactionidGet(string transactionid, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<RecipientEvent>> localVarResponse = EventsByTransactionidGetWithHttpInfo(transactionid, from, to, orderBy, limit, offset);
             return localVarResponse.Data;
@@ -630,7 +630,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;RecipientEvent&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<RecipientEvent>> EventsByTransactionidGetWithHttpInfo(string transactionid, DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<RecipientEvent>> EventsByTransactionidGetWithHttpInfo(string transactionid, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             // verify the required parameter 'transactionid' is set
             if (transactionid == null)
@@ -719,7 +719,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;RecipientEvent&gt;</returns>
-        public async System.Threading.Tasks.Task<List<RecipientEvent>> EventsByTransactionidGetAsync(string transactionid, DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<RecipientEvent>> EventsByTransactionidGetAsync(string transactionid, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<RecipientEvent>> localVarResponse = await EventsByTransactionidGetWithHttpInfoAsync(transactionid, from, to, orderBy, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -738,7 +738,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;RecipientEvent&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<RecipientEvent>>> EventsByTransactionidGetWithHttpInfoAsync(string transactionid, DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<RecipientEvent>>> EventsByTransactionidGetWithHttpInfoAsync(string transactionid, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'transactionid' is set
             if (transactionid == null)
@@ -828,7 +828,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ExportLink</returns>
-        public ExportLink EventsChannelsByNameExportPost(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0)
+        public ExportLink EventsChannelsByNameExportPost(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<ExportLink> localVarResponse = EventsChannelsByNameExportPostWithHttpInfo(name, eventTypes, from, to, fileFormat, compressionFormat, fileName);
             return localVarResponse.Data;
@@ -847,7 +847,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ExportLink</returns>
-        public ElasticEmail.Client.ApiResponse<ExportLink> EventsChannelsByNameExportPostWithHttpInfo(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<ExportLink> EventsChannelsByNameExportPostWithHttpInfo(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -941,7 +941,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportLink</returns>
-        public async System.Threading.Tasks.Task<ExportLink> EventsChannelsByNameExportPostAsync(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ExportLink> EventsChannelsByNameExportPostAsync(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ExportLink> localVarResponse = await EventsChannelsByNameExportPostWithHttpInfoAsync(name, eventTypes, from, to, fileFormat, compressionFormat, fileName, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -961,7 +961,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportLink)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportLink>> EventsChannelsByNameExportPostWithHttpInfoAsync(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportLink>> EventsChannelsByNameExportPostWithHttpInfoAsync(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1055,7 +1055,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;RecipientEvent&gt;</returns>
-        public List<RecipientEvent> EventsChannelsByNameGet(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<RecipientEvent> EventsChannelsByNameGet(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<RecipientEvent>> localVarResponse = EventsChannelsByNameGetWithHttpInfo(name, eventTypes, from, to, orderBy, limit, offset);
             return localVarResponse.Data;
@@ -1074,7 +1074,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;RecipientEvent&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<RecipientEvent>> EventsChannelsByNameGetWithHttpInfo(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<RecipientEvent>> EventsChannelsByNameGetWithHttpInfo(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1168,7 +1168,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;RecipientEvent&gt;</returns>
-        public async System.Threading.Tasks.Task<List<RecipientEvent>> EventsChannelsByNameGetAsync(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<RecipientEvent>> EventsChannelsByNameGetAsync(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<RecipientEvent>> localVarResponse = await EventsChannelsByNameGetWithHttpInfoAsync(name, eventTypes, from, to, orderBy, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1188,7 +1188,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;RecipientEvent&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<RecipientEvent>>> EventsChannelsByNameGetWithHttpInfoAsync(string name, List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<RecipientEvent>>> EventsChannelsByNameGetWithHttpInfoAsync(string name, List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1353,7 +1353,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportStatus</returns>
-        public async System.Threading.Tasks.Task<ExportStatus> EventsChannelsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ExportStatus> EventsChannelsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ExportStatus> localVarResponse = await EventsChannelsExportByIdStatusGetWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1367,7 +1367,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportStatus)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportStatus>> EventsChannelsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportStatus>> EventsChannelsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1508,7 +1508,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportStatus</returns>
-        public async System.Threading.Tasks.Task<ExportStatus> EventsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ExportStatus> EventsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ExportStatus> localVarResponse = await EventsExportByIdStatusGetWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1522,7 +1522,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportStatus)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportStatus>> EventsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportStatus>> EventsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1591,7 +1591,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ExportLink</returns>
-        public ExportLink EventsExportPost(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0)
+        public ExportLink EventsExportPost(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<ExportLink> localVarResponse = EventsExportPostWithHttpInfo(eventTypes, from, to, fileFormat, compressionFormat, fileName);
             return localVarResponse.Data;
@@ -1609,7 +1609,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ExportLink</returns>
-        public ElasticEmail.Client.ApiResponse<ExportLink> EventsExportPostWithHttpInfo(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<ExportLink> EventsExportPostWithHttpInfo(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1695,7 +1695,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportLink</returns>
-        public async System.Threading.Tasks.Task<ExportLink> EventsExportPostAsync(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ExportLink> EventsExportPostAsync(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ExportLink> localVarResponse = await EventsExportPostWithHttpInfoAsync(eventTypes, from, to, fileFormat, compressionFormat, fileName, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1714,7 +1714,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportLink)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportLink>> EventsExportPostWithHttpInfoAsync(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), ExportFileFormats? fileFormat = default(ExportFileFormats?), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportLink>> EventsExportPostWithHttpInfoAsync(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, ExportFileFormats? fileFormat = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1800,7 +1800,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;RecipientEvent&gt;</returns>
-        public List<RecipientEvent> EventsGet(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<RecipientEvent> EventsGet(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<RecipientEvent>> localVarResponse = EventsGetWithHttpInfo(eventTypes, from, to, orderBy, limit, offset);
             return localVarResponse.Data;
@@ -1818,7 +1818,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;RecipientEvent&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<RecipientEvent>> EventsGetWithHttpInfo(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<RecipientEvent>> EventsGetWithHttpInfo(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1904,7 +1904,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;RecipientEvent&gt;</returns>
-        public async System.Threading.Tasks.Task<List<RecipientEvent>> EventsGetAsync(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<RecipientEvent>> EventsGetAsync(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<RecipientEvent>> localVarResponse = await EventsGetWithHttpInfoAsync(eventTypes, from, to, orderBy, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1923,7 +1923,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;RecipientEvent&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<RecipientEvent>>> EventsGetWithHttpInfoAsync(List<EventType> eventTypes = default(List<EventType>), DateTime? from = default(DateTime?), DateTime? to = default(DateTime?), EventsOrderBy? orderBy = default(EventsOrderBy?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<RecipientEvent>>> EventsGetWithHttpInfoAsync(List<EventType> eventTypes = default, DateTime? from = default, DateTime? to = default, EventsOrderBy? orderBy = default, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();

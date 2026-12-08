@@ -37,7 +37,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="name">Segment name.</param>
         /// <param name="rule">SQL-like rule to determine which Contacts belong to this Segment..</param>
-        public Segment(string name = default(string), string rule = default(string))
+        public Segment(string name = default, string rule = default)
         {
             this.Name = name;
             this.Rule = rule;
@@ -85,7 +85,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

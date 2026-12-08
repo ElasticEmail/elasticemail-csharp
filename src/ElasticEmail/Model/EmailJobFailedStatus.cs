@@ -39,7 +39,7 @@ namespace ElasticEmail.Model
         /// <param name="error">error.</param>
         /// <param name="errorCode">RFC Error code.</param>
         /// <param name="category">category.</param>
-        public EmailJobFailedStatus(string address = default(string), string error = default(string), int errorCode = default(int), string category = default(string))
+        public EmailJobFailedStatus(string address = default, string error = default, int errorCode = default, string category = default)
         {
             this.Address = address;
             this.Error = error;
@@ -105,7 +105,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

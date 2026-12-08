@@ -87,7 +87,7 @@ namespace ElasticEmail.Model
         /// <param name="isMarkedForDeletion">isMarkedForDeletion.</param>
         /// <param name="ownership">ownership.</param>
         /// <param name="dKIMRecord">dKIMRecord.</param>
-        public DomainData(string validationLog = default(string), string domain = default(string), bool defaultDomain = default(bool), bool spf = default(bool), bool dkim = default(bool), bool mX = default(bool), bool dMARC = default(bool), bool isRewriteDomainValid = default(bool), bool verify = default(bool), TrackingType? type = default(TrackingType?), TrackingValidationStatus? trackingStatus = default(TrackingValidationStatus?), CertificateValidationStatus? certificateStatus = default(CertificateValidationStatus?), DateTime? certificateExpiryDate = default(DateTime?), string certificateValidationError = default(string), TrackingType? trackingTypeUserRequest = default(TrackingType?), bool vERP = default(bool), string customBouncesDomain = default(string), bool isCustomBouncesDomainDefault = default(bool), bool wasEverVerified = default(bool), bool isMarkedForDeletion = default(bool), DomainOwner? ownership = default(DomainOwner?), DKIMRecord dKIMRecord = default(DKIMRecord))
+        public DomainData(string validationLog = default, string domain = default, bool defaultDomain = default, bool spf = default, bool dkim = default, bool mX = default, bool dMARC = default, bool isRewriteDomainValid = default, bool verify = default, TrackingType? type = default, TrackingValidationStatus? trackingStatus = default, CertificateValidationStatus? certificateStatus = default, DateTime? certificateExpiryDate = default, string certificateValidationError = default, TrackingType? trackingTypeUserRequest = default, bool vERP = default, string customBouncesDomain = default, bool isCustomBouncesDomainDefault = default, bool wasEverVerified = default, bool isMarkedForDeletion = default, DomainOwner? ownership = default, DKIMRecord dKIMRecord = default)
         {
             this.ValidationLog = validationLog;
             this.Domain = domain;
@@ -289,7 +289,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

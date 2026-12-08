@@ -49,7 +49,7 @@ namespace ElasticEmail.Model
         /// <param name="inbound">Number of inbound messages.</param>
         /// <param name="manualCancel">Number of manually cancelled messages.</param>
         /// <param name="notDelivered">Number of messages flagged with &#39;Not Delivered&#39;.</param>
-        public ChannelLogStatusSummary(string channelName = default(string), long recipients = default(long), long emailTotal = default(long), long smsTotal = default(long), long delivered = default(long), long bounced = default(long), long inProgress = default(long), long opened = default(long), long clicked = default(long), long unsubscribed = default(long), long complaints = default(long), long inbound = default(long), long manualCancel = default(long), long notDelivered = default(long))
+        public ChannelLogStatusSummary(string channelName = default, long recipients = default, long emailTotal = default, long smsTotal = default, long delivered = default, long bounced = default, long inProgress = default, long opened = default, long clicked = default, long unsubscribed = default, long complaints = default, long inbound = default, long manualCancel = default, long notDelivered = default)
         {
             this.ChannelName = channelName;
             this.Recipients = recipients;
@@ -244,7 +244,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

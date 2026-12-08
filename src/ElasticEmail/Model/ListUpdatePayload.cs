@@ -37,7 +37,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="newListName">Name of your list if you want to change it..</param>
         /// <param name="allowUnsubscribe">True: Allow unsubscribing from this list. Otherwise, false.</param>
-        public ListUpdatePayload(string newListName = default(string), bool allowUnsubscribe = default(bool))
+        public ListUpdatePayload(string newListName = default, bool allowUnsubscribe = default)
         {
             this.NewListName = newListName;
             this.AllowUnsubscribe = allowUnsubscribe;
@@ -91,7 +91,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

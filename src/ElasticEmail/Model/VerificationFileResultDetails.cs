@@ -48,7 +48,7 @@ namespace ElasticEmail.Model
         /// <param name="fileUploadResult">fileUploadResult.</param>
         /// <param name="dateAdded">Date of creation in YYYY-MM-DDThh:ii:ss format.</param>
         /// <param name="source">Origin file extension.</param>
-        public VerificationFileResultDetails(List<EmailValidationResult> verificationResult = default(List<EmailValidationResult>), string verificationID = default(string), string filename = default(string), VerificationStatus? verificationStatus = default(VerificationStatus?), FileUploadResult fileUploadResult = default(FileUploadResult), DateTime dateAdded = default(DateTime), string source = default(string))
+        public VerificationFileResultDetails(List<EmailValidationResult> verificationResult = default, string verificationID = default, string filename = default, VerificationStatus? verificationStatus = default, FileUploadResult fileUploadResult = default, DateTime dateAdded = default, string source = default)
         {
             this.VerificationResult = verificationResult;
             this.VerificationID = verificationID;
@@ -133,7 +133,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

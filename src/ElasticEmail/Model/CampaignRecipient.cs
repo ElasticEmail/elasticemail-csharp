@@ -37,7 +37,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="listNames">Names of lists from your Account to read recipients from.</param>
         /// <param name="segmentNames">Names of segments from your Account to read recipients from.</param>
-        public CampaignRecipient(List<string> listNames = default(List<string>), List<string> segmentNames = default(List<string>))
+        public CampaignRecipient(List<string> listNames = default, List<string> segmentNames = default)
         {
             this.ListNames = listNames;
             this.SegmentNames = segmentNames;
@@ -85,7 +85,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

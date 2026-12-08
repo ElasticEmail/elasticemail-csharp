@@ -36,7 +36,7 @@ namespace ElasticEmail.Model
         /// Initializes a new instance of the <see cref="SubaccountSettingsInfo" /> class.
         /// </summary>
         /// <param name="email">email.</param>
-        public SubaccountSettingsInfo(SubaccountEmailSettings email = default(SubaccountEmailSettings))
+        public SubaccountSettingsInfo(SubaccountEmailSettings email = default)
         {
             this.Email = email;
         }
@@ -74,7 +74,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
