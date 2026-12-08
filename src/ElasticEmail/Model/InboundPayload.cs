@@ -58,7 +58,7 @@ namespace ElasticEmail.Model
         /// <param name="actionType">actionType (required).</param>
         /// <param name="emailAddress">Email to forward the inbound to.</param>
         /// <param name="httpAddress">Address to notify about the inbound.</param>
-        public InboundPayload(string filter = default(string), string name = default(string), InboundRouteFilterType filterType = default(InboundRouteFilterType), InboundRouteActionType actionType = default(InboundRouteActionType), string emailAddress = default(string), string httpAddress = default(string))
+        public InboundPayload(string filter = default, string name = default, InboundRouteFilterType filterType = default, InboundRouteActionType actionType = default, string emailAddress = default, string httpAddress = default)
         {
             // to ensure "filter" is required (not null)
             if (filter == null)
@@ -138,7 +138,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

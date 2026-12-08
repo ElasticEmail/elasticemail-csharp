@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.4.0
+#:package ElasticEmail@4.5.0
 
 // Sends a transactional email with an HTML and a plain-text body (up to 50 recipients per call).
 // Passes an Idempotency-Key so a retry can't send the email twice.

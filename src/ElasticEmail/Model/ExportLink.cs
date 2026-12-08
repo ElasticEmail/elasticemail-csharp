@@ -37,7 +37,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="link">Direct URL to the exported file.</param>
         /// <param name="publicExportID">ID of the exported file.</param>
-        public ExportLink(string link = default(string), string publicExportID = default(string))
+        public ExportLink(string link = default, string publicExportID = default)
         {
             this.Link = link;
             this.PublicExportID = publicExportID;
@@ -88,7 +88,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -74,7 +74,7 @@ Or add it to your `.csproj`:
 
 <!-- BEGIN GENERATED:install -->
 ```xml
-<PackageReference Include="ElasticEmail" Version="4.4.0" />
+<PackageReference Include="ElasticEmail" Version="4.5.0" />
 ```
 <!-- END GENERATED:install -->
 
@@ -264,7 +264,7 @@ Function | Guide
 ## API reference
 
 <!-- BEGIN GENERATED:api-reference -->
-All URIs are relative to `https://api.elasticemail.com/v4`. The SDK covers **115 endpoints** across 16 API classes: `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`.
+All URIs are relative to `https://api.elasticemail.com/v4`. The SDK covers **117 endpoints** across 18 API classes: `AccountApi`, `AccountsApi`, `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`.
 
 <details>
 <summary><strong>Show all endpoints</strong></summary>
@@ -274,6 +274,8 @@ All URIs are relative to *https://api.elasticemail.com/v4*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AccountApi* | [**AccountGet**](docs/AccountApi.md#accountget) | **GET** /account | Load Account
+*AccountsApi* | [**AccountsGet**](docs/AccountsApi.md#accountsget) | **GET** /accounts | Load Available Accounts
 *CampaignsApi* | [**CampaignsAutomationByNameTriggerPost**](docs/CampaignsApi.md#campaignsautomationbynametriggerpost) | **POST** /campaigns/automation/{name}/trigger | Trigger Automation for Contact
 *CampaignsApi* | [**CampaignsByNameDelete**](docs/CampaignsApi.md#campaignsbynamedelete) | **DELETE** /campaigns/{name} | Delete Campaign
 *CampaignsApi* | [**CampaignsByNameGet**](docs/CampaignsApi.md#campaignsbynameget) | **GET** /campaigns/{name} | Load Campaign
@@ -398,14 +400,18 @@ Class | Method | HTTP request | Description
 
 <!-- BEGIN GENERATED:models -->
 <details>
-<summary><strong>Show all 99 models</strong></summary>
+<summary><strong>Show all 108 models</strong></summary>
 
  - [Model.AccessLevel](docs/AccessLevel.md)
+ - [Model.Account](docs/Account.md)
  - [Model.AccountStatusEnum](docs/AccountStatusEnum.md)
+ - [Model.AccountSummary](docs/AccountSummary.md)
  - [Model.ApiKey](docs/ApiKey.md)
  - [Model.ApiKeyPayload](docs/ApiKeyPayload.md)
+ - [Model.BillingDetails](docs/BillingDetails.md)
  - [Model.BodyContentType](docs/BodyContentType.md)
  - [Model.BodyPart](docs/BodyPart.md)
+ - [Model.BrandingDetails](docs/BrandingDetails.md)
  - [Model.Campaign](docs/Campaign.md)
  - [Model.CampaignOptions](docs/CampaignOptions.md)
  - [Model.CampaignRecipient](docs/CampaignRecipient.md)
@@ -450,9 +456,11 @@ Class | Method | HTTP request | Description
  - [Model.ExportFileFormats](docs/ExportFileFormats.md)
  - [Model.ExportLink](docs/ExportLink.md)
  - [Model.ExportStatus](docs/ExportStatus.md)
+ - [Model.FeatureDetails](docs/FeatureDetails.md)
  - [Model.FileInfo](docs/FileInfo.md)
  - [Model.FilePayload](docs/FilePayload.md)
  - [Model.FileUploadResult](docs/FileUploadResult.md)
+ - [Model.IdentityDetails](docs/IdentityDetails.md)
  - [Model.InboundPayload](docs/InboundPayload.md)
  - [Model.InboundRoute](docs/InboundRoute.md)
  - [Model.InboundRouteActionType](docs/InboundRouteActionType.md)
@@ -468,9 +476,11 @@ Class | Method | HTTP request | Description
  - [Model.NewApiKey](docs/NewApiKey.md)
  - [Model.NewSmtpCredentials](docs/NewSmtpCredentials.md)
  - [Model.Options](docs/Options.md)
+ - [Model.ProfileDetails](docs/ProfileDetails.md)
  - [Model.RecipientEvent](docs/RecipientEvent.md)
  - [Model.Segment](docs/Segment.md)
  - [Model.SegmentPayload](docs/SegmentPayload.md)
+ - [Model.SendingDetails](docs/SendingDetails.md)
  - [Model.SmtpCredentials](docs/SmtpCredentials.md)
  - [Model.SmtpCredentialsPayload](docs/SmtpCredentialsPayload.md)
  - [Model.SortOrderItem](docs/SortOrderItem.md)
@@ -491,6 +501,7 @@ Class | Method | HTTP request | Description
  - [Model.TrackingType](docs/TrackingType.md)
  - [Model.TrackingValidationStatus](docs/TrackingValidationStatus.md)
  - [Model.TransactionalRecipient](docs/TransactionalRecipient.md)
+ - [Model.UsageDetails](docs/UsageDetails.md)
  - [Model.Utm](docs/Utm.md)
  - [Model.VerificationFileResult](docs/VerificationFileResult.md)
  - [Model.VerificationFileResultDetails](docs/VerificationFileResultDetails.md)
@@ -517,8 +528,8 @@ The SDK follows the Elastic Email API v4. Package versions and release notes are
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.4.0
-- Generator version: 7.11.0
+- SDK version: 4.5.0
+- Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.CSharpClientCodegen`
 
 </details>

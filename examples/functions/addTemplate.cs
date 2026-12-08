@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.4.0
+#:package ElasticEmail@4.5.0
 
 // Adds the template "My new template" with an HTML and a plain-text body.
 // Required API key access level: ModifyTemplates

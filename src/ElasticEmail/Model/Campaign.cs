@@ -52,7 +52,7 @@ namespace ElasticEmail.Model
         /// <param name="recipients">recipients (required).</param>
         /// <param name="excludedRecipients">excludedRecipients.</param>
         /// <param name="options">options.</param>
-        public Campaign(List<CampaignTemplate> content = default(List<CampaignTemplate>), string name = default(string), CampaignStatus? status = default(CampaignStatus?), CampaignRecipient recipients = default(CampaignRecipient), CampaignRecipient excludedRecipients = default(CampaignRecipient), CampaignOptions options = default(CampaignOptions))
+        public Campaign(List<CampaignTemplate> content = default, string name = default, CampaignStatus? status = default, CampaignRecipient recipients = default, CampaignRecipient excludedRecipients = default, CampaignOptions options = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -136,7 +136,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

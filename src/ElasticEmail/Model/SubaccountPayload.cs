@@ -44,7 +44,7 @@ namespace ElasticEmail.Model
         /// <param name="password">Current password. (required).</param>
         /// <param name="sendActivation">True, if you want to send activation email to this Account to confirm the creation of a new SubAccount. Otherwise, false (SubAccount will immediately be Active)..</param>
         /// <param name="settings">settings.</param>
-        public SubaccountPayload(string email = default(string), string password = default(string), bool sendActivation = default(bool), SubaccountSettingsInfoPayload settings = default(SubaccountSettingsInfoPayload))
+        public SubaccountPayload(string email = default, string password = default, bool sendActivation = default, SubaccountSettingsInfoPayload settings = default)
         {
             // to ensure "email" is required (not null)
             if (email == null)
@@ -125,7 +125,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

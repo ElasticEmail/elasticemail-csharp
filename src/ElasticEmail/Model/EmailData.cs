@@ -38,7 +38,7 @@ namespace ElasticEmail.Model
         /// <param name="preview">preview.</param>
         /// <param name="attachments">Attachments sent with the email.</param>
         /// <param name="status">status.</param>
-        public EmailData(EmailView preview = default(EmailView), List<FileInfo> attachments = default(List<FileInfo>), EmailStatus status = default(EmailStatus))
+        public EmailData(EmailView preview = default, List<FileInfo> attachments = default, EmailStatus status = default)
         {
             this.Preview = preview;
             this.Attachments = attachments;
@@ -93,7 +93,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -37,7 +37,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="domain">Name of selected domain..</param>
         /// <param name="setAsDefault">setAsDefault.</param>
-        public DomainPayload(string domain = default(string), bool setAsDefault = default(bool))
+        public DomainPayload(string domain = default, bool setAsDefault = default)
         {
             this.Domain = domain;
             this.SetAsDefault = setAsDefault;
@@ -87,7 +87,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

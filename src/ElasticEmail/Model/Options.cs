@@ -47,7 +47,7 @@ namespace ElasticEmail.Model
         /// <param name="encoding">encoding.</param>
         /// <param name="trackOpens">Should the opens be tracked? If no value has been provided, Account&#39;s default setting will be used..</param>
         /// <param name="trackClicks">Should the clicks be tracked? If no value has been provided, Account&#39;s default setting will be used..</param>
-        public Options(int? timeOffset = default(int?), string poolName = default(string), string channelName = default(string), EncodingType? encoding = default(EncodingType?), bool? trackOpens = default(bool?), bool? trackClicks = default(bool?))
+        public Options(int? timeOffset = default, string poolName = default, string channelName = default, EncodingType? encoding = default, bool? trackOpens = default, bool? trackClicks = default)
         {
             this.TimeOffset = timeOffset;
             this.PoolName = poolName;
@@ -136,7 +136,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

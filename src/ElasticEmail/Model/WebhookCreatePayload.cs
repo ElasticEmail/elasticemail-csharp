@@ -57,7 +57,7 @@ namespace ElasticEmail.Model
         /// <param name="notificationForError">notificationForError.</param>
         /// <param name="enableSigning">Sign every request with HMAC-SHA256. Can be set only when the webhook is created. Default: false..</param>
         /// <param name="deliveryMethod">deliveryMethod.</param>
-        public WebhookCreatePayload(string name = default(string), string uRL = default(string), bool notifyOncePerEmail = default(bool), bool notificationForSent = default(bool), bool notificationForOpened = default(bool), bool notificationForClicked = default(bool), bool notificationForUnsubscribed = default(bool), bool notificationForAbuseReport = default(bool), bool notificationForError = default(bool), bool? enableSigning = default(bool?), WebhookDeliveryMethod? deliveryMethod = default(WebhookDeliveryMethod?))
+        public WebhookCreatePayload(string name = default, string uRL = default, bool notifyOncePerEmail = default, bool notificationForSent = default, bool notificationForOpened = default, bool notificationForClicked = default, bool notificationForUnsubscribed = default, bool notificationForAbuseReport = default, bool notificationForError = default, bool? enableSigning = default, WebhookDeliveryMethod? deliveryMethod = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -188,7 +188,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

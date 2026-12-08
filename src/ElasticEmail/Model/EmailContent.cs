@@ -52,7 +52,7 @@ namespace ElasticEmail.Model
         /// <param name="templateName">Name of template..</param>
         /// <param name="attachFiles">Names of previously uploaded files that should be sent as downloadable attachments.</param>
         /// <param name="utm">utm.</param>
-        public EmailContent(List<BodyPart> body = default(List<BodyPart>), Dictionary<string, string> merge = default(Dictionary<string, string>), List<MessageAttachment> attachments = default(List<MessageAttachment>), Dictionary<string, string> headers = default(Dictionary<string, string>), string postback = default(string), string envelopeFrom = default(string), string from = default(string), string replyTo = default(string), string subject = default(string), string templateName = default(string), List<string> attachFiles = default(List<string>), Utm utm = default(Utm))
+        public EmailContent(List<BodyPart> body = default, Dictionary<string, string> merge = default, List<MessageAttachment> attachments = default, Dictionary<string, string> headers = default, string postback = default, string envelopeFrom = default, string from = default, string replyTo = default, string subject = default, string templateName = default, List<string> attachFiles = default, Utm utm = default)
         {
             // to ensure "from" is required (not null)
             if (from == null)
@@ -85,7 +85,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <value>A key-value collection of custom merge fields, shared between recipients. Should be used in e-mail body like so: {firstname}, {lastname} etc.</value>
         /*
-        <example>{&quot;city&quot;:&quot;New York&quot;,&quot;age&quot;:&quot;34&quot;}</example>
+        <example>{&quot;age&quot;:&quot;34&quot;,&quot;city&quot;:&quot;New York&quot;}</example>
         */
         [DataMember(Name = "Merge", EmitDefaultValue = false)]
         public Dictionary<string, string> Merge { get; set; }
@@ -102,7 +102,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <value>A key-value collection of custom e-mail headers.</value>
         /*
-        <example>{&quot;city&quot;:&quot;New York&quot;,&quot;age&quot;:&quot;34&quot;}</example>
+        <example>{&quot;age&quot;:&quot;34&quot;,&quot;city&quot;:&quot;New York&quot;}</example>
         */
         [DataMember(Name = "Headers", EmitDefaultValue = false)]
         public Dictionary<string, string> Headers { get; set; }
@@ -218,7 +218,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

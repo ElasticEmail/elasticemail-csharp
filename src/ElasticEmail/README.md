@@ -71,7 +71,7 @@ Install-Package ElasticEmail
 Or add it to your `.csproj`:
 
 ```xml
-<PackageReference Include="ElasticEmail" Version="4.4.0" />
+<PackageReference Include="ElasticEmail" Version="4.5.0" />
 ```
 
 NuGet installs the dependencies ([RestSharp](https://www.nuget.org/packages/RestSharp), [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json), [JsonSubTypes](https://www.nuget.org/packages/JsonSubTypes) and [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations)) for you.
@@ -257,7 +257,7 @@ Function | Guide
 
 ## API reference
 
-All URIs are relative to `https://api.elasticemail.com/v4`. The SDK covers **115 endpoints** across 16 API classes: `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`.
+All URIs are relative to `https://api.elasticemail.com/v4`. The SDK covers **117 endpoints** across 18 API classes: `AccountApi`, `AccountsApi`, `CampaignsApi`, `ContactsApi`, `DomainsApi`, `EmailsApi`, `EventsApi`, `FilesApi`, `InboundRouteApi`, `ListsApi`, `SecurityApi`, `SegmentsApi`, `StatisticsApi`, `SubAccountsApi`, `SuppressionsApi`, `TemplatesApi`, `VerificationsApi` and `WebhookApi`.
 
 <details>
 <summary><strong>Show all endpoints</strong></summary>
@@ -267,6 +267,8 @@ All URIs are relative to *https://api.elasticemail.com/v4*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AccountApi* | [**AccountGet**](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/AccountApi.md#accountget) | **GET** /account | Load Account
+*AccountsApi* | [**AccountsGet**](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/AccountsApi.md#accountsget) | **GET** /accounts | Load Available Accounts
 *CampaignsApi* | [**CampaignsAutomationByNameTriggerPost**](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/CampaignsApi.md#campaignsautomationbynametriggerpost) | **POST** /campaigns/automation/{name}/trigger | Trigger Automation for Contact
 *CampaignsApi* | [**CampaignsByNameDelete**](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/CampaignsApi.md#campaignsbynamedelete) | **DELETE** /campaigns/{name} | Delete Campaign
 *CampaignsApi* | [**CampaignsByNameGet**](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/CampaignsApi.md#campaignsbynameget) | **GET** /campaigns/{name} | Load Campaign
@@ -389,14 +391,18 @@ Class | Method | HTTP request | Description
 ## Models
 
 <details>
-<summary><strong>Show all 99 models</strong></summary>
+<summary><strong>Show all 108 models</strong></summary>
 
  - [Model.AccessLevel](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/AccessLevel.md)
+ - [Model.Account](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/Account.md)
  - [Model.AccountStatusEnum](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/AccountStatusEnum.md)
+ - [Model.AccountSummary](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/AccountSummary.md)
  - [Model.ApiKey](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/ApiKey.md)
  - [Model.ApiKeyPayload](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/ApiKeyPayload.md)
+ - [Model.BillingDetails](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/BillingDetails.md)
  - [Model.BodyContentType](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/BodyContentType.md)
  - [Model.BodyPart](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/BodyPart.md)
+ - [Model.BrandingDetails](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/BrandingDetails.md)
  - [Model.Campaign](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/Campaign.md)
  - [Model.CampaignOptions](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/CampaignOptions.md)
  - [Model.CampaignRecipient](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/CampaignRecipient.md)
@@ -441,9 +447,11 @@ Class | Method | HTTP request | Description
  - [Model.ExportFileFormats](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/ExportFileFormats.md)
  - [Model.ExportLink](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/ExportLink.md)
  - [Model.ExportStatus](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/ExportStatus.md)
+ - [Model.FeatureDetails](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/FeatureDetails.md)
  - [Model.FileInfo](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/FileInfo.md)
  - [Model.FilePayload](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/FilePayload.md)
  - [Model.FileUploadResult](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/FileUploadResult.md)
+ - [Model.IdentityDetails](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/IdentityDetails.md)
  - [Model.InboundPayload](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/InboundPayload.md)
  - [Model.InboundRoute](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/InboundRoute.md)
  - [Model.InboundRouteActionType](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/InboundRouteActionType.md)
@@ -459,9 +467,11 @@ Class | Method | HTTP request | Description
  - [Model.NewApiKey](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/NewApiKey.md)
  - [Model.NewSmtpCredentials](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/NewSmtpCredentials.md)
  - [Model.Options](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/Options.md)
+ - [Model.ProfileDetails](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/ProfileDetails.md)
  - [Model.RecipientEvent](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/RecipientEvent.md)
  - [Model.Segment](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/Segment.md)
  - [Model.SegmentPayload](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/SegmentPayload.md)
+ - [Model.SendingDetails](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/SendingDetails.md)
  - [Model.SmtpCredentials](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/SmtpCredentials.md)
  - [Model.SmtpCredentialsPayload](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/SmtpCredentialsPayload.md)
  - [Model.SortOrderItem](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/SortOrderItem.md)
@@ -482,6 +492,7 @@ Class | Method | HTTP request | Description
  - [Model.TrackingType](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/TrackingType.md)
  - [Model.TrackingValidationStatus](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/TrackingValidationStatus.md)
  - [Model.TransactionalRecipient](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/TransactionalRecipient.md)
+ - [Model.UsageDetails](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/UsageDetails.md)
  - [Model.Utm](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/Utm.md)
  - [Model.VerificationFileResult](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/VerificationFileResult.md)
  - [Model.VerificationFileResultDetails](https://github.com/ElasticEmail/elasticemail-csharp/blob/master/docs/VerificationFileResultDetails.md)
@@ -506,8 +517,8 @@ The SDK follows the Elastic Email API v4. Package versions and release notes are
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.4.0
-- Generator version: 7.11.0
+- SDK version: 4.5.0
+- Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.CSharpClientCodegen`
 
 </details>

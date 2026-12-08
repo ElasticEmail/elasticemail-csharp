@@ -60,7 +60,7 @@ namespace ElasticEmail.Model
         /// <param name="transactionID">ID number of transaction.</param>
         /// <param name="envelopeFrom">Envelope from address.</param>
         /// <param name="errorCategory">errorCategory.</param>
-        public EmailStatus(string from = default(string), string to = default(string), DateTime date = default(DateTime), LogJobStatus? status = default(LogJobStatus?), string statusName = default(string), DateTime statusChangeDate = default(DateTime), DateTime dateSent = default(DateTime), DateTime? dateOpened = default(DateTime?), DateTime? dateClicked = default(DateTime?), string errorMessage = default(string), string transactionID = default(string), string envelopeFrom = default(string), MessageCategoryEnum? errorCategory = default(MessageCategoryEnum?))
+        public EmailStatus(string from = default, string to = default, DateTime date = default, LogJobStatus? status = default, string statusName = default, DateTime statusChangeDate = default, DateTime dateSent = default, DateTime? dateOpened = default, DateTime? dateClicked = default, string errorMessage = default, string transactionID = default, string envelopeFrom = default, MessageCategoryEnum? errorCategory = default)
         {
             this.From = from;
             this.To = to;
@@ -196,7 +196,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

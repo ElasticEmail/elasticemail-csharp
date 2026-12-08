@@ -40,7 +40,7 @@ namespace ElasticEmail.Model
         /// <param name="hostName">hostName.</param>
         /// <param name="recordValue">recordValue.</param>
         /// <param name="domain">Name of selected domain..</param>
-        public DKIMRecord(string selector = default(string), string publicKey = default(string), string hostName = default(string), string recordValue = default(string), string domain = default(string))
+        public DKIMRecord(string selector = default, string publicKey = default, string hostName = default, string recordValue = default, string domain = default)
         {
             this.Selector = selector;
             this.PublicKey = publicKey;
@@ -114,7 +114,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

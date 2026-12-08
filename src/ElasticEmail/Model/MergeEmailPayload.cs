@@ -43,7 +43,7 @@ namespace ElasticEmail.Model
         /// <param name="mergeFile">mergeFile (required).</param>
         /// <param name="content">content (required).</param>
         /// <param name="options">options.</param>
-        public MergeEmailPayload(MessageAttachment mergeFile = default(MessageAttachment), EmailContent content = default(EmailContent), Options options = default(Options))
+        public MergeEmailPayload(MessageAttachment mergeFile = default, EmailContent content = default, Options options = default)
         {
             // to ensure "mergeFile" is required (not null)
             if (mergeFile == null)
@@ -107,7 +107,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

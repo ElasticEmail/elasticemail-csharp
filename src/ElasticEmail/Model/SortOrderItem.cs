@@ -42,7 +42,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="publicInboundId">ID of the route to change the order of (required).</param>
         /// <param name="sortOrder">1 - route will be used first (required).</param>
-        public SortOrderItem(string publicInboundId = default(string), int sortOrder = default(int))
+        public SortOrderItem(string publicInboundId = default, int sortOrder = default)
         {
             // to ensure "publicInboundId" is required (not null)
             if (publicInboundId == null)
@@ -95,7 +95,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

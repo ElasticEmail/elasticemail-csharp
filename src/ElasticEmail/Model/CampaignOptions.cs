@@ -49,7 +49,7 @@ namespace ElasticEmail.Model
         /// <param name="triggerCount">How many times send the campaign.</param>
         /// <param name="splitOptions">splitOptions.</param>
         /// <param name="sendAtLocalTime">Send email at local time of contact..</param>
-        public CampaignOptions(DeliveryOptimizationType? deliveryOptimization = default(DeliveryOptimizationType?), bool? trackOpens = default(bool?), bool? trackClicks = default(bool?), DateTime? scheduleFor = default(DateTime?), double triggerFrequency = default(double), int triggerCount = default(int), SplitOptions splitOptions = default(SplitOptions), bool? sendAtLocalTime = default(bool?))
+        public CampaignOptions(DeliveryOptimizationType? deliveryOptimization = default, bool? trackOpens = default, bool? trackClicks = default, DateTime? scheduleFor = default, double triggerFrequency = default, int triggerCount = default, SplitOptions splitOptions = default, bool? sendAtLocalTime = default)
         {
             this.DeliveryOptimization = deliveryOptimization;
             this.TrackOpens = trackOpens;
@@ -149,7 +149,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

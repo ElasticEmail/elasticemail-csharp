@@ -55,7 +55,7 @@ namespace ElasticEmail.Model
         /// <param name="abuseReports">abuseReports.</param>
         /// <param name="abuseReportsCount">abuseReportsCount.</param>
         /// <param name="messageIDs">List of all MessageIDs for this job..</param>
-        public EmailJobStatus(string iD = default(string), string status = default(string), int recipientsCount = default(int), List<EmailJobFailedStatus> failed = default(List<EmailJobFailedStatus>), int failedCount = default(int), List<string> sent = default(List<string>), int sentCount = default(int), List<string> delivered = default(List<string>), int deliveredCount = default(int), List<string> pending = default(List<string>), int pendingCount = default(int), List<string> opened = default(List<string>), int openedCount = default(int), List<string> clicked = default(List<string>), int clickedCount = default(int), List<string> unsubscribed = default(List<string>), int unsubscribedCount = default(int), List<string> abuseReports = default(List<string>), int abuseReportsCount = default(int), List<string> messageIDs = default(List<string>))
+        public EmailJobStatus(string iD = default, string status = default, int recipientsCount = default, List<EmailJobFailedStatus> failed = default, int failedCount = default, List<string> sent = default, int sentCount = default, List<string> delivered = default, int deliveredCount = default, List<string> pending = default, int pendingCount = default, List<string> opened = default, int openedCount = default, List<string> clicked = default, int clickedCount = default, List<string> unsubscribed = default, int unsubscribedCount = default, List<string> abuseReports = default, int abuseReportsCount = default, List<string> messageIDs = default)
         {
             this.ID = iD;
             this.Status = status;
@@ -287,7 +287,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

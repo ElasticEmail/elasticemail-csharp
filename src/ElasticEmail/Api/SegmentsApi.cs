@@ -109,7 +109,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Segment&gt;</returns>
-        List<Segment> SegmentsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<Segment> SegmentsGet(int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Segments
@@ -122,7 +122,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Segment&gt;</returns>
-        ApiResponse<List<Segment>> SegmentsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<Segment>> SegmentsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Add Segment
         /// </summary>
@@ -166,7 +166,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task SegmentsByNameDeleteAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task SegmentsByNameDeleteAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete Segment
@@ -179,7 +179,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SegmentsByNameDeleteWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> SegmentsByNameDeleteWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Segment
         /// </summary>
@@ -191,7 +191,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Segment</returns>
-        System.Threading.Tasks.Task<Segment> SegmentsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Segment> SegmentsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Segment
@@ -204,7 +204,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Segment)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Segment>> SegmentsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Segment>> SegmentsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Segment
         /// </summary>
@@ -217,7 +217,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Segment</returns>
-        System.Threading.Tasks.Task<Segment> SegmentsByNamePutAsync(string name, SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Segment> SegmentsByNamePutAsync(string name, SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Segment
@@ -231,7 +231,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Segment)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Segment>> SegmentsByNamePutWithHttpInfoAsync(string name, SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Segment>> SegmentsByNamePutWithHttpInfoAsync(string name, SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Segments
         /// </summary>
@@ -244,7 +244,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Segment&gt;</returns>
-        System.Threading.Tasks.Task<List<Segment>> SegmentsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Segment>> SegmentsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Segments
@@ -258,7 +258,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Segment&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Segment>>> SegmentsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Segment>>> SegmentsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Segment
         /// </summary>
@@ -270,7 +270,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Segment</returns>
-        System.Threading.Tasks.Task<Segment> SegmentsPostAsync(SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Segment> SegmentsPostAsync(SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Segment
@@ -283,7 +283,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Segment)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Segment>> SegmentsPostWithHttpInfoAsync(SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Segment>> SegmentsPostWithHttpInfoAsync(SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -486,7 +486,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task SegmentsByNameDeleteAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task SegmentsByNameDeleteAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await SegmentsByNameDeleteWithHttpInfoAsync(name, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -499,7 +499,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SegmentsByNameDeleteWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SegmentsByNameDeleteWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -639,7 +639,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Segment</returns>
-        public async System.Threading.Tasks.Task<Segment> SegmentsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Segment> SegmentsByNameGetAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Segment> localVarResponse = await SegmentsByNameGetWithHttpInfoAsync(name, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -653,7 +653,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Segment)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Segment>> SegmentsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Segment>> SegmentsByNameGetWithHttpInfoAsync(string name, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -805,7 +805,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Segment</returns>
-        public async System.Threading.Tasks.Task<Segment> SegmentsByNamePutAsync(string name, SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Segment> SegmentsByNamePutAsync(string name, SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Segment> localVarResponse = await SegmentsByNamePutWithHttpInfoAsync(name, segmentPayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -820,7 +820,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Segment)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Segment>> SegmentsByNamePutWithHttpInfoAsync(string name, SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Segment>> SegmentsByNamePutWithHttpInfoAsync(string name, SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -893,7 +893,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Segment&gt;</returns>
-        public List<Segment> SegmentsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<Segment> SegmentsGet(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<Segment>> localVarResponse = SegmentsGetWithHttpInfo(limit, offset);
             return localVarResponse.Data;
@@ -907,7 +907,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Segment&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<Segment>> SegmentsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<Segment>> SegmentsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -973,7 +973,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Segment&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Segment>> SegmentsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Segment>> SegmentsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Segment>> localVarResponse = await SegmentsGetWithHttpInfoAsync(limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -988,7 +988,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Segment&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Segment>>> SegmentsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Segment>>> SegmentsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1131,7 +1131,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Segment</returns>
-        public async System.Threading.Tasks.Task<Segment> SegmentsPostAsync(SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Segment> SegmentsPostAsync(SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Segment> localVarResponse = await SegmentsPostWithHttpInfoAsync(segmentPayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1145,7 +1145,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Segment)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Segment>> SegmentsPostWithHttpInfoAsync(SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Segment>> SegmentsPostWithHttpInfoAsync(SegmentPayload segmentPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'segmentPayload' is set
             if (segmentPayload == null)

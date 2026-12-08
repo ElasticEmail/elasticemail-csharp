@@ -57,7 +57,7 @@ namespace ElasticEmail.Model
         /// <param name="signingEnabled">Requests carry an HMAC-SHA256 signature. Chosen when the webhook is created and can&#39;t be changed..</param>
         /// <param name="deliveryMethod">deliveryMethod.</param>
         /// <param name="signingSecret">Signing secret - returned only once, when a webhook is created with signing or its secret is rotated. Store it safely..</param>
-        public Webhook(string webhookID = default(string), string name = default(string), DateTime? dateCreated = default(DateTime?), DateTime? dateUpdated = default(DateTime?), string uRL = default(string), bool notifyOncePerEmail = default(bool), bool notificationForSent = default(bool), bool notificationForOpened = default(bool), bool notificationForClicked = default(bool), bool notificationForUnsubscribed = default(bool), bool notificationForAbuseReport = default(bool), bool notificationForError = default(bool), bool isEnabled = default(bool), bool signingEnabled = default(bool), WebhookDeliveryMethod? deliveryMethod = default(WebhookDeliveryMethod?), string signingSecret = default(string))
+        public Webhook(string webhookID = default, string name = default, DateTime? dateCreated = default, DateTime? dateUpdated = default, string uRL = default, bool notifyOncePerEmail = default, bool notificationForSent = default, bool notificationForOpened = default, bool notificationForClicked = default, bool notificationForUnsubscribed = default, bool notificationForAbuseReport = default, bool notificationForError = default, bool isEnabled = default, bool signingEnabled = default, WebhookDeliveryMethod? deliveryMethod = default, string signingSecret = default)
         {
             this.WebhookID = webhookID;
             this.Name = name;
@@ -222,7 +222,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

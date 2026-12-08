@@ -45,7 +45,7 @@ namespace ElasticEmail.Model
         /// <param name="vERP">vERP.</param>
         /// <param name="customBouncesDomain">customBouncesDomain.</param>
         /// <param name="isCustomBouncesDomainDefault">isCustomBouncesDomainDefault.</param>
-        public DomainUpdatePayload(CertificateValidationStatus? certificateStatus = default(CertificateValidationStatus?), bool vERP = default(bool), string customBouncesDomain = default(string), bool isCustomBouncesDomainDefault = default(bool))
+        public DomainUpdatePayload(CertificateValidationStatus? certificateStatus = default, bool vERP = default, string customBouncesDomain = default, bool isCustomBouncesDomainDefault = default)
         {
             this.CertificateStatus = certificateStatus;
             this.VERP = vERP;
@@ -101,7 +101,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

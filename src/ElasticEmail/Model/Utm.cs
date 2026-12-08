@@ -39,7 +39,7 @@ namespace ElasticEmail.Model
         /// <param name="medium">utmmedium value.</param>
         /// <param name="campaign">utmcampaign value.</param>
         /// <param name="content">utmcontent value.</param>
-        public Utm(string source = default(string), string medium = default(string), string campaign = default(string), string content = default(string))
+        public Utm(string source = default, string medium = default, string campaign = default, string content = default)
         {
             this.Source = source;
             this.Medium = medium;
@@ -105,7 +105,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

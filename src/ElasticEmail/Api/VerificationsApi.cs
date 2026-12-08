@@ -154,7 +154,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many result items should be returned ahead (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>VerificationFileResultDetails</returns>
-        VerificationFileResultDetails VerificationsFilesByIdResultGet(string id, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        VerificationFileResultDetails VerificationsFilesByIdResultGet(string id, int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Get Detailed File Verification Result
@@ -168,7 +168,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many result items should be returned ahead (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of VerificationFileResultDetails</returns>
-        ApiResponse<VerificationFileResultDetails> VerificationsFilesByIdResultGetWithHttpInfo(string id, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<VerificationFileResultDetails> VerificationsFilesByIdResultGetWithHttpInfo(string id, int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Start verification
         /// </summary>
@@ -202,7 +202,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>VerificationFileResult</returns>
-        VerificationFileResult VerificationsFilesPost(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        VerificationFileResult VerificationsFilesPost(System.IO.Stream file = default, int operationIndex = 0);
 
         /// <summary>
         /// Upload File with Emails
@@ -214,7 +214,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of VerificationFileResult</returns>
-        ApiResponse<VerificationFileResult> VerificationsFilesPostWithHttpInfo(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        ApiResponse<VerificationFileResult> VerificationsFilesPostWithHttpInfo(System.IO.Stream file = default, int operationIndex = 0);
         /// <summary>
         /// Get Files Verification Results
         /// </summary>
@@ -247,7 +247,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;EmailValidationResult&gt;</returns>
-        List<EmailValidationResult> VerificationsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<EmailValidationResult> VerificationsGet(int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Get Emails Verification Results
@@ -260,7 +260,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;EmailValidationResult&gt;</returns>
-        ApiResponse<List<EmailValidationResult>> VerificationsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<EmailValidationResult>> VerificationsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0);
         #endregion Synchronous Operations
     }
 
@@ -281,7 +281,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task VerificationsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task VerificationsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete Email Verification Result
@@ -294,7 +294,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> VerificationsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> VerificationsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Email Verification Result
         /// </summary>
@@ -306,7 +306,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailValidationResult</returns>
-        System.Threading.Tasks.Task<EmailValidationResult> VerificationsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<EmailValidationResult> VerificationsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Email Verification Result
@@ -319,7 +319,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailValidationResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<EmailValidationResult>> VerificationsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<EmailValidationResult>> VerificationsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Verify Email
         /// </summary>
@@ -331,7 +331,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailValidationResult</returns>
-        System.Threading.Tasks.Task<EmailValidationResult> VerificationsByEmailPostAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<EmailValidationResult> VerificationsByEmailPostAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Verify Email
@@ -344,7 +344,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailValidationResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<EmailValidationResult>> VerificationsByEmailPostWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<EmailValidationResult>> VerificationsByEmailPostWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete File Verification Result
         /// </summary>
@@ -356,7 +356,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task VerificationsFilesByIdDeleteAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task VerificationsFilesByIdDeleteAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete File Verification Result
@@ -369,7 +369,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> VerificationsFilesByIdDeleteWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> VerificationsFilesByIdDeleteWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Download File Verification Result
         /// </summary>
@@ -381,7 +381,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of System.IO.Stream</returns>
-        System.Threading.Tasks.Task<System.IO.Stream> VerificationsFilesByIdResultDownloadGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<System.IO.Stream> VerificationsFilesByIdResultDownloadGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Download File Verification Result
@@ -394,7 +394,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (System.IO.Stream)</returns>
-        System.Threading.Tasks.Task<ApiResponse<System.IO.Stream>> VerificationsFilesByIdResultDownloadGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<System.IO.Stream>> VerificationsFilesByIdResultDownloadGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Detailed File Verification Result
         /// </summary>
@@ -408,7 +408,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of VerificationFileResultDetails</returns>
-        System.Threading.Tasks.Task<VerificationFileResultDetails> VerificationsFilesByIdResultGetAsync(string id, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<VerificationFileResultDetails> VerificationsFilesByIdResultGetAsync(string id, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Detailed File Verification Result
@@ -423,7 +423,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (VerificationFileResultDetails)</returns>
-        System.Threading.Tasks.Task<ApiResponse<VerificationFileResultDetails>> VerificationsFilesByIdResultGetWithHttpInfoAsync(string id, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<VerificationFileResultDetails>> VerificationsFilesByIdResultGetWithHttpInfoAsync(string id, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Start verification
         /// </summary>
@@ -435,7 +435,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task VerificationsFilesByIdVerificationPostAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task VerificationsFilesByIdVerificationPostAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start verification
@@ -448,7 +448,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> VerificationsFilesByIdVerificationPostWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> VerificationsFilesByIdVerificationPostWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Upload File with Emails
         /// </summary>
@@ -460,7 +460,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of VerificationFileResult</returns>
-        System.Threading.Tasks.Task<VerificationFileResult> VerificationsFilesPostAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<VerificationFileResult> VerificationsFilesPostAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Upload File with Emails
@@ -473,7 +473,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (VerificationFileResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<VerificationFileResult>> VerificationsFilesPostWithHttpInfoAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<VerificationFileResult>> VerificationsFilesPostWithHttpInfoAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Files Verification Results
         /// </summary>
@@ -484,7 +484,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;VerificationFileResult&gt;</returns>
-        System.Threading.Tasks.Task<List<VerificationFileResult>> VerificationsFilesResultGetAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<VerificationFileResult>> VerificationsFilesResultGetAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Files Verification Results
@@ -496,7 +496,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;VerificationFileResult&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<VerificationFileResult>>> VerificationsFilesResultGetWithHttpInfoAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<VerificationFileResult>>> VerificationsFilesResultGetWithHttpInfoAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Emails Verification Results
         /// </summary>
@@ -509,7 +509,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;EmailValidationResult&gt;</returns>
-        System.Threading.Tasks.Task<List<EmailValidationResult>> VerificationsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<EmailValidationResult>> VerificationsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Emails Verification Results
@@ -523,7 +523,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;EmailValidationResult&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<EmailValidationResult>>> VerificationsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<EmailValidationResult>>> VerificationsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -726,7 +726,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task VerificationsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task VerificationsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await VerificationsByEmailDeleteWithHttpInfoAsync(email, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -739,7 +739,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> VerificationsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> VerificationsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'email' is set
             if (email == null)
@@ -879,7 +879,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailValidationResult</returns>
-        public async System.Threading.Tasks.Task<EmailValidationResult> VerificationsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<EmailValidationResult> VerificationsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<EmailValidationResult> localVarResponse = await VerificationsByEmailGetWithHttpInfoAsync(email, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -893,7 +893,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailValidationResult)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailValidationResult>> VerificationsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailValidationResult>> VerificationsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'email' is set
             if (email == null)
@@ -1034,7 +1034,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailValidationResult</returns>
-        public async System.Threading.Tasks.Task<EmailValidationResult> VerificationsByEmailPostAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<EmailValidationResult> VerificationsByEmailPostAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<EmailValidationResult> localVarResponse = await VerificationsByEmailPostWithHttpInfoAsync(email, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1048,7 +1048,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailValidationResult)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailValidationResult>> VerificationsByEmailPostWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<EmailValidationResult>> VerificationsByEmailPostWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'email' is set
             if (email == null)
@@ -1187,7 +1187,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task VerificationsFilesByIdDeleteAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task VerificationsFilesByIdDeleteAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await VerificationsFilesByIdDeleteWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1200,7 +1200,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> VerificationsFilesByIdDeleteWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> VerificationsFilesByIdDeleteWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1340,7 +1340,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of System.IO.Stream</returns>
-        public async System.Threading.Tasks.Task<System.IO.Stream> VerificationsFilesByIdResultDownloadGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<System.IO.Stream> VerificationsFilesByIdResultDownloadGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<System.IO.Stream> localVarResponse = await VerificationsFilesByIdResultDownloadGetWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1354,7 +1354,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (System.IO.Stream)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<System.IO.Stream>> VerificationsFilesByIdResultDownloadGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<System.IO.Stream>> VerificationsFilesByIdResultDownloadGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1420,7 +1420,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many result items should be returned ahead (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>VerificationFileResultDetails</returns>
-        public VerificationFileResultDetails VerificationsFilesByIdResultGet(string id, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public VerificationFileResultDetails VerificationsFilesByIdResultGet(string id, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<VerificationFileResultDetails> localVarResponse = VerificationsFilesByIdResultGetWithHttpInfo(id, limit, offset);
             return localVarResponse.Data;
@@ -1435,7 +1435,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many result items should be returned ahead (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of VerificationFileResultDetails</returns>
-        public ElasticEmail.Client.ApiResponse<VerificationFileResultDetails> VerificationsFilesByIdResultGetWithHttpInfo(string id, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<VerificationFileResultDetails> VerificationsFilesByIdResultGetWithHttpInfo(string id, int? limit = default, int? offset = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1509,7 +1509,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of VerificationFileResultDetails</returns>
-        public async System.Threading.Tasks.Task<VerificationFileResultDetails> VerificationsFilesByIdResultGetAsync(string id, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<VerificationFileResultDetails> VerificationsFilesByIdResultGetAsync(string id, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<VerificationFileResultDetails> localVarResponse = await VerificationsFilesByIdResultGetWithHttpInfoAsync(id, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1525,7 +1525,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (VerificationFileResultDetails)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<VerificationFileResultDetails>> VerificationsFilesByIdResultGetWithHttpInfoAsync(string id, int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<VerificationFileResultDetails>> VerificationsFilesByIdResultGetWithHttpInfoAsync(string id, int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1672,7 +1672,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task VerificationsFilesByIdVerificationPostAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task VerificationsFilesByIdVerificationPostAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await VerificationsFilesByIdVerificationPostWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1685,7 +1685,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> VerificationsFilesByIdVerificationPostWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> VerificationsFilesByIdVerificationPostWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1748,7 +1748,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>VerificationFileResult</returns>
-        public VerificationFileResult VerificationsFilesPost(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public VerificationFileResult VerificationsFilesPost(System.IO.Stream file = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<VerificationFileResult> localVarResponse = VerificationsFilesPostWithHttpInfo(file);
             return localVarResponse.Data;
@@ -1761,7 +1761,7 @@ namespace ElasticEmail.Api
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of VerificationFileResult</returns>
-        public ElasticEmail.Client.ApiResponse<VerificationFileResult> VerificationsFilesPostWithHttpInfo(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<VerificationFileResult> VerificationsFilesPostWithHttpInfo(System.IO.Stream file = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1823,7 +1823,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of VerificationFileResult</returns>
-        public async System.Threading.Tasks.Task<VerificationFileResult> VerificationsFilesPostAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<VerificationFileResult> VerificationsFilesPostAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<VerificationFileResult> localVarResponse = await VerificationsFilesPostWithHttpInfoAsync(file, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1837,7 +1837,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (VerificationFileResult)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<VerificationFileResult>> VerificationsFilesPostWithHttpInfoAsync(System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<VerificationFileResult>> VerificationsFilesPostWithHttpInfoAsync(System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1966,7 +1966,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;VerificationFileResult&gt;</returns>
-        public async System.Threading.Tasks.Task<List<VerificationFileResult>> VerificationsFilesResultGetAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<VerificationFileResult>> VerificationsFilesResultGetAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<VerificationFileResult>> localVarResponse = await VerificationsFilesResultGetWithHttpInfoAsync(operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1979,7 +1979,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;VerificationFileResult&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<VerificationFileResult>>> VerificationsFilesResultGetWithHttpInfoAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<VerificationFileResult>>> VerificationsFilesResultGetWithHttpInfoAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -2037,7 +2037,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;EmailValidationResult&gt;</returns>
-        public List<EmailValidationResult> VerificationsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<EmailValidationResult> VerificationsGet(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<EmailValidationResult>> localVarResponse = VerificationsGetWithHttpInfo(limit, offset);
             return localVarResponse.Data;
@@ -2051,7 +2051,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;EmailValidationResult&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<EmailValidationResult>> VerificationsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<EmailValidationResult>> VerificationsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -2117,7 +2117,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;EmailValidationResult&gt;</returns>
-        public async System.Threading.Tasks.Task<List<EmailValidationResult>> VerificationsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<EmailValidationResult>> VerificationsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<EmailValidationResult>> localVarResponse = await VerificationsGetWithHttpInfoAsync(limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2132,7 +2132,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;EmailValidationResult&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<EmailValidationResult>>> VerificationsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<EmailValidationResult>>> VerificationsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();

@@ -47,7 +47,7 @@ namespace ElasticEmail.Model
         /// <param name="lastUse">Date this SmtpCredential was last used..</param>
         /// <param name="expires">Date this SmtpCredential expires..</param>
         /// <param name="restrictAccessToIPRange">Which IPs can use this SmtpCredential.</param>
-        public SmtpCredentials(AccessLevel? accessLevel = default(AccessLevel?), string name = default(string), DateTime dateCreated = default(DateTime), DateTime? lastUse = default(DateTime?), DateTime? expires = default(DateTime?), List<string> restrictAccessToIPRange = default(List<string>))
+        public SmtpCredentials(AccessLevel? accessLevel = default, string name = default, DateTime dateCreated = default, DateTime? lastUse = default, DateTime? expires = default, List<string> restrictAccessToIPRange = default)
         {
             this.AccessLevel = accessLevel;
             this.Name = name;
@@ -124,7 +124,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

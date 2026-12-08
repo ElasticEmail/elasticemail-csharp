@@ -38,7 +38,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKey should be deleted (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        void SecurityApikeysByNameDelete(string name, string subaccount = default(string), int operationIndex = 0);
+        void SecurityApikeysByNameDelete(string name, string subaccount = default, int operationIndex = 0);
 
         /// <summary>
         /// Delete ApiKey
@@ -51,7 +51,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKey should be deleted (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> SecurityApikeysByNameDeleteWithHttpInfo(string name, string subaccount = default(string), int operationIndex = 0);
+        ApiResponse<Object> SecurityApikeysByNameDeleteWithHttpInfo(string name, string subaccount = default, int operationIndex = 0);
         /// <summary>
         /// Load ApiKey
         /// </summary>
@@ -63,7 +63,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKey</returns>
-        ApiKey SecurityApikeysByNameGet(string name, string subaccount = default(string), int operationIndex = 0);
+        ApiKey SecurityApikeysByNameGet(string name, string subaccount = default, int operationIndex = 0);
 
         /// <summary>
         /// Load ApiKey
@@ -76,7 +76,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKey</returns>
-        ApiResponse<ApiKey> SecurityApikeysByNameGetWithHttpInfo(string name, string subaccount = default(string), int operationIndex = 0);
+        ApiResponse<ApiKey> SecurityApikeysByNameGetWithHttpInfo(string name, string subaccount = default, int operationIndex = 0);
         /// <summary>
         /// Update ApiKey
         /// </summary>
@@ -112,7 +112,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;ApiKey&gt;</returns>
-        List<ApiKey> SecurityApikeysGet(string subaccount = default(string), int operationIndex = 0);
+        List<ApiKey> SecurityApikeysGet(string subaccount = default, int operationIndex = 0);
 
         /// <summary>
         /// List ApiKeys
@@ -124,7 +124,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;ApiKey&gt;</returns>
-        ApiResponse<List<ApiKey>> SecurityApikeysGetWithHttpInfo(string subaccount = default(string), int operationIndex = 0);
+        ApiResponse<List<ApiKey>> SecurityApikeysGetWithHttpInfo(string subaccount = default, int operationIndex = 0);
         /// <summary>
         /// Add ApiKey
         /// </summary>
@@ -159,7 +159,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credential should be deleted (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        void SecuritySmtpByNameDelete(string name, string subaccount = default(string), int operationIndex = 0);
+        void SecuritySmtpByNameDelete(string name, string subaccount = default, int operationIndex = 0);
 
         /// <summary>
         /// Delete SMTP Credential
@@ -172,7 +172,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credential should be deleted (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> SecuritySmtpByNameDeleteWithHttpInfo(string name, string subaccount = default(string), int operationIndex = 0);
+        ApiResponse<Object> SecuritySmtpByNameDeleteWithHttpInfo(string name, string subaccount = default, int operationIndex = 0);
         /// <summary>
         /// Load SMTP Credential
         /// </summary>
@@ -184,7 +184,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credential should be loaded (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SmtpCredentials</returns>
-        SmtpCredentials SecuritySmtpByNameGet(string name, string subaccount = default(string), int operationIndex = 0);
+        SmtpCredentials SecuritySmtpByNameGet(string name, string subaccount = default, int operationIndex = 0);
 
         /// <summary>
         /// Load SMTP Credential
@@ -197,7 +197,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credential should be loaded (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SmtpCredentials</returns>
-        ApiResponse<SmtpCredentials> SecuritySmtpByNameGetWithHttpInfo(string name, string subaccount = default(string), int operationIndex = 0);
+        ApiResponse<SmtpCredentials> SecuritySmtpByNameGetWithHttpInfo(string name, string subaccount = default, int operationIndex = 0);
         /// <summary>
         /// Update SMTP Credential
         /// </summary>
@@ -233,7 +233,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credentials should be listed (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;SmtpCredentials&gt;</returns>
-        List<SmtpCredentials> SecuritySmtpGet(string subaccount = default(string), int operationIndex = 0);
+        List<SmtpCredentials> SecuritySmtpGet(string subaccount = default, int operationIndex = 0);
 
         /// <summary>
         /// List SMTP Credentials
@@ -245,7 +245,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credentials should be listed (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;SmtpCredentials&gt;</returns>
-        ApiResponse<List<SmtpCredentials>> SecuritySmtpGetWithHttpInfo(string subaccount = default(string), int operationIndex = 0);
+        ApiResponse<List<SmtpCredentials>> SecuritySmtpGetWithHttpInfo(string subaccount = default, int operationIndex = 0);
         /// <summary>
         /// Add SMTP Credential
         /// </summary>
@@ -290,7 +290,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task SecurityApikeysByNameDeleteAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task SecurityApikeysByNameDeleteAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete ApiKey
@@ -304,7 +304,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SecurityApikeysByNameDeleteWithHttpInfoAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> SecurityApikeysByNameDeleteWithHttpInfoAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load ApiKey
         /// </summary>
@@ -317,7 +317,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKey</returns>
-        System.Threading.Tasks.Task<ApiKey> SecurityApikeysByNameGetAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiKey> SecurityApikeysByNameGetAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load ApiKey
@@ -331,7 +331,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKey)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ApiKey>> SecurityApikeysByNameGetWithHttpInfoAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ApiKey>> SecurityApikeysByNameGetWithHttpInfoAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update ApiKey
         /// </summary>
@@ -344,7 +344,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKey</returns>
-        System.Threading.Tasks.Task<ApiKey> SecurityApikeysByNamePutAsync(string name, ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiKey> SecurityApikeysByNamePutAsync(string name, ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update ApiKey
@@ -358,7 +358,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKey)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ApiKey>> SecurityApikeysByNamePutWithHttpInfoAsync(string name, ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ApiKey>> SecurityApikeysByNamePutWithHttpInfoAsync(string name, ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List ApiKeys
         /// </summary>
@@ -370,7 +370,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ApiKey&gt;</returns>
-        System.Threading.Tasks.Task<List<ApiKey>> SecurityApikeysGetAsync(string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<ApiKey>> SecurityApikeysGetAsync(string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List ApiKeys
@@ -383,7 +383,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ApiKey&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<ApiKey>>> SecurityApikeysGetWithHttpInfoAsync(string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<ApiKey>>> SecurityApikeysGetWithHttpInfoAsync(string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add ApiKey
         /// </summary>
@@ -395,7 +395,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NewApiKey</returns>
-        System.Threading.Tasks.Task<NewApiKey> SecurityApikeysPostAsync(ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<NewApiKey> SecurityApikeysPostAsync(ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add ApiKey
@@ -408,7 +408,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NewApiKey)</returns>
-        System.Threading.Tasks.Task<ApiResponse<NewApiKey>> SecurityApikeysPostWithHttpInfoAsync(ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<NewApiKey>> SecurityApikeysPostWithHttpInfoAsync(ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete SMTP Credential
         /// </summary>
@@ -421,7 +421,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task SecuritySmtpByNameDeleteAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task SecuritySmtpByNameDeleteAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete SMTP Credential
@@ -435,7 +435,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SecuritySmtpByNameDeleteWithHttpInfoAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> SecuritySmtpByNameDeleteWithHttpInfoAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load SMTP Credential
         /// </summary>
@@ -448,7 +448,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SmtpCredentials</returns>
-        System.Threading.Tasks.Task<SmtpCredentials> SecuritySmtpByNameGetAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<SmtpCredentials> SecuritySmtpByNameGetAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load SMTP Credential
@@ -462,7 +462,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SmtpCredentials)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SmtpCredentials>> SecuritySmtpByNameGetWithHttpInfoAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<SmtpCredentials>> SecuritySmtpByNameGetWithHttpInfoAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update SMTP Credential
         /// </summary>
@@ -475,7 +475,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SmtpCredentials</returns>
-        System.Threading.Tasks.Task<SmtpCredentials> SecuritySmtpByNamePutAsync(string name, SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<SmtpCredentials> SecuritySmtpByNamePutAsync(string name, SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update SMTP Credential
@@ -489,7 +489,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SmtpCredentials)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SmtpCredentials>> SecuritySmtpByNamePutWithHttpInfoAsync(string name, SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<SmtpCredentials>> SecuritySmtpByNamePutWithHttpInfoAsync(string name, SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List SMTP Credentials
         /// </summary>
@@ -501,7 +501,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;SmtpCredentials&gt;</returns>
-        System.Threading.Tasks.Task<List<SmtpCredentials>> SecuritySmtpGetAsync(string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<SmtpCredentials>> SecuritySmtpGetAsync(string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List SMTP Credentials
@@ -514,7 +514,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;SmtpCredentials&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<SmtpCredentials>>> SecuritySmtpGetWithHttpInfoAsync(string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<SmtpCredentials>>> SecuritySmtpGetWithHttpInfoAsync(string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add SMTP Credential
         /// </summary>
@@ -526,7 +526,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NewSmtpCredentials</returns>
-        System.Threading.Tasks.Task<NewSmtpCredentials> SecuritySmtpPostAsync(SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<NewSmtpCredentials> SecuritySmtpPostAsync(SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add SMTP Credential
@@ -539,7 +539,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NewSmtpCredentials)</returns>
-        System.Threading.Tasks.Task<ApiResponse<NewSmtpCredentials>> SecuritySmtpPostWithHttpInfoAsync(SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<NewSmtpCredentials>> SecuritySmtpPostWithHttpInfoAsync(SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -668,7 +668,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKey should be deleted (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        public void SecurityApikeysByNameDelete(string name, string subaccount = default(string), int operationIndex = 0)
+        public void SecurityApikeysByNameDelete(string name, string subaccount = default, int operationIndex = 0)
         {
             SecurityApikeysByNameDeleteWithHttpInfo(name, subaccount);
         }
@@ -681,7 +681,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKey should be deleted (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        public ElasticEmail.Client.ApiResponse<Object> SecurityApikeysByNameDeleteWithHttpInfo(string name, string subaccount = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<Object> SecurityApikeysByNameDeleteWithHttpInfo(string name, string subaccount = default, int operationIndex = 0)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -749,7 +749,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task SecurityApikeysByNameDeleteAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task SecurityApikeysByNameDeleteAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await SecurityApikeysByNameDeleteWithHttpInfoAsync(name, subaccount, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -763,7 +763,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SecurityApikeysByNameDeleteWithHttpInfoAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SecurityApikeysByNameDeleteWithHttpInfoAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -831,7 +831,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiKey</returns>
-        public ApiKey SecurityApikeysByNameGet(string name, string subaccount = default(string), int operationIndex = 0)
+        public ApiKey SecurityApikeysByNameGet(string name, string subaccount = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<ApiKey> localVarResponse = SecurityApikeysByNameGetWithHttpInfo(name, subaccount);
             return localVarResponse.Data;
@@ -845,7 +845,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ApiKey</returns>
-        public ElasticEmail.Client.ApiResponse<ApiKey> SecurityApikeysByNameGetWithHttpInfo(string name, string subaccount = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<ApiKey> SecurityApikeysByNameGetWithHttpInfo(string name, string subaccount = default, int operationIndex = 0)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -914,7 +914,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKey</returns>
-        public async System.Threading.Tasks.Task<ApiKey> SecurityApikeysByNameGetAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ApiKey> SecurityApikeysByNameGetAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ApiKey> localVarResponse = await SecurityApikeysByNameGetWithHttpInfoAsync(name, subaccount, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -929,7 +929,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKey)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ApiKey>> SecurityApikeysByNameGetWithHttpInfoAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ApiKey>> SecurityApikeysByNameGetWithHttpInfoAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1085,7 +1085,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiKey</returns>
-        public async System.Threading.Tasks.Task<ApiKey> SecurityApikeysByNamePutAsync(string name, ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ApiKey> SecurityApikeysByNamePutAsync(string name, ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ApiKey> localVarResponse = await SecurityApikeysByNamePutWithHttpInfoAsync(name, apiKeyPayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1100,7 +1100,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ApiKey)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ApiKey>> SecurityApikeysByNamePutWithHttpInfoAsync(string name, ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ApiKey>> SecurityApikeysByNamePutWithHttpInfoAsync(string name, ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1172,7 +1172,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;ApiKey&gt;</returns>
-        public List<ApiKey> SecurityApikeysGet(string subaccount = default(string), int operationIndex = 0)
+        public List<ApiKey> SecurityApikeysGet(string subaccount = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<ApiKey>> localVarResponse = SecurityApikeysGetWithHttpInfo(subaccount);
             return localVarResponse.Data;
@@ -1185,7 +1185,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;ApiKey&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<ApiKey>> SecurityApikeysGetWithHttpInfo(string subaccount = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<ApiKey>> SecurityApikeysGetWithHttpInfo(string subaccount = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1246,7 +1246,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ApiKey&gt;</returns>
-        public async System.Threading.Tasks.Task<List<ApiKey>> SecurityApikeysGetAsync(string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<ApiKey>> SecurityApikeysGetAsync(string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<ApiKey>> localVarResponse = await SecurityApikeysGetWithHttpInfoAsync(subaccount, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1260,7 +1260,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ApiKey&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<ApiKey>>> SecurityApikeysGetWithHttpInfoAsync(string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<ApiKey>>> SecurityApikeysGetWithHttpInfoAsync(string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1399,7 +1399,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NewApiKey</returns>
-        public async System.Threading.Tasks.Task<NewApiKey> SecurityApikeysPostAsync(ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<NewApiKey> SecurityApikeysPostAsync(ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<NewApiKey> localVarResponse = await SecurityApikeysPostWithHttpInfoAsync(apiKeyPayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1413,7 +1413,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NewApiKey)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<NewApiKey>> SecurityApikeysPostWithHttpInfoAsync(ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<NewApiKey>> SecurityApikeysPostWithHttpInfoAsync(ApiKeyPayload apiKeyPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'apiKeyPayload' is set
             if (apiKeyPayload == null)
@@ -1479,7 +1479,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credential should be deleted (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        public void SecuritySmtpByNameDelete(string name, string subaccount = default(string), int operationIndex = 0)
+        public void SecuritySmtpByNameDelete(string name, string subaccount = default, int operationIndex = 0)
         {
             SecuritySmtpByNameDeleteWithHttpInfo(name, subaccount);
         }
@@ -1492,7 +1492,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credential should be deleted (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        public ElasticEmail.Client.ApiResponse<Object> SecuritySmtpByNameDeleteWithHttpInfo(string name, string subaccount = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<Object> SecuritySmtpByNameDeleteWithHttpInfo(string name, string subaccount = default, int operationIndex = 0)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1560,7 +1560,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task SecuritySmtpByNameDeleteAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task SecuritySmtpByNameDeleteAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await SecuritySmtpByNameDeleteWithHttpInfoAsync(name, subaccount, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1574,7 +1574,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SecuritySmtpByNameDeleteWithHttpInfoAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> SecuritySmtpByNameDeleteWithHttpInfoAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1642,7 +1642,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credential should be loaded (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SmtpCredentials</returns>
-        public SmtpCredentials SecuritySmtpByNameGet(string name, string subaccount = default(string), int operationIndex = 0)
+        public SmtpCredentials SecuritySmtpByNameGet(string name, string subaccount = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<SmtpCredentials> localVarResponse = SecuritySmtpByNameGetWithHttpInfo(name, subaccount);
             return localVarResponse.Data;
@@ -1656,7 +1656,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credential should be loaded (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SmtpCredentials</returns>
-        public ElasticEmail.Client.ApiResponse<SmtpCredentials> SecuritySmtpByNameGetWithHttpInfo(string name, string subaccount = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<SmtpCredentials> SecuritySmtpByNameGetWithHttpInfo(string name, string subaccount = default, int operationIndex = 0)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1725,7 +1725,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SmtpCredentials</returns>
-        public async System.Threading.Tasks.Task<SmtpCredentials> SecuritySmtpByNameGetAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<SmtpCredentials> SecuritySmtpByNameGetAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<SmtpCredentials> localVarResponse = await SecuritySmtpByNameGetWithHttpInfoAsync(name, subaccount, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1740,7 +1740,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SmtpCredentials)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<SmtpCredentials>> SecuritySmtpByNameGetWithHttpInfoAsync(string name, string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<SmtpCredentials>> SecuritySmtpByNameGetWithHttpInfoAsync(string name, string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1896,7 +1896,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SmtpCredentials</returns>
-        public async System.Threading.Tasks.Task<SmtpCredentials> SecuritySmtpByNamePutAsync(string name, SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<SmtpCredentials> SecuritySmtpByNamePutAsync(string name, SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<SmtpCredentials> localVarResponse = await SecuritySmtpByNamePutWithHttpInfoAsync(name, smtpCredentialsPayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1911,7 +1911,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SmtpCredentials)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<SmtpCredentials>> SecuritySmtpByNamePutWithHttpInfoAsync(string name, SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<SmtpCredentials>> SecuritySmtpByNamePutWithHttpInfoAsync(string name, SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -1983,7 +1983,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credentials should be listed (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;SmtpCredentials&gt;</returns>
-        public List<SmtpCredentials> SecuritySmtpGet(string subaccount = default(string), int operationIndex = 0)
+        public List<SmtpCredentials> SecuritySmtpGet(string subaccount = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<SmtpCredentials>> localVarResponse = SecuritySmtpGetWithHttpInfo(subaccount);
             return localVarResponse.Data;
@@ -1996,7 +1996,7 @@ namespace ElasticEmail.Api
         /// <param name="subaccount">Email of the subaccount of which credentials should be listed (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;SmtpCredentials&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<SmtpCredentials>> SecuritySmtpGetWithHttpInfo(string subaccount = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<SmtpCredentials>> SecuritySmtpGetWithHttpInfo(string subaccount = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -2057,7 +2057,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;SmtpCredentials&gt;</returns>
-        public async System.Threading.Tasks.Task<List<SmtpCredentials>> SecuritySmtpGetAsync(string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<SmtpCredentials>> SecuritySmtpGetAsync(string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<SmtpCredentials>> localVarResponse = await SecuritySmtpGetWithHttpInfoAsync(subaccount, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2071,7 +2071,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;SmtpCredentials&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<SmtpCredentials>>> SecuritySmtpGetWithHttpInfoAsync(string subaccount = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<SmtpCredentials>>> SecuritySmtpGetWithHttpInfoAsync(string subaccount = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -2210,7 +2210,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NewSmtpCredentials</returns>
-        public async System.Threading.Tasks.Task<NewSmtpCredentials> SecuritySmtpPostAsync(SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<NewSmtpCredentials> SecuritySmtpPostAsync(SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<NewSmtpCredentials> localVarResponse = await SecuritySmtpPostWithHttpInfoAsync(smtpCredentialsPayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2224,7 +2224,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NewSmtpCredentials)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<NewSmtpCredentials>> SecuritySmtpPostWithHttpInfoAsync(SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<NewSmtpCredentials>> SecuritySmtpPostWithHttpInfoAsync(SmtpCredentialsPayload smtpCredentialsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'smtpCredentialsPayload' is set
             if (smtpCredentialsPayload == null)

@@ -40,7 +40,7 @@ namespace ElasticEmail.Model
         /// <param name="dateAdded">Date of creation in YYYY-MM-DDThh:ii:ss format.</param>
         /// <param name="expirationDate">Date when the file will be deleted from your Account..</param>
         /// <param name="contentType">Content type of the file..</param>
-        public FileInfo(string fileName = default(string), int? size = default(int?), DateTime dateAdded = default(DateTime), DateTime? expirationDate = default(DateTime?), string contentType = default(string))
+        public FileInfo(string fileName = default, int? size = default, DateTime dateAdded = default, DateTime? expirationDate = default, string contentType = default)
         {
             this.FileName = fileName;
             this.Size = size;
@@ -124,7 +124,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

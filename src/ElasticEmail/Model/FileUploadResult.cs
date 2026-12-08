@@ -37,7 +37,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="emailsCount">How many unique emails were detected the file.</param>
         /// <param name="duplicatedEmailsCount">How many email duplicates were detected.</param>
-        public FileUploadResult(int emailsCount = default(int), int duplicatedEmailsCount = default(int))
+        public FileUploadResult(int emailsCount = default, int duplicatedEmailsCount = default)
         {
             this.EmailsCount = emailsCount;
             this.DuplicatedEmailsCount = duplicatedEmailsCount;
@@ -85,7 +85,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

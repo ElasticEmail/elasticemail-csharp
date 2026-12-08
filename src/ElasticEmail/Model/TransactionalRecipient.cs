@@ -43,7 +43,7 @@ namespace ElasticEmail.Model
         /// <param name="to">List of recipients (visible to others) (required).</param>
         /// <param name="cC">List of Carbon Copy recipients (visible to others).</param>
         /// <param name="bCC">List of Blind Carbon Copy recipients (hidden from other recipients).</param>
-        public TransactionalRecipient(List<string> to = default(List<string>), List<string> cC = default(List<string>), List<string> bCC = default(List<string>))
+        public TransactionalRecipient(List<string> to = default, List<string> cC = default, List<string> bCC = default)
         {
             // to ensure "to" is required (not null)
             if (to == null)
@@ -105,7 +105,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -45,7 +45,7 @@ namespace ElasticEmail.Model
         /// <param name="notificationForAbuseReport">notificationForAbuseReport.</param>
         /// <param name="notificationForError">notificationForError.</param>
         /// <param name="isEnabled">isEnabled.</param>
-        public WebhookUpdatePayload(string name = default(string), string uRL = default(string), bool? notifyOncePerEmail = default(bool?), bool? notificationForSent = default(bool?), bool? notificationForOpened = default(bool?), bool? notificationForClicked = default(bool?), bool? notificationForUnsubscribed = default(bool?), bool? notificationForAbuseReport = default(bool?), bool? notificationForError = default(bool?), bool? isEnabled = default(bool?))
+        public WebhookUpdatePayload(string name = default, string uRL = default, bool? notifyOncePerEmail = default, bool? notificationForSent = default, bool? notificationForOpened = default, bool? notificationForClicked = default, bool? notificationForUnsubscribed = default, bool? notificationForAbuseReport = default, bool? notificationForError = default, bool? isEnabled = default)
         {
             this.Name = name;
             this.URL = uRL;
@@ -163,7 +163,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -43,7 +43,7 @@ namespace ElasticEmail.Model
         /// <param name="recipients">List of recipients (required).</param>
         /// <param name="content">content (required).</param>
         /// <param name="options">options.</param>
-        public EmailMessageData(List<EmailRecipient> recipients = default(List<EmailRecipient>), EmailContent content = default(EmailContent), Options options = default(Options))
+        public EmailMessageData(List<EmailRecipient> recipients = default, EmailContent content = default, Options options = default)
         {
             // to ensure "recipients" is required (not null)
             if (recipients == null)
@@ -108,7 +108,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

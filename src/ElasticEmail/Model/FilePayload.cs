@@ -43,7 +43,7 @@ namespace ElasticEmail.Model
         /// <param name="binaryContent">Content of the file sent as binary data (required).</param>
         /// <param name="name">Filename.</param>
         /// <param name="contentType">Type of file&#39;s content (e.g. image/jpeg).</param>
-        public FilePayload(byte[] binaryContent = default(byte[]), string name = default(string), string contentType = default(string))
+        public FilePayload(byte[] binaryContent = default, string name = default, string contentType = default)
         {
             // to ensure "binaryContent" is required (not null)
             if (binaryContent == null)
@@ -108,7 +108,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

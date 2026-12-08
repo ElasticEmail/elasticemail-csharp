@@ -13,7 +13,7 @@ One small program per API call, for the Elastic Email C# library (the [`ElasticE
 Each `.cs` file is a [file-based app](https://learn.microsoft.com/dotnet/core/sdk/file-based-apps): a single C# file with top-level statements and no project file. Its first line,
 
 ```csharp
-#:package ElasticEmail@4.4.0
+#:package ElasticEmail@4.5.0
 ```
 
 tells `dotnet run` to download the library from NuGet, so there is nothing to install by hand. These files aren't part of the library's build: the library project in `src/ElasticEmail` only compiles the files under its own folder.

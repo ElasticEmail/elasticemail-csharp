@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.4.0
+#:package ElasticEmail@4.5.0
 
 // Loads the details of the campaign "hello campaign".
 // Required API key access level: ViewCampaigns

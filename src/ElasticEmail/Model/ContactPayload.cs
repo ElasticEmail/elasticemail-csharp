@@ -52,7 +52,7 @@ namespace ElasticEmail.Model
         /// <param name="lastName">Last name..</param>
         /// <param name="customFields">A key-value collection of custom contact fields which can be used in the system. Only already existing custom fields will be saved..</param>
         /// <param name="consent">consent.</param>
-        public ContactPayload(string email = default(string), ContactStatus? status = default(ContactStatus?), string firstName = default(string), string lastName = default(string), Dictionary<string, string> customFields = default(Dictionary<string, string>), ConsentData consent = default(ConsentData))
+        public ContactPayload(string email = default, ContactStatus? status = default, string firstName = default, string lastName = default, Dictionary<string, string> customFields = default, ConsentData consent = default)
         {
             // to ensure "email" is required (not null)
             if (email == null)
@@ -102,7 +102,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <value>A key-value collection of custom contact fields which can be used in the system. Only already existing custom fields will be saved.</value>
         /*
-        <example>{&quot;city&quot;:&quot;New York&quot;,&quot;age&quot;:&quot;34&quot;}</example>
+        <example>{&quot;age&quot;:&quot;34&quot;,&quot;city&quot;:&quot;New York&quot;}</example>
         */
         [DataMember(Name = "CustomFields", EmitDefaultValue = false)]
         public Dictionary<string, string> CustomFields { get; set; }
@@ -145,7 +145,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

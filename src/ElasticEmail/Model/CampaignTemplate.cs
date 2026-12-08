@@ -47,7 +47,7 @@ namespace ElasticEmail.Model
         /// <param name="templateName">Name of template..</param>
         /// <param name="attachFiles">Names of previously uploaded files that should be sent as downloadable attachments.</param>
         /// <param name="utm">utm.</param>
-        public CampaignTemplate(string poolname = default(string), string from = default(string), string replyTo = default(string), string subject = default(string), string templateName = default(string), List<string> attachFiles = default(List<string>), Utm utm = default(Utm))
+        public CampaignTemplate(string poolname = default, string from = default, string replyTo = default, string subject = default, string templateName = default, List<string> attachFiles = default, Utm utm = default)
         {
             // to ensure "from" is required (not null)
             if (from == null)
@@ -162,7 +162,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

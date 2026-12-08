@@ -46,7 +46,7 @@ namespace ElasticEmail.Model
         /// <param name="lastIP">IP from which this contact opened or clicked their email last time.</param>
         /// <param name="errorCode">Last RFC Error code if any occurred.</param>
         /// <param name="friendlyErrorMessage">Last RFC error message if any occurred.</param>
-        public ContactActivity(int totalSent = default(int), int totalOpened = default(int), int totalClicked = default(int), int totalFailed = default(int), DateTime? lastSent = default(DateTime?), DateTime? lastOpened = default(DateTime?), DateTime? lastClicked = default(DateTime?), DateTime? lastFailed = default(DateTime?), string lastIP = default(string), int? errorCode = default(int?), string friendlyErrorMessage = default(string))
+        public ContactActivity(int totalSent = default, int totalOpened = default, int totalClicked = default, int totalFailed = default, DateTime? lastSent = default, DateTime? lastOpened = default, DateTime? lastClicked = default, DateTime? lastFailed = default, string lastIP = default, int? errorCode = default, string friendlyErrorMessage = default)
         {
             this.TotalSent = totalSent;
             this.TotalOpened = totalOpened;
@@ -187,7 +187,7 @@ namespace ElasticEmail.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

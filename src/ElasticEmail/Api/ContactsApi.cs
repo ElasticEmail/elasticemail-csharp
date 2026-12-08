@@ -158,7 +158,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ExportLink</returns>
-        ExportLink ContactsExportPost(ExportFileFormats? fileFormat = default(ExportFileFormats?), string rule = default(string), List<string> emails = default(List<string>), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0);
+        ExportLink ContactsExportPost(ExportFileFormats? fileFormat = default, string rule = default, List<string> emails = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0);
 
         /// <summary>
         /// Export Contacts
@@ -174,7 +174,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ExportLink</returns>
-        ApiResponse<ExportLink> ContactsExportPostWithHttpInfo(ExportFileFormats? fileFormat = default(ExportFileFormats?), string rule = default(string), List<string> emails = default(List<string>), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0);
+        ApiResponse<ExportLink> ContactsExportPostWithHttpInfo(ExportFileFormats? fileFormat = default, string rule = default, List<string> emails = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0);
         /// <summary>
         /// Load Contacts
         /// </summary>
@@ -186,7 +186,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Contact&gt;</returns>
-        List<Contact> ContactsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        List<Contact> ContactsGet(int? limit = default, int? offset = default, int operationIndex = 0);
 
         /// <summary>
         /// Load Contacts
@@ -199,7 +199,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Contact&gt;</returns>
-        ApiResponse<List<Contact>> ContactsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<List<Contact>> ContactsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0);
         /// <summary>
         /// Upload Contacts
         /// </summary>
@@ -209,11 +209,11 @@ namespace ElasticEmail.Api
         /// <exception cref="ElasticEmail.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="listName">Name of an existing list to add these contacts to (optional)</param>
         /// <param name="encodingName">In what encoding the file is uploaded (optional)</param>
-        /// <param name="fileUrl">Optional url of csv to import (optional)</param>
+        /// <param name="fileUrl">Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)</param>
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        void ContactsImportPost(string listName = default(string), string encodingName = default(string), string fileUrl = default(string), System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        void ContactsImportPost(string listName = default, string encodingName = default, string fileUrl = default, System.IO.Stream file = default, int operationIndex = 0);
 
         /// <summary>
         /// Upload Contacts
@@ -224,11 +224,11 @@ namespace ElasticEmail.Api
         /// <exception cref="ElasticEmail.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="listName">Name of an existing list to add these contacts to (optional)</param>
         /// <param name="encodingName">In what encoding the file is uploaded (optional)</param>
-        /// <param name="fileUrl">Optional url of csv to import (optional)</param>
+        /// <param name="fileUrl">Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)</param>
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> ContactsImportPostWithHttpInfo(string listName = default(string), string encodingName = default(string), string fileUrl = default(string), System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0);
+        ApiResponse<Object> ContactsImportPostWithHttpInfo(string listName = default, string encodingName = default, string fileUrl = default, System.IO.Stream file = default, int operationIndex = 0);
         /// <summary>
         /// Add Contact
         /// </summary>
@@ -240,7 +240,7 @@ namespace ElasticEmail.Api
         /// <param name="listnames">Names of lists to which the uploaded contacts should be added to (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Contact&gt;</returns>
-        List<Contact> ContactsPost(List<ContactPayload> contactPayload, List<string> listnames = default(List<string>), int operationIndex = 0);
+        List<Contact> ContactsPost(List<ContactPayload> contactPayload, List<string> listnames = default, int operationIndex = 0);
 
         /// <summary>
         /// Add Contact
@@ -253,7 +253,7 @@ namespace ElasticEmail.Api
         /// <param name="listnames">Names of lists to which the uploaded contacts should be added to (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Contact&gt;</returns>
-        ApiResponse<List<Contact>> ContactsPostWithHttpInfo(List<ContactPayload> contactPayload, List<string> listnames = default(List<string>), int operationIndex = 0);
+        ApiResponse<List<Contact>> ContactsPostWithHttpInfo(List<ContactPayload> contactPayload, List<string> listnames = default, int operationIndex = 0);
         #endregion Synchronous Operations
     }
 
@@ -274,7 +274,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task ContactsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task ContactsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete Contact
@@ -287,7 +287,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ContactsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> ContactsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Contact
         /// </summary>
@@ -299,7 +299,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Contact</returns>
-        System.Threading.Tasks.Task<Contact> ContactsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Contact> ContactsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Contact
@@ -312,7 +312,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Contact)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Contact>> ContactsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Contact>> ContactsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Contact
         /// </summary>
@@ -325,7 +325,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Contact</returns>
-        System.Threading.Tasks.Task<Contact> ContactsByEmailPutAsync(string email, ContactUpdatePayload contactUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Contact> ContactsByEmailPutAsync(string email, ContactUpdatePayload contactUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Contact
@@ -339,7 +339,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Contact)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Contact>> ContactsByEmailPutWithHttpInfoAsync(string email, ContactUpdatePayload contactUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Contact>> ContactsByEmailPutWithHttpInfoAsync(string email, ContactUpdatePayload contactUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete Contacts Bulk
         /// </summary>
@@ -351,7 +351,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task ContactsDeletePostAsync(EmailsPayload emailsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task ContactsDeletePostAsync(EmailsPayload emailsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete Contacts Bulk
@@ -364,7 +364,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ContactsDeletePostWithHttpInfoAsync(EmailsPayload emailsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> ContactsDeletePostWithHttpInfoAsync(EmailsPayload emailsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Check Export Status
         /// </summary>
@@ -376,7 +376,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportStatus</returns>
-        System.Threading.Tasks.Task<ExportStatus> ContactsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ExportStatus> ContactsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Check Export Status
@@ -389,7 +389,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportStatus)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ExportStatus>> ContactsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ExportStatus>> ContactsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Export Contacts
         /// </summary>
@@ -405,7 +405,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportLink</returns>
-        System.Threading.Tasks.Task<ExportLink> ContactsExportPostAsync(ExportFileFormats? fileFormat = default(ExportFileFormats?), string rule = default(string), List<string> emails = default(List<string>), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ExportLink> ContactsExportPostAsync(ExportFileFormats? fileFormat = default, string rule = default, List<string> emails = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Export Contacts
@@ -422,7 +422,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportLink)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ExportLink>> ContactsExportPostWithHttpInfoAsync(ExportFileFormats? fileFormat = default(ExportFileFormats?), string rule = default(string), List<string> emails = default(List<string>), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ExportLink>> ContactsExportPostWithHttpInfoAsync(ExportFileFormats? fileFormat = default, string rule = default, List<string> emails = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Load Contacts
         /// </summary>
@@ -435,7 +435,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Contact&gt;</returns>
-        System.Threading.Tasks.Task<List<Contact>> ContactsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Contact>> ContactsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Load Contacts
@@ -449,7 +449,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Contact&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Contact>>> ContactsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Contact>>> ContactsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Upload Contacts
         /// </summary>
@@ -459,12 +459,12 @@ namespace ElasticEmail.Api
         /// <exception cref="ElasticEmail.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="listName">Name of an existing list to add these contacts to (optional)</param>
         /// <param name="encodingName">In what encoding the file is uploaded (optional)</param>
-        /// <param name="fileUrl">Optional url of csv to import (optional)</param>
+        /// <param name="fileUrl">Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)</param>
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task ContactsImportPostAsync(string listName = default(string), string encodingName = default(string), string fileUrl = default(string), System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task ContactsImportPostAsync(string listName = default, string encodingName = default, string fileUrl = default, System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Upload Contacts
@@ -475,12 +475,12 @@ namespace ElasticEmail.Api
         /// <exception cref="ElasticEmail.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="listName">Name of an existing list to add these contacts to (optional)</param>
         /// <param name="encodingName">In what encoding the file is uploaded (optional)</param>
-        /// <param name="fileUrl">Optional url of csv to import (optional)</param>
+        /// <param name="fileUrl">Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)</param>
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ContactsImportPostWithHttpInfoAsync(string listName = default(string), string encodingName = default(string), string fileUrl = default(string), System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> ContactsImportPostWithHttpInfoAsync(string listName = default, string encodingName = default, string fileUrl = default, System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Contact
         /// </summary>
@@ -493,7 +493,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Contact&gt;</returns>
-        System.Threading.Tasks.Task<List<Contact>> ContactsPostAsync(List<ContactPayload> contactPayload, List<string> listnames = default(List<string>), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<List<Contact>> ContactsPostAsync(List<ContactPayload> contactPayload, List<string> listnames = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Contact
@@ -507,7 +507,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Contact&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Contact>>> ContactsPostWithHttpInfoAsync(List<ContactPayload> contactPayload, List<string> listnames = default(List<string>), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<List<Contact>>> ContactsPostWithHttpInfoAsync(List<ContactPayload> contactPayload, List<string> listnames = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -710,7 +710,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task ContactsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task ContactsByEmailDeleteAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await ContactsByEmailDeleteWithHttpInfoAsync(email, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -723,7 +723,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> ContactsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> ContactsByEmailDeleteWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'email' is set
             if (email == null)
@@ -863,7 +863,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Contact</returns>
-        public async System.Threading.Tasks.Task<Contact> ContactsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Contact> ContactsByEmailGetAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Contact> localVarResponse = await ContactsByEmailGetWithHttpInfoAsync(email, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -877,7 +877,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Contact)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Contact>> ContactsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Contact>> ContactsByEmailGetWithHttpInfoAsync(string email, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'email' is set
             if (email == null)
@@ -1029,7 +1029,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Contact</returns>
-        public async System.Threading.Tasks.Task<Contact> ContactsByEmailPutAsync(string email, ContactUpdatePayload contactUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Contact> ContactsByEmailPutAsync(string email, ContactUpdatePayload contactUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<Contact> localVarResponse = await ContactsByEmailPutWithHttpInfoAsync(email, contactUpdatePayload, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1044,7 +1044,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Contact)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Contact>> ContactsByEmailPutWithHttpInfoAsync(string email, ContactUpdatePayload contactUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Contact>> ContactsByEmailPutWithHttpInfoAsync(string email, ContactUpdatePayload contactUpdatePayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'email' is set
             if (email == null)
@@ -1192,7 +1192,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task ContactsDeletePostAsync(EmailsPayload emailsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task ContactsDeletePostAsync(EmailsPayload emailsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await ContactsDeletePostWithHttpInfoAsync(emailsPayload, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1205,7 +1205,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> ContactsDeletePostWithHttpInfoAsync(EmailsPayload emailsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> ContactsDeletePostWithHttpInfoAsync(EmailsPayload emailsPayload, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'emailsPayload' is set
             if (emailsPayload == null)
@@ -1346,7 +1346,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportStatus</returns>
-        public async System.Threading.Tasks.Task<ExportStatus> ContactsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ExportStatus> ContactsExportByIdStatusGetAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ExportStatus> localVarResponse = await ContactsExportByIdStatusGetWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1360,7 +1360,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportStatus)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportStatus>> ContactsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportStatus>> ContactsExportByIdStatusGetWithHttpInfoAsync(string id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1428,7 +1428,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ExportLink</returns>
-        public ExportLink ContactsExportPost(ExportFileFormats? fileFormat = default(ExportFileFormats?), string rule = default(string), List<string> emails = default(List<string>), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0)
+        public ExportLink ContactsExportPost(ExportFileFormats? fileFormat = default, string rule = default, List<string> emails = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<ExportLink> localVarResponse = ContactsExportPostWithHttpInfo(fileFormat, rule, emails, compressionFormat, fileName);
             return localVarResponse.Data;
@@ -1445,7 +1445,7 @@ namespace ElasticEmail.Api
         /// <param name="fileName">Name of your file including extension. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ExportLink</returns>
-        public ElasticEmail.Client.ApiResponse<ExportLink> ContactsExportPostWithHttpInfo(ExportFileFormats? fileFormat = default(ExportFileFormats?), string rule = default(string), List<string> emails = default(List<string>), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<ExportLink> ContactsExportPostWithHttpInfo(ExportFileFormats? fileFormat = default, string rule = default, List<string> emails = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1526,7 +1526,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ExportLink</returns>
-        public async System.Threading.Tasks.Task<ExportLink> ContactsExportPostAsync(ExportFileFormats? fileFormat = default(ExportFileFormats?), string rule = default(string), List<string> emails = default(List<string>), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ExportLink> ContactsExportPostAsync(ExportFileFormats? fileFormat = default, string rule = default, List<string> emails = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<ExportLink> localVarResponse = await ContactsExportPostWithHttpInfoAsync(fileFormat, rule, emails, compressionFormat, fileName, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1544,7 +1544,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportLink)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportLink>> ContactsExportPostWithHttpInfoAsync(ExportFileFormats? fileFormat = default(ExportFileFormats?), string rule = default(string), List<string> emails = default(List<string>), CompressionFormat? compressionFormat = default(CompressionFormat?), string fileName = default(string), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<ExportLink>> ContactsExportPostWithHttpInfoAsync(ExportFileFormats? fileFormat = default, string rule = default, List<string> emails = default, CompressionFormat? compressionFormat = default, string fileName = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1622,7 +1622,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Contact&gt;</returns>
-        public List<Contact> ContactsGet(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public List<Contact> ContactsGet(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<Contact>> localVarResponse = ContactsGetWithHttpInfo(limit, offset);
             return localVarResponse.Data;
@@ -1636,7 +1636,7 @@ namespace ElasticEmail.Api
         /// <param name="offset">How many items should be returned ahead. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Contact&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<Contact>> ContactsGetWithHttpInfo(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<Contact>> ContactsGetWithHttpInfo(int? limit = default, int? offset = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1702,7 +1702,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Contact&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Contact>> ContactsGetAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Contact>> ContactsGetAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Contact>> localVarResponse = await ContactsGetWithHttpInfoAsync(limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1717,7 +1717,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Contact&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Contact>>> ContactsGetWithHttpInfoAsync(int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Contact>>> ContactsGetWithHttpInfoAsync(int? limit = default, int? offset = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1781,11 +1781,11 @@ namespace ElasticEmail.Api
         /// <exception cref="ElasticEmail.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="listName">Name of an existing list to add these contacts to (optional)</param>
         /// <param name="encodingName">In what encoding the file is uploaded (optional)</param>
-        /// <param name="fileUrl">Optional url of csv to import (optional)</param>
+        /// <param name="fileUrl">Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)</param>
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns></returns>
-        public void ContactsImportPost(string listName = default(string), string encodingName = default(string), string fileUrl = default(string), System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public void ContactsImportPost(string listName = default, string encodingName = default, string fileUrl = default, System.IO.Stream file = default, int operationIndex = 0)
         {
             ContactsImportPostWithHttpInfo(listName, encodingName, fileUrl, file);
         }
@@ -1796,11 +1796,11 @@ namespace ElasticEmail.Api
         /// <exception cref="ElasticEmail.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="listName">Name of an existing list to add these contacts to (optional)</param>
         /// <param name="encodingName">In what encoding the file is uploaded (optional)</param>
-        /// <param name="fileUrl">Optional url of csv to import (optional)</param>
+        /// <param name="fileUrl">Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)</param>
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        public ElasticEmail.Client.ApiResponse<Object> ContactsImportPostWithHttpInfo(string listName = default(string), string encodingName = default(string), string fileUrl = default(string), System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<Object> ContactsImportPostWithHttpInfo(string listName = default, string encodingName = default, string fileUrl = default, System.IO.Stream file = default, int operationIndex = 0)
         {
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
 
@@ -1871,12 +1871,12 @@ namespace ElasticEmail.Api
         /// <exception cref="ElasticEmail.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="listName">Name of an existing list to add these contacts to (optional)</param>
         /// <param name="encodingName">In what encoding the file is uploaded (optional)</param>
-        /// <param name="fileUrl">Optional url of csv to import (optional)</param>
+        /// <param name="fileUrl">Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)</param>
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task ContactsImportPostAsync(string listName = default(string), string encodingName = default(string), string fileUrl = default(string), System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task ContactsImportPostAsync(string listName = default, string encodingName = default, string fileUrl = default, System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await ContactsImportPostWithHttpInfoAsync(listName, encodingName, fileUrl, file, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1887,12 +1887,12 @@ namespace ElasticEmail.Api
         /// <exception cref="ElasticEmail.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="listName">Name of an existing list to add these contacts to (optional)</param>
         /// <param name="encodingName">In what encoding the file is uploaded (optional)</param>
-        /// <param name="fileUrl">Optional url of csv to import (optional)</param>
+        /// <param name="fileUrl">Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)</param>
         /// <param name="file"> (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> ContactsImportPostWithHttpInfoAsync(string listName = default(string), string encodingName = default(string), string fileUrl = default(string), System.IO.Stream file = default(System.IO.Stream), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<Object>> ContactsImportPostWithHttpInfoAsync(string listName = default, string encodingName = default, string fileUrl = default, System.IO.Stream file = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             ElasticEmail.Client.RequestOptions localVarRequestOptions = new ElasticEmail.Client.RequestOptions();
@@ -1966,7 +1966,7 @@ namespace ElasticEmail.Api
         /// <param name="listnames">Names of lists to which the uploaded contacts should be added to (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;Contact&gt;</returns>
-        public List<Contact> ContactsPost(List<ContactPayload> contactPayload, List<string> listnames = default(List<string>), int operationIndex = 0)
+        public List<Contact> ContactsPost(List<ContactPayload> contactPayload, List<string> listnames = default, int operationIndex = 0)
         {
             ElasticEmail.Client.ApiResponse<List<Contact>> localVarResponse = ContactsPostWithHttpInfo(contactPayload, listnames);
             return localVarResponse.Data;
@@ -1980,7 +1980,7 @@ namespace ElasticEmail.Api
         /// <param name="listnames">Names of lists to which the uploaded contacts should be added to (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;Contact&gt;</returns>
-        public ElasticEmail.Client.ApiResponse<List<Contact>> ContactsPostWithHttpInfo(List<ContactPayload> contactPayload, List<string> listnames = default(List<string>), int operationIndex = 0)
+        public ElasticEmail.Client.ApiResponse<List<Contact>> ContactsPostWithHttpInfo(List<ContactPayload> contactPayload, List<string> listnames = default, int operationIndex = 0)
         {
             // verify the required parameter 'contactPayload' is set
             if (contactPayload == null)
@@ -2050,7 +2050,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Contact&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Contact>> ContactsPostAsync(List<ContactPayload> contactPayload, List<string> listnames = default(List<string>), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<List<Contact>> ContactsPostAsync(List<ContactPayload> contactPayload, List<string> listnames = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             ElasticEmail.Client.ApiResponse<List<Contact>> localVarResponse = await ContactsPostWithHttpInfoAsync(contactPayload, listnames, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2065,7 +2065,7 @@ namespace ElasticEmail.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Contact&gt;)</returns>
-        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Contact>>> ContactsPostWithHttpInfoAsync(List<ContactPayload> contactPayload, List<string> listnames = default(List<string>), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ElasticEmail.Client.ApiResponse<List<Contact>>> ContactsPostWithHttpInfoAsync(List<ContactPayload> contactPayload, List<string> listnames = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'contactPayload' is set
             if (contactPayload == null)
