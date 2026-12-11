@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Deletes the template "My new template".
 // Required API key access level: ModifyTemplates

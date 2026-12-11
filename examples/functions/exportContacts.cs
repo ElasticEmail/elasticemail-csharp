@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Exports all contacts to a CSV file and prints the download link.
 // Required API key access level: Export

@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Loads the template "My new template".
 // Required API key access level: ViewTemplates

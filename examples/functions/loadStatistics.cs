@@ -1,6 +1,6 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
-// Loads delivery statistics for your account for the last 30 days.
+// Loads delivery statistics for your account for November 2026.
 // Required API key access level: ViewReports
 // Run: dotnet run loadStatistics.cs
 
@@ -21,14 +21,19 @@ config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
 
 var statistics = new StatisticsApi(config);
 
-var since = DateTime.UtcNow.AddDays(-30);
-var until = DateTime.UtcNow;
+var from = new DateTime(2026, 11, 1);
+var to = new DateTime(2026, 11, 30); // optional, defaults to now
 
 try
 {
-    LogStatusSummary result = await statistics.StatisticsGetAsync(since, until);
-    Console.WriteLine($"From {since:yyyy-MM-dd} to {until:yyyy-MM-dd}:");
-    Console.WriteLine(result.ToJson());
+    LogStatusSummary result = await statistics.StatisticsGetAsync(from, to);
+    Console.WriteLine("Statistics from 2026-11-01 to 2026-11-30");
+    Console.WriteLine($"Recipients: {result.Recipients}");
+    Console.WriteLine($"Delivered: {result.Delivered}");
+    Console.WriteLine($"Opened: {result.Opened}");
+    Console.WriteLine($"Clicked: {result.Clicked}");
+    Console.WriteLine($"Bounced: {result.Bounced}");
+    Console.WriteLine($"Unsubscribed: {result.Unsubscribed}");
     return 0;
 }
 catch (ApiException e)

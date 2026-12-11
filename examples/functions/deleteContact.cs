@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Deletes one contact, found by email address.
 // To delete many contacts in one call, see deleteContacts.cs.

@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Sends a transactional email with an HTML and a plain-text body (up to 50 recipients per call).
 // Passes an Idempotency-Key so a retry can't send the email twice.
@@ -42,7 +42,8 @@ var idempotencyKey = Guid.NewGuid().ToString();
 try
 {
     EmailSend result = await emails.EmailsTransactionalPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    Console.WriteLine($"Email sent. TransactionID: {result.TransactionID}");
+    Console.WriteLine($"Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)

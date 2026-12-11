@@ -8,9 +8,9 @@ This guide shows how to send a transactional email with a file attached using th
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `sendTransactionalEmailsWithAttachment.cs`. Its first line, `#:package ElasticEmail@4.5.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `sendTransactionalEmailsWithAttachment.cs`. Its first line, `#:package ElasticEmail@4.5.1`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
-Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings) with the access level above:
+Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
 ```bash
 export ELASTICEMAIL_API_KEY="your-api-key"
@@ -65,7 +65,7 @@ if (!File.Exists(attachmentPath))
 var attachmentBytes = await File.ReadAllBytesAsync(attachmentPath);
 ```
 
-Describe the message with an HTML and a plain-text body, and add the file to `attachments`. The library sends the bytes base64-encoded for you. The `from` address must use a domain you've [verified](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Describe the message with an HTML and a plain-text body, and add the file to `attachments`. The library sends the bytes base64-encoded for you. The `from` address must use a domain you've [verified](https://docs.elasticemail.com/docs/verify-domain).
 
 ```csharp
 var message = new EmailTransactionalMessageData(
@@ -112,7 +112,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Sends a transactional email with invoice.pdf (from the current folder) attached.
 // Passes an Idempotency-Key so a retry can't send the email twice.

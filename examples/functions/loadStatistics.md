@@ -12,9 +12,9 @@ Elastic Email counts what happened to your messages: recipients, deliveries, bou
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `loadStatistics.cs`. Its first line, `#:package ElasticEmail@4.5.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `loadStatistics.cs`. Its first line, `#:package ElasticEmail@4.5.1`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
-Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings) with the access level above:
+Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
 ```bash
 export ELASTICEMAIL_API_KEY="your-api-key"
@@ -58,8 +58,8 @@ var statistics = new StatisticsApi(config);
 Pick the time range. The start date is required; the end date is optional and defaults to now:
 
 ```csharp
-var since = DateTime.UtcNow.AddDays(-30);
-var until = DateTime.UtcNow;
+var from = new DateTime(2026, 11, 1);
+var to = new DateTime(2026, 11, 30); // optional, defaults to now
 ```
 
 Call `StatisticsGetAsync` and print the totals. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
@@ -67,9 +67,14 @@ Call `StatisticsGetAsync` and print the totals. Errors from the API arrive as an
 ```csharp
 try
 {
-    LogStatusSummary result = await statistics.StatisticsGetAsync(since, until);
-    Console.WriteLine($"From {since:yyyy-MM-dd} to {until:yyyy-MM-dd}:");
-    Console.WriteLine(result.ToJson());
+    LogStatusSummary result = await statistics.StatisticsGetAsync(from, to);
+    Console.WriteLine("Statistics from 2026-11-01 to 2026-11-30");
+    Console.WriteLine($"Recipients: {result.Recipients}");
+    Console.WriteLine($"Delivered: {result.Delivered}");
+    Console.WriteLine($"Opened: {result.Opened}");
+    Console.WriteLine($"Clicked: {result.Clicked}");
+    Console.WriteLine($"Bounced: {result.Bounced}");
+    Console.WriteLine($"Unsubscribed: {result.Unsubscribed}");
     return 0;
 }
 catch (ApiException e)
@@ -82,9 +87,9 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
-// Loads delivery statistics for your account for the last 30 days.
+// Loads delivery statistics for your account for November 2026.
 // Required API key access level: ViewReports
 // Run: dotnet run loadStatistics.cs
 
@@ -105,14 +110,19 @@ config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
 
 var statistics = new StatisticsApi(config);
 
-var since = DateTime.UtcNow.AddDays(-30);
-var until = DateTime.UtcNow;
+var from = new DateTime(2026, 11, 1);
+var to = new DateTime(2026, 11, 30); // optional, defaults to now
 
 try
 {
-    LogStatusSummary result = await statistics.StatisticsGetAsync(since, until);
-    Console.WriteLine($"From {since:yyyy-MM-dd} to {until:yyyy-MM-dd}:");
-    Console.WriteLine(result.ToJson());
+    LogStatusSummary result = await statistics.StatisticsGetAsync(from, to);
+    Console.WriteLine("Statistics from 2026-11-01 to 2026-11-30");
+    Console.WriteLine($"Recipients: {result.Recipients}");
+    Console.WriteLine($"Delivered: {result.Delivered}");
+    Console.WriteLine($"Opened: {result.Opened}");
+    Console.WriteLine($"Clicked: {result.Clicked}");
+    Console.WriteLine($"Bounced: {result.Bounced}");
+    Console.WriteLine($"Unsubscribed: {result.Unsubscribed}");
     return 0;
 }
 catch (ApiException e)
