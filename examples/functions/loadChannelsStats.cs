@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.1
+#:package ElasticEmail@4.5.2
 
 // Loads delivery statistics for each channel, up to 100 at a time.
 // Required API key access level: ViewChannels

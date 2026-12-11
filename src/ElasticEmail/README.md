@@ -105,7 +105,7 @@ Install-Package ElasticEmail
 Or add it to your `.csproj`:
 
 ```xml
-<PackageReference Include="ElasticEmail" Version="4.5.1" />
+<PackageReference Include="ElasticEmail" Version="4.5.2" />
 ```
 
 NuGet installs the dependencies ([RestSharp](https://www.nuget.org/packages/RestSharp), [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json), [JsonSubTypes](https://www.nuget.org/packages/JsonSubTypes) and [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations)) for you.
@@ -562,7 +562,7 @@ The SDK follows the Elastic Email API v4. Package versions and release notes are
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.5.1
+- SDK version: 4.5.2
 - Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.CSharpClientCodegen`
 

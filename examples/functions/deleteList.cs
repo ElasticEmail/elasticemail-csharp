@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.1
+#:package ElasticEmail@4.5.2
 
 // Deletes the list "Best contacts". The contacts in it stay on your account.
 // Required API key access level: ModifyContacts
