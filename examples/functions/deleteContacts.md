@@ -12,7 +12,7 @@ A contact is a recipient you send email to. You can group contacts into lists an
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `deleteContacts.cs`. Its first line, `#:package ElasticEmail@4.5.1`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `deleteContacts.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -84,7 +84,7 @@ To delete a single contact, see [Delete Contact](deleteContact.md).
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.1
+#:package ElasticEmail@4.5.2
 
 // Deletes several contacts in one call, by a list of email addresses.
 // To delete one contact, see deleteContact.cs.

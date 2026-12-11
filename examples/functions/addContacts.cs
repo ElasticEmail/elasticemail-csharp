@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.1
+#:package ElasticEmail@4.5.2
 
 // Adds a contact to your account and to the list "New list".
 // One call can add up to 1000 contacts.

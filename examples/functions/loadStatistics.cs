@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.1
+#:package ElasticEmail@4.5.2
 
 // Loads delivery statistics for your account for November 2026.
 // Required API key access level: ViewReports

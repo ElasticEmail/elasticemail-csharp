@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.1
+#:package ElasticEmail@4.5.2
 
 // Creates the list "Best contacts" with one existing contact in it.
 // Required API key access level: ModifyContacts

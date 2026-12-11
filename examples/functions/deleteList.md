@@ -12,7 +12,7 @@ A list is a named group of contacts. Campaigns and bulk sends can target one or 
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `deleteList.cs`. Its first line, `#:package ElasticEmail@4.5.1`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `deleteList.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -80,7 +80,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.1
+#:package ElasticEmail@4.5.2
 
 // Deletes the list "Best contacts". The contacts in it stay on your account.
 // Required API key access level: ModifyContacts

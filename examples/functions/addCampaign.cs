@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.1
+#:package ElasticEmail@4.5.2
 
 // Creates a draft campaign that sends the template "hello_template" to the list "my list name".
 // Required API key access level: ModifyCampaigns
