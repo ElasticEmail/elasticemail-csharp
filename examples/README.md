@@ -5,15 +5,15 @@ One small program per API call, for the Elastic Email C# library (the [`ElasticE
 ## Requirements
 
 - The [.NET SDK](https://dotnet.microsoft.com/download) 10 or later
-- An Elastic Email API key with the access level the example needs (listed in the table below). Create one in your [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
-- For the send examples, a sender address on a [verified domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain)
+- An Elastic Email API key with the access level the example needs (listed in the table below). Create one in your [API settings](https://docs.elasticemail.com/docs/create-api-key).
+- For the send examples, a sender address on a [verified domain](https://docs.elasticemail.com/docs/verify-domain)
 
 ## How the examples run
 
 Each `.cs` file is a [file-based app](https://learn.microsoft.com/dotnet/core/sdk/file-based-apps): a single C# file with top-level statements and no project file. Its first line,
 
 ```csharp
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 ```
 
 tells `dotnet run` to download the library from NuGet, so there is nothing to install by hand. These files aren't part of the library's build: the library project in `src/ElasticEmail` only compiles the files under its own folder.

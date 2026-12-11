@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Deletes the campaign "hello campaign".
 // Required API key access level: ModifyCampaigns

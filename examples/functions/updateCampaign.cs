@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Updates the campaign "hello campaign": same template and list, new subject.
 // Required API key access level: ModifyCampaigns

@@ -12,9 +12,9 @@ A transactional email is a message sent in response to something a user did: a s
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `sendTransactionalEmails.cs`. Its first line, `#:package ElasticEmail@4.5.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `sendTransactionalEmails.cs`. Its first line, `#:package ElasticEmail@4.5.1`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
-Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings) with the access level above:
+Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
 ```bash
 export ELASTICEMAIL_API_KEY="your-api-key"
@@ -55,7 +55,7 @@ Create an instance of `EmailsApi`:
 var emails = new EmailsApi(config);
 ```
 
-Describe the message: the recipients and the content with an HTML and a plain-text body. The `from` address must use a domain you've [verified](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+Describe the message: the recipients and the content with an HTML and a plain-text body. The `from` address must use a domain you've [verified](https://docs.elasticemail.com/docs/verify-domain).
 
 ```csharp
 var message = new EmailTransactionalMessageData(
@@ -79,13 +79,14 @@ Create an `Idempotency-Key` for this send. If the request times out, retry it wi
 var idempotencyKey = Guid.NewGuid().ToString();
 ```
 
-Call `EmailsTransactionalPostAsync` with the message and the key, and print the IDs. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `EmailsTransactionalPostAsync` with the message and the key, and print the transaction ID and the key. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
     EmailSend result = await emails.EmailsTransactionalPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    Console.WriteLine($"Email sent. TransactionID: {result.TransactionID}");
+    Console.WriteLine($"Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)
@@ -98,7 +99,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Sends a transactional email with an HTML and a plain-text body (up to 50 recipients per call).
 // Passes an Idempotency-Key so a retry can't send the email twice.
@@ -141,7 +142,8 @@ var idempotencyKey = Guid.NewGuid().ToString();
 try
 {
     EmailSend result = await emails.EmailsTransactionalPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    Console.WriteLine($"Email sent. TransactionID: {result.TransactionID}");
+    Console.WriteLine($"Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)

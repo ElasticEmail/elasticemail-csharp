@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.0
+#:package ElasticEmail@4.5.1
 
 // Sends a transactional email with invoice.pdf (from the current folder) attached.
 // Passes an Idempotency-Key so a retry can't send the email twice.
