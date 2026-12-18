@@ -1,4 +1,5 @@
 # ElasticEmail.Model.ContactSource
+Where a contact was added from.
 
 ## Properties
 

@@ -12,7 +12,7 @@ A bulk email is one send job to many recipients, such as a newsletter. Each reci
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `sendBulkEmails.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `sendBulkEmails.cs`. Its first line, `#:package ElasticEmail@5.0.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -41,12 +41,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 ```
 
-Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v4`:
+Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v5`:
 
 ```csharp
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 ```
 
 Create an instance of `EmailsApi`:
@@ -58,22 +58,22 @@ var emails = new EmailsApi(config);
 Describe the message: the recipients with their merge fields, and the content with an HTML and a plain-text body. The `from` address must use a domain you've [verified](https://docs.elasticemail.com/docs/verify-domain).
 
 ```csharp
-var message = new EmailMessageData(
-    recipients: new List<EmailRecipient>
+var message = new BulkEmail(
+    recipients: new List<BulkEmailRecipient>
     {
-        new EmailRecipient(
+        new BulkEmailRecipient(
             email: "johnsmith@domain.com",
-            fields: new Dictionary<string, string> { ["name"] = "John" }
+            fields: new List<EmailMergeField> { new EmailMergeField(name: "name", value: "John") }
         )
     },
     content: new EmailContent(
         from: "myemail@domain.com",
         replyTo: "myemail@domain.com",
         subject: "Example email",
-        body: new List<BodyPart>
+        body: new List<EmailBodyPart>
         {
-            new BodyPart(BodyContentType.HTML, "<strong>Hi {name}!</strong>", "utf-8"),
-            new BodyPart(BodyContentType.PlainText, "Hi {name}!", "utf-8")
+            new EmailBodyPart(EmailBodyType.Html, "<strong>Hi {name}!</strong>", "utf-8"),
+            new EmailBodyPart(EmailBodyType.PlainText, "Hi {name}!", "utf-8")
         }
     )
 );
@@ -85,13 +85,13 @@ Create an `Idempotency-Key` for this send. If the request times out, retry it wi
 var idempotencyKey = Guid.NewGuid().ToString();
 ```
 
-Call `EmailsPostAsync` with the message and the key, and print the IDs. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `EmailsPostAsync` with the message and the key, and print the IDs from `Data`. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
-    EmailSend result = await emails.EmailsPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    EmailSendResult result = (await emails.EmailsPostAsync(message, idempotencyKey)).Data;
+    Console.WriteLine($"Sent. TransactionID: {result.TransactionId}, MessageID: {result.MessageId}, Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)
@@ -104,7 +104,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Sends one bulk email job; each recipient gets its own {name} merge field.
 // Passes an Idempotency-Key so a retry can't send the job twice.
@@ -123,27 +123,27 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var emails = new EmailsApi(config);
 
-var message = new EmailMessageData(
-    recipients: new List<EmailRecipient>
+var message = new BulkEmail(
+    recipients: new List<BulkEmailRecipient>
     {
-        new EmailRecipient(
+        new BulkEmailRecipient(
             email: "johnsmith@domain.com",
-            fields: new Dictionary<string, string> { ["name"] = "John" }
+            fields: new List<EmailMergeField> { new EmailMergeField(name: "name", value: "John") }
         )
     },
     content: new EmailContent(
         from: "myemail@domain.com",
         replyTo: "myemail@domain.com",
         subject: "Example email",
-        body: new List<BodyPart>
+        body: new List<EmailBodyPart>
         {
-            new BodyPart(BodyContentType.HTML, "<strong>Hi {name}!</strong>", "utf-8"),
-            new BodyPart(BodyContentType.PlainText, "Hi {name}!", "utf-8")
+            new EmailBodyPart(EmailBodyType.Html, "<strong>Hi {name}!</strong>", "utf-8"),
+            new EmailBodyPart(EmailBodyType.PlainText, "Hi {name}!", "utf-8")
         }
     )
 );
@@ -152,8 +152,8 @@ var idempotencyKey = Guid.NewGuid().ToString();
 
 try
 {
-    EmailSend result = await emails.EmailsPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    EmailSendResult result = (await emails.EmailsPostAsync(message, idempotencyKey)).Data;
+    Console.WriteLine($"Sent. TransactionID: {result.TransactionId}, MessageID: {result.MessageId}, Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)

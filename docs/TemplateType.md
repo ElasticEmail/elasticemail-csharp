@@ -1,4 +1,5 @@
 # ElasticEmail.Model.TemplateType
+The editor that owns a template's content. These values are shared with the existing template editor contract.
 
 ## Properties
 

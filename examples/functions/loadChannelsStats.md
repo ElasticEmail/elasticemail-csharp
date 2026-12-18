@@ -12,7 +12,7 @@ A channel groups the emails you send under one name, for example the `ChannelNam
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `loadChannelsStats.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `loadChannelsStats.cs`. Its first line, `#:package ElasticEmail@5.0.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -41,12 +41,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 ```
 
-Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v4`:
+Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v5`:
 
 ```csharp
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 ```
 
 Create an instance of `StatisticsApi`:
@@ -55,13 +55,13 @@ Create an instance of `StatisticsApi`:
 var statistics = new StatisticsApi(config);
 ```
 
-Call `StatisticsChannelsGetAsync`. `limit` and `offset` page through the results. Print a line per channel. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `StatisticsChannelsGetAsync`. `limit` and `offset` page through the results. `Data` holds this page and `Page` says whether there are more. Print a line per channel. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
-    List<ChannelLogStatusSummary> result = await statistics.StatisticsChannelsGetAsync(limit: 100, offset: 0);
-    foreach (var channel in result)
+    ChannelStatisticsSummaryListApi5Envelope result = await statistics.StatisticsChannelsGetAsync(limit: 100, offset: 0);
+    foreach (var channel in result.Data)
     {
         Console.WriteLine($"{channel.ChannelName}: {channel.Recipients} recipients, {channel.Delivered} delivered, {channel.Opened} opened, {channel.Clicked} clicked");
     }
@@ -77,7 +77,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Loads delivery statistics for each channel, up to 100 at a time.
 // Required API key access level: ViewChannels
@@ -95,15 +95,15 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var statistics = new StatisticsApi(config);
 
 try
 {
-    List<ChannelLogStatusSummary> result = await statistics.StatisticsChannelsGetAsync(limit: 100, offset: 0);
-    foreach (var channel in result)
+    ChannelStatisticsSummaryListApi5Envelope result = await statistics.StatisticsChannelsGetAsync(limit: 100, offset: 0);
+    foreach (var channel in result.Data)
     {
         Console.WriteLine($"{channel.ChannelName}: {channel.Recipients} recipients, {channel.Delivered} delivered, {channel.Opened} opened, {channel.Clicked} clicked");
     }

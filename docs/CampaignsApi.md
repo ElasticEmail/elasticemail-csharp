@@ -1,24 +1,24 @@
 # ElasticEmail.Api.CampaignsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**CampaignsAutomationByNameTriggerPost**](CampaignsApi.md#campaignsautomationbynametriggerpost) | **POST** /campaigns/automation/{name}/trigger | Trigger Automation for Contact |
-| [**CampaignsByNameDelete**](CampaignsApi.md#campaignsbynamedelete) | **DELETE** /campaigns/{name} | Delete Campaign |
-| [**CampaignsByNameGet**](CampaignsApi.md#campaignsbynameget) | **GET** /campaigns/{name} | Load Campaign |
-| [**CampaignsByNamePausePut**](CampaignsApi.md#campaignsbynamepauseput) | **PUT** /campaigns/{name}/pause | Pause Campaign |
-| [**CampaignsByNamePut**](CampaignsApi.md#campaignsbynameput) | **PUT** /campaigns/{name} | Update Campaign |
-| [**CampaignsGet**](CampaignsApi.md#campaignsget) | **GET** /campaigns | Load Campaigns |
+| [**CampaignsAutomationByAutomationnameTriggerPost**](CampaignsApi.md#campaignsautomationbyautomationnametriggerpost) | **POST** /campaigns/automation/{automationName}/trigger | Trigger Automation for Contact |
+| [**CampaignsByCampaignnameDelete**](CampaignsApi.md#campaignsbycampaignnamedelete) | **DELETE** /campaigns/{campaignName} | Delete Campaign |
+| [**CampaignsByCampaignnameGet**](CampaignsApi.md#campaignsbycampaignnameget) | **GET** /campaigns/{campaignName} | Load Campaign |
+| [**CampaignsByCampaignnamePausePut**](CampaignsApi.md#campaignsbycampaignnamepauseput) | **PUT** /campaigns/{campaignName}/pause | Pause Campaign |
+| [**CampaignsByCampaignnamePut**](CampaignsApi.md#campaignsbycampaignnameput) | **PUT** /campaigns/{campaignName} | Update Campaign |
+| [**CampaignsGet**](CampaignsApi.md#campaignsget) | **GET** /campaigns | List Campaigns |
 | [**CampaignsPost**](CampaignsApi.md#campaignspost) | **POST** /campaigns | Add Campaign |
 
-<a id="campaignsautomationbynametriggerpost"></a>
-# **CampaignsAutomationByNameTriggerPost**
-> void CampaignsAutomationByNameTriggerPost (string name, string contactEmail)
+<a id="campaignsautomationbyautomationnametriggerpost"></a>
+# **CampaignsAutomationByAutomationnameTriggerPost**
+> Api5Envelope CampaignsAutomationByAutomationnameTriggerPost (string automationName, string contactEmail, string xElasticEmailImpersonateAs = null)
 
 Trigger Automation for Contact
 
-Manually trigger an Automation for a contact. Required Access Level: ModifyAutomations
+Manually starts an automation for one contact. Required Access Level: ModifyAutomations
 
 ### Example
 ```csharp
@@ -30,29 +30,31 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class CampaignsAutomationByNameTriggerPostExample
+    public class CampaignsAutomationByAutomationnameTriggerPostExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new CampaignsApi(config);
-            var name = "name_example";  // string | 
-            var contactEmail = "contactEmail_example";  // string | 
+            var automationName = "automationName_example";  // string | Name of the automation to start.
+            var contactEmail = "contactEmail_example";  // string | Email address of the contact to enter into the automation.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Trigger Automation for Contact
-                apiInstance.CampaignsAutomationByNameTriggerPost(name, contactEmail);
+                Api5Envelope result = apiInstance.CampaignsAutomationByAutomationnameTriggerPost(automationName, contactEmail, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling CampaignsApi.CampaignsAutomationByNameTriggerPost: " + e.Message);
+                Debug.Print("Exception when calling CampaignsApi.CampaignsAutomationByAutomationnameTriggerPost: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -61,18 +63,21 @@ namespace Example
 }
 ```
 
-#### Using the CampaignsAutomationByNameTriggerPostWithHttpInfo variant
+#### Using the CampaignsAutomationByAutomationnameTriggerPostWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Trigger Automation for Contact
-    apiInstance.CampaignsAutomationByNameTriggerPostWithHttpInfo(name, contactEmail);
+    ApiResponse<Api5Envelope> response = apiInstance.CampaignsAutomationByAutomationnameTriggerPostWithHttpInfo(automationName, contactEmail, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling CampaignsApi.CampaignsAutomationByNameTriggerPostWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling CampaignsApi.CampaignsAutomationByAutomationnameTriggerPostWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -82,12 +87,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** |  |  |
-| **contactEmail** | **string** |  |  |
+| **automationName** | **string** | Name of the automation to start. |  |
+| **contactEmail** | **string** | Email address of the contact to enter into the automation. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -96,23 +102,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="campaignsbynamedelete"></a>
-# **CampaignsByNameDelete**
-> void CampaignsByNameDelete (string name)
+<a id="campaignsbycampaignnamedelete"></a>
+# **CampaignsByCampaignnameDelete**
+> Api5Envelope CampaignsByCampaignnameDelete (string campaignName, string xElasticEmailImpersonateAs = null)
 
 Delete Campaign
 
-Delete the specific campaign.  This does not cancel in progress email, see Cancel In Progress. Required Access Level: ModifyCampaigns
+Deletes a campaign. It does not cancel email already in progress. Required Access Level: ModifyCampaigns
 
 ### Example
 ```csharp
@@ -124,28 +131,30 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class CampaignsByNameDeleteExample
+    public class CampaignsByCampaignnameDeleteExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new CampaignsApi(config);
-            var name = "name_example";  // string | Name of Campaign to delete
+            var campaignName = "campaignName_example";  // string | Name of the campaign to delete.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Delete Campaign
-                apiInstance.CampaignsByNameDelete(name);
+                Api5Envelope result = apiInstance.CampaignsByCampaignnameDelete(campaignName, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling CampaignsApi.CampaignsByNameDelete: " + e.Message);
+                Debug.Print("Exception when calling CampaignsApi.CampaignsByCampaignnameDelete: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -154,18 +163,21 @@ namespace Example
 }
 ```
 
-#### Using the CampaignsByNameDeleteWithHttpInfo variant
+#### Using the CampaignsByCampaignnameDeleteWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Delete Campaign
-    apiInstance.CampaignsByNameDeleteWithHttpInfo(name);
+    ApiResponse<Api5Envelope> response = apiInstance.CampaignsByCampaignnameDeleteWithHttpInfo(campaignName, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling CampaignsApi.CampaignsByNameDeleteWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling CampaignsApi.CampaignsByCampaignnameDeleteWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -175,11 +187,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of Campaign to delete |  |
+| **campaignName** | **string** | Name of the campaign to delete. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -188,23 +201,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="campaignsbynameget"></a>
-# **CampaignsByNameGet**
-> Campaign CampaignsByNameGet (string name)
+<a id="campaignsbycampaignnameget"></a>
+# **CampaignsByCampaignnameGet**
+> CampaignDetailsApi5Envelope CampaignsByCampaignnameGet (string campaignName, string xElasticEmailImpersonateAs = null)
 
 Load Campaign
 
-Returns the specified campaign details. Required Access Level: ViewCampaigns
+Returns a campaign definition by name. Required Access Level: ViewCampaigns
 
 ### Example
 ```csharp
@@ -216,29 +230,30 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class CampaignsByNameGetExample
+    public class CampaignsByCampaignnameGetExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new CampaignsApi(config);
-            var name = "name_example";  // string | Name of Campaign to get
+            var campaignName = "campaignName_example";  // string | Name of the campaign to return.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Load Campaign
-                Campaign result = apiInstance.CampaignsByNameGet(name);
+                CampaignDetailsApi5Envelope result = apiInstance.CampaignsByCampaignnameGet(campaignName, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling CampaignsApi.CampaignsByNameGet: " + e.Message);
+                Debug.Print("Exception when calling CampaignsApi.CampaignsByCampaignnameGet: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -247,21 +262,21 @@ namespace Example
 }
 ```
 
-#### Using the CampaignsByNameGetWithHttpInfo variant
+#### Using the CampaignsByCampaignnameGetWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Load Campaign
-    ApiResponse<Campaign> response = apiInstance.CampaignsByNameGetWithHttpInfo(name);
+    ApiResponse<CampaignDetailsApi5Envelope> response = apiInstance.CampaignsByCampaignnameGetWithHttpInfo(campaignName, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling CampaignsApi.CampaignsByNameGetWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling CampaignsApi.CampaignsByCampaignnameGetWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -271,11 +286,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of Campaign to get |  |
+| **campaignName** | **string** | Name of the campaign to return. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -284,23 +300,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="campaignsbynamepauseput"></a>
-# **CampaignsByNamePausePut**
-> void CampaignsByNamePausePut (string name)
+<a id="campaignsbycampaignnamepauseput"></a>
+# **CampaignsByCampaignnamePausePut**
+> CampaignDetailsApi5Envelope CampaignsByCampaignnamePausePut (string campaignName, string xElasticEmailImpersonateAs = null)
 
 Pause Campaign
 
-Pauses the specific campaign, cancelling emails that are waiting to be sent. Required Access Level: ModifyCampaigns
+Stops an Active, Processing or Sending campaign. When cancellation changes the campaign, it and its pending content become Cancelled. A future scheduled or recurring campaign remains Active and the response instructs the caller to update it to Paused instead. Required Access Level: ModifyCampaigns
 
 ### Example
 ```csharp
@@ -312,28 +329,30 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class CampaignsByNamePausePutExample
+    public class CampaignsByCampaignnamePausePutExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new CampaignsApi(config);
-            var name = "name_example";  // string | Name of Campaign to pause
+            var campaignName = "campaignName_example";  // string | Name of the campaign to pause.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Pause Campaign
-                apiInstance.CampaignsByNamePausePut(name);
+                CampaignDetailsApi5Envelope result = apiInstance.CampaignsByCampaignnamePausePut(campaignName, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling CampaignsApi.CampaignsByNamePausePut: " + e.Message);
+                Debug.Print("Exception when calling CampaignsApi.CampaignsByCampaignnamePausePut: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -342,18 +361,21 @@ namespace Example
 }
 ```
 
-#### Using the CampaignsByNamePausePutWithHttpInfo variant
+#### Using the CampaignsByCampaignnamePausePutWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Pause Campaign
-    apiInstance.CampaignsByNamePausePutWithHttpInfo(name);
+    ApiResponse<CampaignDetailsApi5Envelope> response = apiInstance.CampaignsByCampaignnamePausePutWithHttpInfo(campaignName, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling CampaignsApi.CampaignsByNamePausePutWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling CampaignsApi.CampaignsByCampaignnamePausePutWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -363,11 +385,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of Campaign to pause |  |
+| **campaignName** | **string** | Name of the campaign to pause. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -376,23 +399,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="campaignsbynameput"></a>
-# **CampaignsByNamePut**
-> Campaign CampaignsByNamePut (string name, Campaign campaign)
+<a id="campaignsbycampaignnameput"></a>
+# **CampaignsByCampaignnamePut**
+> CampaignDetailsApi5Envelope CampaignsByCampaignnamePut (string campaignName, CampaignToSave campaignToSave, string xElasticEmailImpersonateAs = null)
 
 Update Campaign
 
-Updates a previously added campaign.  Only Active and Paused campaigns can be updated. Required Access Level: ModifyCampaigns
+Replaces a Draft, Active or Paused campaign's definition. The name in the path identifies it and cannot be changed. Required Access Level: ModifyCampaigns
 
 ### Example
 ```csharp
@@ -404,30 +428,31 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class CampaignsByNamePutExample
+    public class CampaignsByCampaignnamePutExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new CampaignsApi(config);
-            var name = "name_example";  // string | Name of Campaign to update
-            var campaign = new Campaign(); // Campaign | JSON representation of a campaign
+            var campaignName = "campaignName_example";  // string | Name of the campaign to replace.
+            var campaignToSave = new CampaignToSave(); // CampaignToSave | Complete replacement definition.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Update Campaign
-                Campaign result = apiInstance.CampaignsByNamePut(name, campaign);
+                CampaignDetailsApi5Envelope result = apiInstance.CampaignsByCampaignnamePut(campaignName, campaignToSave, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling CampaignsApi.CampaignsByNamePut: " + e.Message);
+                Debug.Print("Exception when calling CampaignsApi.CampaignsByCampaignnamePut: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -436,21 +461,21 @@ namespace Example
 }
 ```
 
-#### Using the CampaignsByNamePutWithHttpInfo variant
+#### Using the CampaignsByCampaignnamePutWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Update Campaign
-    ApiResponse<Campaign> response = apiInstance.CampaignsByNamePutWithHttpInfo(name, campaign);
+    ApiResponse<CampaignDetailsApi5Envelope> response = apiInstance.CampaignsByCampaignnamePutWithHttpInfo(campaignName, campaignToSave, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling CampaignsApi.CampaignsByNamePutWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling CampaignsApi.CampaignsByCampaignnamePutWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -460,12 +485,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of Campaign to update |  |
-| **campaign** | [**Campaign**](Campaign.md) | JSON representation of a campaign |  |
+| **campaignName** | **string** | Name of the campaign to replace. |  |
+| **campaignToSave** | [**CampaignToSave**](CampaignToSave.md) | Complete replacement definition. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -474,23 +500,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="campaignsget"></a>
 # **CampaignsGet**
-> List&lt;Campaign&gt; CampaignsGet (string search = null, int? offset = null, int? limit = null)
+> CampaignDetailsListApi5Envelope CampaignsGet (string search = null, int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Load Campaigns
+List Campaigns
 
-Returns a list all of your campaigns. Limited to 1000 results. Required Access Level: ViewCampaigns
+Returns campaigns matching an optional name fragment. Follow page.next until has_more is false; unlike v4, this endpoint never silently cuts a list at one thousand records. Required Access Level: ViewCampaigns
 
 ### Example
 ```csharp
@@ -507,21 +534,22 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new CampaignsApi(config);
-            var search = "search_example";  // string | Text fragment used for searching in Campaign name (using the 'contains' rule) (optional) 
-            var offset = 20;  // int? | How many items should be returned ahead. (optional) 
-            var limit = 100;  // int? | Maximum number of returned items. (optional) 
+            var search = "search_example";  // string | Optional text fragment matched against campaign names. (optional) 
+            var limit = 50;  // int? | How many campaigns to return. (optional)  (default to 50)
+            var offset = 0;  // int? | How many campaigns to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Campaigns
-                List<Campaign> result = apiInstance.CampaignsGet(search, offset, limit);
+                // List Campaigns
+                CampaignDetailsListApi5Envelope result = apiInstance.CampaignsGet(search, limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -541,8 +569,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Campaigns
-    ApiResponse<List<Campaign>> response = apiInstance.CampaignsGetWithHttpInfo(search, offset, limit);
+    // List Campaigns
+    ApiResponse<CampaignDetailsListApi5Envelope> response = apiInstance.CampaignsGetWithHttpInfo(search, limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -559,13 +587,14 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **search** | **string** | Text fragment used for searching in Campaign name (using the &#39;contains&#39; rule) | [optional]  |
-| **offset** | **int?** | How many items should be returned ahead. | [optional]  |
-| **limit** | **int?** | Maximum number of returned items. | [optional]  |
+| **search** | **string** | Optional text fragment matched against campaign names. | [optional]  |
+| **limit** | **int?** | How many campaigns to return. | [optional] [default to 50] |
+| **offset** | **int?** | How many campaigns to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**List&lt;Campaign&gt;**](Campaign.md)
+[**CampaignDetailsListApi5Envelope**](CampaignDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -574,23 +603,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="campaignspost"></a>
 # **CampaignsPost**
-> Campaign CampaignsPost (Campaign campaign)
+> CampaignDetailsApi5Envelope CampaignsPost (CampaignToSave campaignToSave, string xElasticEmailImpersonateAs = null)
 
 Add Campaign
 
-Add a campaign for processing. Required Access Level: ModifyCampaigns
+Creates a campaign. An Active campaign can begin delivery immediately; create it as Draft or Paused when it needs review first. Required Access Level: ModifyCampaigns
 
 ### Example
 ```csharp
@@ -607,19 +637,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new CampaignsApi(config);
-            var campaign = new Campaign(); // Campaign | JSON representation of a campaign
+            var campaignToSave = new CampaignToSave(); // CampaignToSave | Complete campaign definition.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Add Campaign
-                Campaign result = apiInstance.CampaignsPost(campaign);
+                CampaignDetailsApi5Envelope result = apiInstance.CampaignsPost(campaignToSave, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -640,7 +671,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add Campaign
-    ApiResponse<Campaign> response = apiInstance.CampaignsPostWithHttpInfo(campaign);
+    ApiResponse<CampaignDetailsApi5Envelope> response = apiInstance.CampaignsPostWithHttpInfo(campaignToSave, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -657,11 +688,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **campaign** | [**Campaign**](Campaign.md) | JSON representation of a campaign |  |
+| **campaignToSave** | [**CampaignToSave**](CampaignToSave.md) | Complete campaign definition. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**Campaign**](Campaign.md)
+[**CampaignDetailsApi5Envelope**](CampaignDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -670,13 +702,14 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

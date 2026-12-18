@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Sends one bulk email job; each recipient gets its own {name} merge field.
 // Passes an Idempotency-Key so a retry can't send the job twice.
@@ -17,27 +17,27 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var emails = new EmailsApi(config);
 
-var message = new EmailMessageData(
-    recipients: new List<EmailRecipient>
+var message = new BulkEmail(
+    recipients: new List<BulkEmailRecipient>
     {
-        new EmailRecipient(
+        new BulkEmailRecipient(
             email: "johnsmith@domain.com",
-            fields: new Dictionary<string, string> { ["name"] = "John" }
+            fields: new List<EmailMergeField> { new EmailMergeField(name: "name", value: "John") }
         )
     },
     content: new EmailContent(
         from: "myemail@domain.com",
         replyTo: "myemail@domain.com",
         subject: "Example email",
-        body: new List<BodyPart>
+        body: new List<EmailBodyPart>
         {
-            new BodyPart(BodyContentType.HTML, "<strong>Hi {name}!</strong>", "utf-8"),
-            new BodyPart(BodyContentType.PlainText, "Hi {name}!", "utf-8")
+            new EmailBodyPart(EmailBodyType.Html, "<strong>Hi {name}!</strong>", "utf-8"),
+            new EmailBodyPart(EmailBodyType.PlainText, "Hi {name}!", "utf-8")
         }
     )
 );
@@ -46,8 +46,8 @@ var idempotencyKey = Guid.NewGuid().ToString();
 
 try
 {
-    EmailSend result = await emails.EmailsPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    EmailSendResult result = (await emails.EmailsPostAsync(message, idempotencyKey)).Data;
+    Console.WriteLine($"Sent. TransactionID: {result.TransactionId}, MessageID: {result.MessageId}, Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)

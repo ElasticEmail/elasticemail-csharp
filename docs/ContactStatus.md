@@ -1,4 +1,5 @@
 # ElasticEmail.Model.ContactStatus
+A contact's status, which decides what email the contact gets.
 
 ## Properties
 

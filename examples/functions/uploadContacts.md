@@ -12,7 +12,7 @@ A contact is a recipient you send email to. You can group contacts into lists an
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `uploadContacts.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `uploadContacts.cs`. Its first line, `#:package ElasticEmail@5.0.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -43,12 +43,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 ```
 
-Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v4`:
+Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v5`:
 
 ```csharp
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 ```
 
 Create an instance of `ContactsApi`:
@@ -63,12 +63,17 @@ Open the CSV file. The only required column is `Email`; you can also add columns
 await using var csv = File.OpenRead(Path.Combine("files", "contacts.csv"));
 ```
 
-Call `ContactsImportPostAsync` with the list to add the contacts to, the file encoding and the file, and print a confirmation. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `ContactsImportPostAsync` with the file, its name (sent in the `Content-Disposition` header), the list to add the contacts to and the file encoding, and print a confirmation. To import a CSV from a URL instead, call `ContactsImportFromUrlPostAsync`. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
-    await contacts.ContactsImportPostAsync(listName: "example list", encodingName: "utf-8", file: csv);
+    await contacts.ContactsImportPostAsync(
+        body: csv,
+        contentDisposition: "attachment; filename=contacts.csv",
+        listName: "example list",
+        encodingName: "utf-8"
+    );
     Console.WriteLine("Contacts uploaded.");
     return 0;
 }
@@ -82,7 +87,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Uploads contacts from files/contacts.csv into the list "example list".
 // Run it from the examples/functions folder so the relative path resolves.
@@ -101,8 +106,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var contacts = new ContactsApi(config);
 
@@ -110,7 +115,12 @@ await using var csv = File.OpenRead(Path.Combine("files", "contacts.csv"));
 
 try
 {
-    await contacts.ContactsImportPostAsync(listName: "example list", encodingName: "utf-8", file: csv);
+    await contacts.ContactsImportPostAsync(
+        body: csv,
+        contentDisposition: "attachment; filename=contacts.csv",
+        listName: "example list",
+        encodingName: "utf-8"
+    );
     Console.WriteLine("Contacts uploaded.");
     return 0;
 }

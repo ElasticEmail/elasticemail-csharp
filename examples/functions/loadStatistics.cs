@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Loads delivery statistics for your account for November 2026.
 // Required API key access level: ViewReports
@@ -16,8 +16,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var statistics = new StatisticsApi(config);
 
@@ -26,7 +26,7 @@ var to = new DateTime(2026, 11, 30); // optional, defaults to now
 
 try
 {
-    LogStatusSummary result = await statistics.StatisticsGetAsync(from, to);
+    StatisticsSummary result = (await statistics.StatisticsGetAsync(from, to)).Data;
     Console.WriteLine("Statistics from 2026-11-01 to 2026-11-30");
     Console.WriteLine($"Recipients: {result.Recipients}");
     Console.WriteLine($"Delivered: {result.Delivered}");

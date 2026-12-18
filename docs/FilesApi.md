@@ -1,6 +1,6 @@
 # ElasticEmail.Api.FilesApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
@@ -12,11 +12,11 @@ All URIs are relative to *https://api.elasticemail.com/v4*
 
 <a id="filesbynamedelete"></a>
 # **FilesByNameDelete**
-> void FilesByNameDelete (string name)
+> Api5Envelope FilesByNameDelete (string name, string xElasticEmailImpersonateAs = null)
 
 Delete File
 
-Permanently deletes the file from your Account. Required Access Level: ModifyFiles
+Permanently deletes all of the account's files with the given name, including any historical duplicates. Required Access Level: ModifyFiles
 
 ### Example
 ```csharp
@@ -33,19 +33,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new FilesApi(config);
-            var name = filename.txt;  // string | Name of your file including extension.
+            var name = "name_example";  // string | Name of the files to delete. Every file with this name on the account is removed.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Delete File
-                apiInstance.FilesByNameDelete(name);
+                Api5Envelope result = apiInstance.FilesByNameDelete(name, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -65,7 +67,10 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete File
-    apiInstance.FilesByNameDeleteWithHttpInfo(name);
+    ApiResponse<Api5Envelope> response = apiInstance.FilesByNameDeleteWithHttpInfo(name, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -79,11 +84,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of your file including extension. |  |
+| **name** | **string** | Name of the files to delete. Every file with this name on the account is removed. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -92,23 +98,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="filesbynameget"></a>
 # **FilesByNameGet**
-> System.IO.Stream FilesByNameGet (string name)
+> System.IO.Stream FilesByNameGet (string name, string xElasticEmailImpersonateAs = null)
 
 Download File
 
-Gets content of the specified File. Required Access Level: ViewFiles
+Downloads the file bytes. Errors are returned as problem responses instead of file content. Required Access Level: ViewFiles
 
 ### Example
 ```csharp
@@ -125,19 +132,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new FilesApi(config);
-            var name = filename.txt;  // string | Name of your file including extension.
+            var name = "name_example";  // string | Name of the file to download.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Download File
-                System.IO.Stream result = apiInstance.FilesByNameGet(name);
+                System.IO.Stream result = apiInstance.FilesByNameGet(name, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -158,7 +166,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Download File
-    ApiResponse<System.IO.Stream> response = apiInstance.FilesByNameGetWithHttpInfo(name);
+    ApiResponse<System.IO.Stream> response = apiInstance.FilesByNameGetWithHttpInfo(name, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -175,7 +183,8 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of your file including extension. |  |
+| **name** | **string** | Name of the file to download. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
@@ -188,23 +197,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/*
+ - **Accept**: application/*, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="filesbynameinfoget"></a>
 # **FilesByNameInfoGet**
-> FileInfo FilesByNameInfoGet (string name)
+> StoredFileApi5Envelope FilesByNameInfoGet (string name, string xElasticEmailImpersonateAs = null)
 
 Load File Details
 
-Returns the specified File's details. Required Access Level: ViewFiles
+Returns metadata for a file owned by the account. Required Access Level: ViewFiles
 
 ### Example
 ```csharp
@@ -221,19 +231,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new FilesApi(config);
-            var name = filename.txt;  // string | Name of your file including extension.
+            var name = "name_example";  // string | Name of the file.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Load File Details
-                FileInfo result = apiInstance.FilesByNameInfoGet(name);
+                StoredFileApi5Envelope result = apiInstance.FilesByNameInfoGet(name, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -254,7 +265,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Load File Details
-    ApiResponse<FileInfo> response = apiInstance.FilesByNameInfoGetWithHttpInfo(name);
+    ApiResponse<StoredFileApi5Envelope> response = apiInstance.FilesByNameInfoGetWithHttpInfo(name, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -271,11 +282,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of your file including extension. |  |
+| **name** | **string** | Name of the file. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**FileInfo**](FileInfo.md)
+[**StoredFileApi5Envelope**](StoredFileApi5Envelope.md)
 
 ### Authorization
 
@@ -284,23 +296,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="filesget"></a>
 # **FilesGet**
-> List&lt;FileInfo&gt; FilesGet (int? limit = null, int? offset = null)
+> StoredFileListApi5Envelope FilesGet (int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
 List Files
 
-Returns a list of all your available files. Required Access Level: ViewFiles
+Returns a page of files owned by the account, ordered by creation ID ascending. Required Access Level: ViewFiles
 
 ### Example
 ```csharp
@@ -317,20 +330,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new FilesApi(config);
-            var limit = 100;  // int? | Maximum number of returned items. (optional) 
-            var offset = 20;  // int? | How many items should be returned ahead. (optional) 
+            var limit = 50;  // int? | Maximum number of files to return. (optional)  (default to 50)
+            var offset = 0;  // int? | Number of files to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // List Files
-                List<FileInfo> result = apiInstance.FilesGet(limit, offset);
+                StoredFileListApi5Envelope result = apiInstance.FilesGet(limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -351,7 +365,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List Files
-    ApiResponse<List<FileInfo>> response = apiInstance.FilesGetWithHttpInfo(limit, offset);
+    ApiResponse<StoredFileListApi5Envelope> response = apiInstance.FilesGetWithHttpInfo(limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -368,12 +382,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** | Maximum number of returned items. | [optional]  |
-| **offset** | **int?** | How many items should be returned ahead. | [optional]  |
+| **limit** | **int?** | Maximum number of files to return. | [optional] [default to 50] |
+| **offset** | **int?** | Number of files to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**List&lt;FileInfo&gt;**](FileInfo.md)
+[**StoredFileListApi5Envelope**](StoredFileListApi5Envelope.md)
 
 ### Authorization
 
@@ -382,23 +397,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="filespost"></a>
 # **FilesPost**
-> FileInfo FilesPost (FilePayload filePayload, int? expiresAfterDays = null)
+> StoredFileApi5Envelope FilesPost (System.IO.Stream body, string contentDisposition = null, int? expiresAfterDays = null, string xElasticEmailImpersonateAs = null)
 
 Upload File
 
-Uploads selected file to the server. Required Access Level: ModifyFiles
+Uploads one file sent as the raw request body, with its name in Content-Disposition. Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. Required Access Level: ModifyFiles
 
 ### Example
 ```csharp
@@ -415,20 +431,22 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new FilesApi(config);
-            var filePayload = new FilePayload(); // FilePayload | 
-            var expiresAfterDays = 56;  // int? | After how many days should the file be deleted. (optional) 
+            var body = new System.IO.MemoryStream(System.IO.File.ReadAllBytes("/path/to/file.txt"));  // System.IO.Stream | Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File sent as the whole body, with its name in Content-Disposition.
+            var contentDisposition = "contentDisposition_example";  // string | The file's name, as attachment; filename=\"name.ext\" (or filename*= for a non-ASCII name). (optional) 
+            var expiresAfterDays = 35;  // int? | Days to retain the file; defaults to 35. A value of zero or less means no expiry. (optional)  (default to 35)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Upload File
-                FileInfo result = apiInstance.FilesPost(filePayload, expiresAfterDays);
+                StoredFileApi5Envelope result = apiInstance.FilesPost(body, contentDisposition, expiresAfterDays, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -449,7 +467,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Upload File
-    ApiResponse<FileInfo> response = apiInstance.FilesPostWithHttpInfo(filePayload, expiresAfterDays);
+    ApiResponse<StoredFileApi5Envelope> response = apiInstance.FilesPostWithHttpInfo(body, contentDisposition, expiresAfterDays, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -466,12 +484,14 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **filePayload** | [**FilePayload**](FilePayload.md) |  |  |
-| **expiresAfterDays** | **int?** | After how many days should the file be deleted. | [optional]  |
+| **body** | **System.IO.Stream****System.IO.Stream** | Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File sent as the whole body, with its name in Content-Disposition. |  |
+| **contentDisposition** | **string** | The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name). | [optional]  |
+| **expiresAfterDays** | **int?** | Days to retain the file; defaults to 35. A value of zero or less means no expiry. | [optional] [default to 35] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**FileInfo**](FileInfo.md)
+[**StoredFileApi5Envelope**](StoredFileApi5Envelope.md)
 
 ### Authorization
 
@@ -479,14 +499,15 @@ catch (ApiException e)
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Content-Type**: application/octet-stream
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Adds a contact to your account and to the list "New list".
 // One call can add up to 1000 contacts.
@@ -17,14 +17,14 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var contacts = new ContactsApi(config);
 
-var newContacts = new List<ContactPayload>
+var newContacts = new List<ContactToAdd>
 {
-    new ContactPayload(
+    new ContactToAdd(
         email: "johnsmith@domain.com",
         status: ContactStatus.Active,
         firstName: "John",
@@ -36,10 +36,11 @@ var listNames = new List<string> { "New list" };
 
 try
 {
-    List<Contact> result = await contacts.ContactsPostAsync(newContacts, listNames);
-    foreach (var contact in result)
+    ContactAdditionsApi5Envelope result = await contacts.ContactsPostAsync(
+        new ContactsToAdd(contacts: newContacts, listNames: listNames));
+    foreach (var contact in result.Data.Contacts)
     {
-        Console.WriteLine($"Added {contact.Email} ({contact.Status})");
+        Console.WriteLine($"Added {contact.Email} ({contact.Outcome})");
     }
     return 0;
 }

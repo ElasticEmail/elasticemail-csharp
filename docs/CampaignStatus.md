@@ -1,4 +1,5 @@
 # ElasticEmail.Model.CampaignStatus
+Lifecycle state of a campaign. Draft, Active and Paused campaigns can be replaced through v5.
 
 ## Properties
 

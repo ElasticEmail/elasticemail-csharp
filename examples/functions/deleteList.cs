@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Deletes the list "Best contacts". The contacts in it stay on your account.
 // Required API key access level: ModifyContacts
@@ -16,8 +16,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var lists = new ListsApi(config);
 
@@ -25,7 +25,7 @@ var name = "Best contacts";
 
 try
 {
-    await lists.ListsByNameDeleteAsync(name);
+    await lists.ListsByListnameDeleteAsync(name);
     Console.WriteLine($"List \"{name}\" deleted.");
     return 0;
 }

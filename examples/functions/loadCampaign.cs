@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Loads the details of the campaign "hello campaign".
 // Required API key access level: ViewCampaigns
@@ -16,8 +16,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var campaigns = new CampaignsApi(config);
 
@@ -25,8 +25,8 @@ var name = "hello campaign";
 
 try
 {
-    Campaign result = await campaigns.CampaignsByNameGetAsync(name);
-    Console.WriteLine(result.ToJson());
+    CampaignDetailsApi5Envelope result = await campaigns.CampaignsByCampaignnameGetAsync(name);
+    Console.WriteLine(result.Data.ToJson());
     return 0;
 }
 catch (ApiException e)

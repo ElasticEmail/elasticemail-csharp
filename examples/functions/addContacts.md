@@ -12,7 +12,7 @@ A contact is a recipient you send email to. You can group contacts into lists an
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `addContacts.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `addContacts.cs`. Its first line, `#:package ElasticEmail@5.0.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -41,12 +41,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 ```
 
-Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v4`:
+Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v5`:
 
 ```csharp
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 ```
 
 Create an instance of `ContactsApi`:
@@ -58,9 +58,9 @@ var contacts = new ContactsApi(config);
 Describe the contacts to add. One call takes up to 1000 contacts:
 
 ```csharp
-var newContacts = new List<ContactPayload>
+var newContacts = new List<ContactToAdd>
 {
-    new ContactPayload(
+    new ContactToAdd(
         email: "johnsmith@domain.com",
         status: ContactStatus.Active,
         firstName: "John",
@@ -75,15 +75,16 @@ Optionally, name the lists the contacts should join:
 var listNames = new List<string> { "New list" };
 ```
 
-Call `ContactsPostAsync` and print the added contacts. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `ContactsPostAsync` and print what happened to each contact. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
-    List<Contact> result = await contacts.ContactsPostAsync(newContacts, listNames);
-    foreach (var contact in result)
+    ContactAdditionsApi5Envelope result = await contacts.ContactsPostAsync(
+        new ContactsToAdd(contacts: newContacts, listNames: listNames));
+    foreach (var contact in result.Data.Contacts)
     {
-        Console.WriteLine($"Added {contact.Email} ({contact.Status})");
+        Console.WriteLine($"Added {contact.Email} ({contact.Outcome})");
     }
     return 0;
 }
@@ -97,7 +98,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Adds a contact to your account and to the list "New list".
 // One call can add up to 1000 contacts.
@@ -116,14 +117,14 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var contacts = new ContactsApi(config);
 
-var newContacts = new List<ContactPayload>
+var newContacts = new List<ContactToAdd>
 {
-    new ContactPayload(
+    new ContactToAdd(
         email: "johnsmith@domain.com",
         status: ContactStatus.Active,
         firstName: "John",
@@ -135,10 +136,11 @@ var listNames = new List<string> { "New list" };
 
 try
 {
-    List<Contact> result = await contacts.ContactsPostAsync(newContacts, listNames);
-    foreach (var contact in result)
+    ContactAdditionsApi5Envelope result = await contacts.ContactsPostAsync(
+        new ContactsToAdd(contacts: newContacts, listNames: listNames));
+    foreach (var contact in result.Data.Contacts)
     {
-        Console.WriteLine($"Added {contact.Email} ({contact.Status})");
+        Console.WriteLine($"Added {contact.Email} ({contact.Outcome})");
     }
     return 0;
 }

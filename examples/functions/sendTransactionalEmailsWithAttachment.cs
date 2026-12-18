@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Sends a transactional email with invoice.pdf (from the current folder) attached.
 // Passes an Idempotency-Key so a retry can't send the email twice.
@@ -17,8 +17,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var emails = new EmailsApi(config);
 
@@ -28,22 +28,18 @@ if (!File.Exists(attachmentPath))
     Console.Error.WriteLine($"Attachment not found: {Path.GetFullPath(attachmentPath)}");
     return 1;
 }
-var attachmentBytes = await File.ReadAllBytesAsync(attachmentPath);
+await using var attachment = File.OpenRead(attachmentPath);
 
-var message = new EmailTransactionalMessageData(
-    recipients: new TransactionalRecipient(to: new List<string> { "johnsmith@domain.com" }),
+var message = new TransactionalEmail(
+    recipients: new TransactionalEmailRecipients(to: new List<string> { "johnsmith@domain.com" }),
     content: new EmailContent(
         from: "myemail@domain.com",
         replyTo: "myemail@domain.com",
         subject: "Example transactional email with attachment",
-        body: new List<BodyPart>
+        body: new List<EmailBodyPart>
         {
-            new BodyPart(BodyContentType.HTML, "<strong>Your invoice is attached.</strong>", "utf-8"),
-            new BodyPart(BodyContentType.PlainText, "Your invoice is attached.", "utf-8")
-        },
-        attachments: new List<MessageAttachment>
-        {
-            new MessageAttachment(binaryContent: attachmentBytes, name: "invoice.pdf", contentType: "application/pdf")
+            new EmailBodyPart(EmailBodyType.Html, "<strong>Your invoice is attached.</strong>", "utf-8"),
+            new EmailBodyPart(EmailBodyType.PlainText, "Your invoice is attached.", "utf-8")
         }
     )
 );
@@ -52,8 +48,9 @@ var idempotencyKey = Guid.NewGuid().ToString();
 
 try
 {
-    EmailSend result = await emails.EmailsTransactionalPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    EmailSendResult result = (await emails.EmailsTransactionalWithAttachmentsPostAsync(
+        message, new List<Stream> { attachment }, idempotencyKey)).Data;
+    Console.WriteLine($"Sent. TransactionID: {result.TransactionId}, MessageID: {result.MessageId}, Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)

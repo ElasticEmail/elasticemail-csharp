@@ -1,25 +1,229 @@
 # ElasticEmail.Api.ListsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**ListsByListnameContactsGet**](ListsApi.md#listsbylistnamecontactsget) | **GET** /lists/{listname}/contacts | Load Contacts in List |
-| [**ListsByNameContactsPost**](ListsApi.md#listsbynamecontactspost) | **POST** /lists/{name}/contacts | Add Contacts to List |
-| [**ListsByNameContactsRemovePost**](ListsApi.md#listsbynamecontactsremovepost) | **POST** /lists/{name}/contacts/remove | Remove Contacts from List |
-| [**ListsByNameDelete**](ListsApi.md#listsbynamedelete) | **DELETE** /lists/{name} | Delete List |
-| [**ListsByNameGet**](ListsApi.md#listsbynameget) | **GET** /lists/{name} | Load List |
-| [**ListsByNamePut**](ListsApi.md#listsbynameput) | **PUT** /lists/{name} | Update List |
-| [**ListsGet**](ListsApi.md#listsget) | **GET** /lists | Load Lists |
+| [**ListsByListnameContactsAllPost**](ListsApi.md#listsbylistnamecontactsallpost) | **POST** /lists/{listName}/contacts/all | Add All Contacts to List |
+| [**ListsByListnameContactsByRulePost**](ListsApi.md#listsbylistnamecontactsbyrulepost) | **POST** /lists/{listName}/contacts/by-rule | Add Contacts to List by Rule |
+| [**ListsByListnameContactsGet**](ListsApi.md#listsbylistnamecontactsget) | **GET** /lists/{listName}/contacts | List Contacts in List |
+| [**ListsByListnameContactsPost**](ListsApi.md#listsbylistnamecontactspost) | **POST** /lists/{listName}/contacts | Add Contacts to List |
+| [**ListsByListnameContactsRemoveAllPost**](ListsApi.md#listsbylistnamecontactsremoveallpost) | **POST** /lists/{listName}/contacts/remove/all | Remove All Contacts from List |
+| [**ListsByListnameContactsRemoveByRulePost**](ListsApi.md#listsbylistnamecontactsremovebyrulepost) | **POST** /lists/{listName}/contacts/remove/by-rule | Remove Contacts from List by Rule |
+| [**ListsByListnameContactsRemovePost**](ListsApi.md#listsbylistnamecontactsremovepost) | **POST** /lists/{listName}/contacts/remove | Remove Contacts from List |
+| [**ListsByListnameDelete**](ListsApi.md#listsbylistnamedelete) | **DELETE** /lists/{listName} | Delete List |
+| [**ListsByListnameGet**](ListsApi.md#listsbylistnameget) | **GET** /lists/{listName} | Get List |
+| [**ListsByListnamePatch**](ListsApi.md#listsbylistnamepatch) | **PATCH** /lists/{listName} | Update List |
+| [**ListsGet**](ListsApi.md#listsget) | **GET** /lists | List Lists |
 | [**ListsPost**](ListsApi.md#listspost) | **POST** /lists | Add List |
+
+<a id="listsbylistnamecontactsallpost"></a>
+# **ListsByListnameContactsAllPost**
+> ListDetailsApi5Envelope ListsByListnameContactsAllPost (string listName, string xElasticEmailImpersonateAs = null)
+
+Add All Contacts to List
+
+Adds every contact on the account to the list, in the background. Contacts that join start the list's on-add campaigns and automations. Required Access Level: ModifyContacts
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using ElasticEmail.Api;
+using ElasticEmail.Client;
+using ElasticEmail.Model;
+
+namespace Example
+{
+    public class ListsByListnameContactsAllPostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.elasticemail.com/v5";
+            // Configure API key authorization: apikey
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
+
+            var apiInstance = new ListsApi(config);
+            var listName = "listName_example";  // string | Exact list name.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
+
+            try
+            {
+                // Add All Contacts to List
+                ListDetailsApi5Envelope result = apiInstance.ListsByListnameContactsAllPost(listName, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling ListsApi.ListsByListnameContactsAllPost: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListsByListnameContactsAllPostWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Add All Contacts to List
+    ApiResponse<ListDetailsApi5Envelope> response = apiInstance.ListsByListnameContactsAllPostWithHttpInfo(listName, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling ListsApi.ListsByListnameContactsAllPostWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **listName** | **string** | Exact list name. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="listsbylistnamecontactsbyrulepost"></a>
+# **ListsByListnameContactsByRulePost**
+> ListDetailsApi5Envelope ListsByListnameContactsByRulePost (string listName, ListContactRule listContactRule, string xElasticEmailImpersonateAs = null)
+
+Add Contacts to List by Rule
+
+Adds the contacts that match a rule to the list, in the background. The rule needs at least one complete condition; to add every contact, use the operation for all contacts. Contacts that join start the list's on-add campaigns and automations. Required Access Level: ModifyContacts
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using ElasticEmail.Api;
+using ElasticEmail.Client;
+using ElasticEmail.Model;
+
+namespace Example
+{
+    public class ListsByListnameContactsByRulePostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.elasticemail.com/v5";
+            // Configure API key authorization: apikey
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
+
+            var apiInstance = new ListsApi(config);
+            var listName = "listName_example";  // string | Exact list name.
+            var listContactRule = new ListContactRule(); // ListContactRule | The rule that selects the contacts to add.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
+
+            try
+            {
+                // Add Contacts to List by Rule
+                ListDetailsApi5Envelope result = apiInstance.ListsByListnameContactsByRulePost(listName, listContactRule, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling ListsApi.ListsByListnameContactsByRulePost: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListsByListnameContactsByRulePostWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Add Contacts to List by Rule
+    ApiResponse<ListDetailsApi5Envelope> response = apiInstance.ListsByListnameContactsByRulePostWithHttpInfo(listName, listContactRule, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling ListsApi.ListsByListnameContactsByRulePostWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **listName** | **string** | Exact list name. |  |
+| **listContactRule** | [**ListContactRule**](ListContactRule.md) | The rule that selects the contacts to add. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="listsbylistnamecontactsget"></a>
 # **ListsByListnameContactsGet**
-> List&lt;Contact&gt; ListsByListnameContactsGet (string listname, int? limit = null, int? offset = null)
+> ContactDetailsListApi5Envelope ListsByListnameContactsGet (string listName, int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Load Contacts in List
+List Contacts in List
 
-Returns a list of contacts. Required Access Level: ViewContacts
+Returns the list's contacts, newest first. Pages reach 100,000 contacts deep (offset + limit); export the contacts to read further. Required Access Level: ViewContacts
 
 ### Example
 ```csharp
@@ -36,21 +240,22 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new ListsApi(config);
-            var listname = My List 1;  // string | Name of your list.
-            var limit = 100;  // int? | Maximum number of returned items. (optional) 
-            var offset = 20;  // int? | How many items should be returned ahead. (optional) 
+            var listName = "listName_example";  // string | Exact list name.
+            var limit = 50;  // int? | How many contacts to return. (optional)  (default to 50)
+            var offset = 0;  // int? | How many contacts to skip. offset + limit can be at most 100,000. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Contacts in List
-                List<Contact> result = apiInstance.ListsByListnameContactsGet(listname, limit, offset);
+                // List Contacts in List
+                ContactDetailsListApi5Envelope result = apiInstance.ListsByListnameContactsGet(listName, limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -70,8 +275,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Contacts in List
-    ApiResponse<List<Contact>> response = apiInstance.ListsByListnameContactsGetWithHttpInfo(listname, limit, offset);
+    // List Contacts in List
+    ApiResponse<ContactDetailsListApi5Envelope> response = apiInstance.ListsByListnameContactsGetWithHttpInfo(listName, limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -88,13 +293,14 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **listname** | **string** | Name of your list. |  |
-| **limit** | **int?** | Maximum number of returned items. | [optional]  |
-| **offset** | **int?** | How many items should be returned ahead. | [optional]  |
+| **listName** | **string** | Exact list name. |  |
+| **limit** | **int?** | How many contacts to return. | [optional] [default to 50] |
+| **offset** | **int?** | How many contacts to skip. offset + limit can be at most 100,000. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**List&lt;Contact&gt;**](Contact.md)
+[**ContactDetailsListApi5Envelope**](ContactDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -103,23 +309,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="listsbynamecontactspost"></a>
-# **ListsByNameContactsPost**
-> ContactsList ListsByNameContactsPost (string name, EmailsPayload emailsPayload)
+<a id="listsbylistnamecontactspost"></a>
+# **ListsByListnameContactsPost**
+> ListContactChangesApi5Envelope ListsByListnameContactsPost (string listName, ListContactEmails listContactEmails, string xElasticEmailImpersonateAs = null)
 
 Add Contacts to List
 
-Add existing Contacts to specified list. Required Access Level: ModifyContacts
+Adds existing contacts to the list by address, up to 1,000, and returns once they are on it. The response says, for each address, whether its contact was added, was already on the list, or does not exist. Contacts that join start the list's on-add campaigns and automations, which run in the background. Required Access Level: ModifyContacts
 
 ### Example
 ```csharp
@@ -131,30 +338,31 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class ListsByNameContactsPostExample
+    public class ListsByListnameContactsPostExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new ListsApi(config);
-            var name = My List 1;  // string | Name of your list.
-            var emailsPayload = new EmailsPayload(); // EmailsPayload | Provide either rule or a list of emails, not both.
+            var listName = "listName_example";  // string | Exact list name.
+            var listContactEmails = new ListContactEmails(); // ListContactEmails | Addresses of the contacts to add.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Add Contacts to List
-                ContactsList result = apiInstance.ListsByNameContactsPost(name, emailsPayload);
+                ListContactChangesApi5Envelope result = apiInstance.ListsByListnameContactsPost(listName, listContactEmails, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling ListsApi.ListsByNameContactsPost: " + e.Message);
+                Debug.Print("Exception when calling ListsApi.ListsByListnameContactsPost: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -163,21 +371,21 @@ namespace Example
 }
 ```
 
-#### Using the ListsByNameContactsPostWithHttpInfo variant
+#### Using the ListsByListnameContactsPostWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Add Contacts to List
-    ApiResponse<ContactsList> response = apiInstance.ListsByNameContactsPostWithHttpInfo(name, emailsPayload);
+    ApiResponse<ListContactChangesApi5Envelope> response = apiInstance.ListsByListnameContactsPostWithHttpInfo(listName, listContactEmails, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling ListsApi.ListsByNameContactsPostWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling ListsApi.ListsByListnameContactsPostWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -187,12 +395,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of your list. |  |
-| **emailsPayload** | [**EmailsPayload**](EmailsPayload.md) | Provide either rule or a list of emails, not both. |  |
+| **listName** | **string** | Exact list name. |  |
+| **listContactEmails** | [**ListContactEmails**](ListContactEmails.md) | Addresses of the contacts to add. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**ContactsList**](ContactsList.md)
+[**ListContactChangesApi5Envelope**](ListContactChangesApi5Envelope.md)
 
 ### Authorization
 
@@ -201,23 +410,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="listsbynamecontactsremovepost"></a>
-# **ListsByNameContactsRemovePost**
-> void ListsByNameContactsRemovePost (string name, EmailsPayload emailsPayload)
+<a id="listsbylistnamecontactsremoveallpost"></a>
+# **ListsByListnameContactsRemoveAllPost**
+> ListDetailsApi5Envelope ListsByListnameContactsRemoveAllPost (string listName, string xElasticEmailImpersonateAs = null)
 
-Remove Contacts from List
+Remove All Contacts from List
 
-Remove specified Contacts from your list. Required Access Level: ModifyContacts
+Removes every contact from the list, in the background, and keeps the list. The contacts are not deleted. A removed contact comes back only when it is added again. Required Access Level: ModifyContacts
 
 ### Example
 ```csharp
@@ -229,29 +439,30 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class ListsByNameContactsRemovePostExample
+    public class ListsByListnameContactsRemoveAllPostExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new ListsApi(config);
-            var name = My List 1;  // string | Name of your list.
-            var emailsPayload = new EmailsPayload(); // EmailsPayload | Provide either rule or a list of emails, not both.
+            var listName = "listName_example";  // string | Exact list name.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Remove Contacts from List
-                apiInstance.ListsByNameContactsRemovePost(name, emailsPayload);
+                // Remove All Contacts from List
+                ListDetailsApi5Envelope result = apiInstance.ListsByListnameContactsRemoveAllPost(listName, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling ListsApi.ListsByNameContactsRemovePost: " + e.Message);
+                Debug.Print("Exception when calling ListsApi.ListsByListnameContactsRemoveAllPost: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -260,18 +471,222 @@ namespace Example
 }
 ```
 
-#### Using the ListsByNameContactsRemovePostWithHttpInfo variant
+#### Using the ListsByListnameContactsRemoveAllPostWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Remove All Contacts from List
+    ApiResponse<ListDetailsApi5Envelope> response = apiInstance.ListsByListnameContactsRemoveAllPostWithHttpInfo(listName, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling ListsApi.ListsByListnameContactsRemoveAllPostWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **listName** | **string** | Exact list name. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="listsbylistnamecontactsremovebyrulepost"></a>
+# **ListsByListnameContactsRemoveByRulePost**
+> ListDetailsApi5Envelope ListsByListnameContactsRemoveByRulePost (string listName, ListContactRule listContactRule, string xElasticEmailImpersonateAs = null)
+
+Remove Contacts from List by Rule
+
+Removes the list's contacts that match a rule, in the background. The contacts are not deleted. The rule needs at least one complete condition; to empty the list, use the operation that removes all contacts. A removed contact comes back only when it is added again. Required Access Level: ModifyContacts
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using ElasticEmail.Api;
+using ElasticEmail.Client;
+using ElasticEmail.Model;
+
+namespace Example
+{
+    public class ListsByListnameContactsRemoveByRulePostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.elasticemail.com/v5";
+            // Configure API key authorization: apikey
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
+
+            var apiInstance = new ListsApi(config);
+            var listName = "listName_example";  // string | Exact list name.
+            var listContactRule = new ListContactRule(); // ListContactRule | The rule that selects the contacts to remove.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
+
+            try
+            {
+                // Remove Contacts from List by Rule
+                ListDetailsApi5Envelope result = apiInstance.ListsByListnameContactsRemoveByRulePost(listName, listContactRule, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling ListsApi.ListsByListnameContactsRemoveByRulePost: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListsByListnameContactsRemoveByRulePostWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Remove Contacts from List by Rule
+    ApiResponse<ListDetailsApi5Envelope> response = apiInstance.ListsByListnameContactsRemoveByRulePostWithHttpInfo(listName, listContactRule, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling ListsApi.ListsByListnameContactsRemoveByRulePostWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **listName** | **string** | Exact list name. |  |
+| **listContactRule** | [**ListContactRule**](ListContactRule.md) | The rule that selects the contacts to remove. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="listsbylistnamecontactsremovepost"></a>
+# **ListsByListnameContactsRemovePost**
+> ListContactChangesApi5Envelope ListsByListnameContactsRemovePost (string listName, ListContactEmails listContactEmails, string xElasticEmailImpersonateAs = null)
+
+Remove Contacts from List
+
+Removes contacts from the list by address, up to 1,000, and returns once they are off it. The contacts are not deleted. The response says, for each address, whether its contact was removed, was not on the list, or does not exist. A removed contact comes back only when it is added again. Required Access Level: ModifyContacts
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using ElasticEmail.Api;
+using ElasticEmail.Client;
+using ElasticEmail.Model;
+
+namespace Example
+{
+    public class ListsByListnameContactsRemovePostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.elasticemail.com/v5";
+            // Configure API key authorization: apikey
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
+
+            var apiInstance = new ListsApi(config);
+            var listName = "listName_example";  // string | Exact list name.
+            var listContactEmails = new ListContactEmails(); // ListContactEmails | Addresses of the contacts to remove.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
+
+            try
+            {
+                // Remove Contacts from List
+                ListContactChangesApi5Envelope result = apiInstance.ListsByListnameContactsRemovePost(listName, listContactEmails, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling ListsApi.ListsByListnameContactsRemovePost: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListsByListnameContactsRemovePostWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Remove Contacts from List
-    apiInstance.ListsByNameContactsRemovePostWithHttpInfo(name, emailsPayload);
+    ApiResponse<ListContactChangesApi5Envelope> response = apiInstance.ListsByListnameContactsRemovePostWithHttpInfo(listName, listContactEmails, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling ListsApi.ListsByNameContactsRemovePostWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling ListsApi.ListsByListnameContactsRemovePostWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -281,12 +696,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of your list. |  |
-| **emailsPayload** | [**EmailsPayload**](EmailsPayload.md) | Provide either rule or a list of emails, not both. |  |
+| **listName** | **string** | Exact list name. |  |
+| **listContactEmails** | [**ListContactEmails**](ListContactEmails.md) | Addresses of the contacts to remove. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**ListContactChangesApi5Envelope**](ListContactChangesApi5Envelope.md)
 
 ### Authorization
 
@@ -295,23 +711,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="listsbynamedelete"></a>
-# **ListsByNameDelete**
-> void ListsByNameDelete (string name)
+<a id="listsbylistnamedelete"></a>
+# **ListsByListnameDelete**
+> Api5Envelope ListsByListnameDelete (string listName, string xElasticEmailImpersonateAs = null)
 
 Delete List
 
-Deletes List and removes all the Contacts from it (does not delete Contacts). Required Access Level: ModifyContacts
+Permanently deletes a list. Its contacts are not deleted. A list that a campaign, segment, sign-up form, landing page or paid product uses is not deleted; the refusal names what uses it. Automations that use the list are marked invalid, so they stop, even when the delete is then refused or fails. An API key without access to automations cannot delete a list that one uses. Required Access Level: ModifyContacts
 
 ### Example
 ```csharp
@@ -323,28 +740,30 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class ListsByNameDeleteExample
+    public class ListsByListnameDeleteExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new ListsApi(config);
-            var name = My List 1;  // string | Name of your list.
+            var listName = "listName_example";  // string | Exact list name.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Delete List
-                apiInstance.ListsByNameDelete(name);
+                Api5Envelope result = apiInstance.ListsByListnameDelete(listName, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling ListsApi.ListsByNameDelete: " + e.Message);
+                Debug.Print("Exception when calling ListsApi.ListsByListnameDelete: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -353,114 +772,21 @@ namespace Example
 }
 ```
 
-#### Using the ListsByNameDeleteWithHttpInfo variant
+#### Using the ListsByListnameDeleteWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Delete List
-    apiInstance.ListsByNameDeleteWithHttpInfo(name);
-}
-catch (ApiException e)
-{
-    Debug.Print("Exception when calling ListsApi.ListsByNameDeleteWithHttpInfo: " + e.Message);
-    Debug.Print("Status Code: " + e.ErrorCode);
-    Debug.Print(e.StackTrace);
-}
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **name** | **string** | Name of your list. |  |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: Not defined
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-<a id="listsbynameget"></a>
-# **ListsByNameGet**
-> ContactsList ListsByNameGet (string name)
-
-Load List
-
-Returns detailed information about specified list. Required Access Level: ViewContacts
-
-### Example
-```csharp
-using System.Collections.Generic;
-using System.Diagnostics;
-using ElasticEmail.Api;
-using ElasticEmail.Client;
-using ElasticEmail.Model;
-
-namespace Example
-{
-    public class ListsByNameGetExample
-    {
-        public static void Main()
-        {
-            Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
-            // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
-
-            var apiInstance = new ListsApi(config);
-            var name = My List 1;  // string | Name of your list.
-
-            try
-            {
-                // Load List
-                ContactsList result = apiInstance.ListsByNameGet(name);
-                Debug.WriteLine(result);
-            }
-            catch (ApiException  e)
-            {
-                Debug.Print("Exception when calling ListsApi.ListsByNameGet: " + e.Message);
-                Debug.Print("Status Code: " + e.ErrorCode);
-                Debug.Print(e.StackTrace);
-            }
-        }
-    }
-}
-```
-
-#### Using the ListsByNameGetWithHttpInfo variant
-This returns an ApiResponse object which contains the response data, status code and headers.
-
-```csharp
-try
-{
-    // Load List
-    ApiResponse<ContactsList> response = apiInstance.ListsByNameGetWithHttpInfo(name);
+    ApiResponse<Api5Envelope> response = apiInstance.ListsByListnameDeleteWithHttpInfo(listName, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling ListsApi.ListsByNameGetWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling ListsApi.ListsByListnameDeleteWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -470,11 +796,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of your list. |  |
+| **listName** | **string** | Exact list name. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**ContactsList**](ContactsList.md)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -483,23 +810,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="listsbynameput"></a>
-# **ListsByNamePut**
-> ContactsList ListsByNamePut (string name, ListUpdatePayload listUpdatePayload)
+<a id="listsbylistnameget"></a>
+# **ListsByListnameGet**
+> ListDetailsApi5Envelope ListsByListnameGet (string listName, string xElasticEmailImpersonateAs = null)
 
-Update List
+Get List
 
-Update existing list. Required Access Level: ModifyContacts
+Returns one list. Required Access Level: ViewContacts
 
 ### Example
 ```csharp
@@ -511,30 +839,30 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class ListsByNamePutExample
+    public class ListsByListnameGetExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new ListsApi(config);
-            var name = My List 1;  // string | Name of your list.
-            var listUpdatePayload = new ListUpdatePayload(); // ListUpdatePayload | 
+            var listName = "listName_example";  // string | Exact list name.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Update List
-                ContactsList result = apiInstance.ListsByNamePut(name, listUpdatePayload);
+                // Get List
+                ListDetailsApi5Envelope result = apiInstance.ListsByListnameGet(listName, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling ListsApi.ListsByNamePut: " + e.Message);
+                Debug.Print("Exception when calling ListsApi.ListsByListnameGet: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -543,21 +871,121 @@ namespace Example
 }
 ```
 
-#### Using the ListsByNamePutWithHttpInfo variant
+#### Using the ListsByListnameGetWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get List
+    ApiResponse<ListDetailsApi5Envelope> response = apiInstance.ListsByListnameGetWithHttpInfo(listName, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling ListsApi.ListsByListnameGetWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **listName** | **string** | Exact list name. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
+### Return type
+
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="listsbylistnamepatch"></a>
+# **ListsByListnamePatch**
+> ListDetailsApi5Envelope ListsByListnamePatch (string listName, ListChanges listChanges, string xElasticEmailImpersonateAs = null)
+
+Update List
+
+Renames a list or changes whether its recipients can leave only this list. Only the fields in the body change: a field left out, or sent as null, keeps its current value. Campaigns and automations that use the list follow a rename. Required Access Level: ModifyContacts
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using ElasticEmail.Api;
+using ElasticEmail.Client;
+using ElasticEmail.Model;
+
+namespace Example
+{
+    public class ListsByListnamePatchExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.elasticemail.com/v5";
+            // Configure API key authorization: apikey
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
+
+            var apiInstance = new ListsApi(config);
+            var listName = "listName_example";  // string | Exact current list name.
+            var listChanges = new ListChanges(); // ListChanges | Values to change.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
+
+            try
+            {
+                // Update List
+                ListDetailsApi5Envelope result = apiInstance.ListsByListnamePatch(listName, listChanges, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling ListsApi.ListsByListnamePatch: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListsByListnamePatchWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
     // Update List
-    ApiResponse<ContactsList> response = apiInstance.ListsByNamePutWithHttpInfo(name, listUpdatePayload);
+    ApiResponse<ListDetailsApi5Envelope> response = apiInstance.ListsByListnamePatchWithHttpInfo(listName, listChanges, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling ListsApi.ListsByNamePutWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling ListsApi.ListsByListnamePatchWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -567,12 +995,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | Name of your list. |  |
-| **listUpdatePayload** | [**ListUpdatePayload**](ListUpdatePayload.md) |  |  |
+| **listName** | **string** | Exact current list name. |  |
+| **listChanges** | [**ListChanges**](ListChanges.md) | Values to change. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**ContactsList**](ContactsList.md)
+[**ListDetailsApi5Envelope**](ListDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -581,23 +1010,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="listsget"></a>
 # **ListsGet**
-> List&lt;ContactsList&gt; ListsGet (int? limit = null, int? offset = null)
+> ListDetailsListApi5Envelope ListsGet (int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Load Lists
+List Lists
 
-Returns all your existing lists. Required Access Level: ViewContacts
+Returns the account's lists, oldest first. An account without marketing features lists none. Required Access Level: ViewContacts
 
 ### Example
 ```csharp
@@ -614,20 +1044,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new ListsApi(config);
-            var limit = 100;  // int? | Maximum number of returned items. (optional) 
-            var offset = 20;  // int? | How many items should be returned ahead. (optional) 
+            var limit = 50;  // int? | How many lists to return. (optional)  (default to 50)
+            var offset = 0;  // int? | How many lists to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Lists
-                List<ContactsList> result = apiInstance.ListsGet(limit, offset);
+                // List Lists
+                ListDetailsListApi5Envelope result = apiInstance.ListsGet(limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -647,8 +1078,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Lists
-    ApiResponse<List<ContactsList>> response = apiInstance.ListsGetWithHttpInfo(limit, offset);
+    // List Lists
+    ApiResponse<ListDetailsListApi5Envelope> response = apiInstance.ListsGetWithHttpInfo(limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -665,12 +1096,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** | Maximum number of returned items. | [optional]  |
-| **offset** | **int?** | How many items should be returned ahead. | [optional]  |
+| **limit** | **int?** | How many lists to return. | [optional] [default to 50] |
+| **offset** | **int?** | How many lists to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**List&lt;ContactsList&gt;**](ContactsList.md)
+[**ListDetailsListApi5Envelope**](ListDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -679,23 +1111,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="listspost"></a>
 # **ListsPost**
-> ContactsList ListsPost (ListPayload listPayload)
+> ListContactChangesApi5Envelope ListsPost (ListToAdd listToAdd, string xElasticEmailImpersonateAs = null)
 
 Add List
 
-Add a new list. Required Access Level: ModifyContacts
+Creates a list, empty or with existing contacts given by address. The response says, for each address given, whether its contact was added or the account has no contact with it. Required Access Level: ModifyContacts
 
 ### Example
 ```csharp
@@ -712,19 +1145,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new ListsApi(config);
-            var listPayload = new ListPayload(); // ListPayload | 
+            var listToAdd = new ListToAdd(); // ListToAdd | The list to create.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Add List
-                ContactsList result = apiInstance.ListsPost(listPayload);
+                ListContactChangesApi5Envelope result = apiInstance.ListsPost(listToAdd, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -745,7 +1179,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add List
-    ApiResponse<ContactsList> response = apiInstance.ListsPostWithHttpInfo(listPayload);
+    ApiResponse<ListContactChangesApi5Envelope> response = apiInstance.ListsPostWithHttpInfo(listToAdd, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -762,11 +1196,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **listPayload** | [**ListPayload**](ListPayload.md) |  |  |
+| **listToAdd** | [**ListToAdd**](ListToAdd.md) | The list to create. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**ContactsList**](ContactsList.md)
+[**ListContactChangesApi5Envelope**](ListContactChangesApi5Envelope.md)
 
 ### Authorization
 
@@ -775,13 +1210,14 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

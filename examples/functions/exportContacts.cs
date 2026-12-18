@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Exports all contacts to a CSV file and prints the download link.
 // Required API key access level: Export
@@ -16,20 +16,20 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var contacts = new ContactsApi(config);
 
 try
 {
-    ExportLink result = await contacts.ContactsExportPostAsync(
-        fileFormat: ExportFileFormats.Csv,
-        compressionFormat: CompressionFormat.None,
+    ContactExportApi5Envelope result = await contacts.ContactsExportAllPostAsync(
+        fileFormat: ContactExportFileFormat.Csv,
+        compressionFormat: ContactExportCompressionFormat.None,
         fileName: "exported.csv"
     );
-    Console.WriteLine($"Export ID: {result.PublicExportID}");
-    Console.WriteLine($"Download link: {result.Link}");
+    Console.WriteLine($"Export ID: {result.Data.Id}");
+    Console.WriteLine($"Download link: {result.Data.DownloadUrl}");
     return 0;
 }
 catch (ApiException e)

@@ -1,20 +1,21 @@
 # ElasticEmail.Model.ContactActivity
+The email a contact got, and what the contact did with it.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TotalSent** | **int** | Total emails sent. | [optional] 
-**TotalOpened** | **int** | Total emails opened. | [optional] 
-**TotalClicked** | **int** | Total emails clicked | [optional] 
-**TotalFailed** | **int** | Total emails failed. | [optional] 
-**LastSent** | **DateTime?** | Last date when an email was sent to this contact | [optional] 
-**LastOpened** | **DateTime?** | Date this contact last opened an email | [optional] 
-**LastClicked** | **DateTime?** | Date this contact last clicked an email | [optional] 
-**LastFailed** | **DateTime?** | Last date when an email sent to this contact bounced | [optional] 
-**LastIP** | **string** | IP from which this contact opened or clicked their email last time | [optional] 
-**ErrorCode** | **int?** | Last RFC Error code if any occurred | [optional] 
-**FriendlyErrorMessage** | **string** | Last RFC error message if any occurred | [optional] 
+**TotalSent** | **int** | How many emails were sent to the contact. | 
+**TotalFailed** | **int** | How many emails to the contact failed. | 
+**TotalOpened** | **int** | How many times the contact opened an email. | 
+**TotalClicked** | **int** | How many times the contact clicked a link in an email. | 
+**LastSent** | **DateTime?** | When an email was last sent to the contact. | [optional] 
+**LastOpened** | **DateTime?** | When the contact last opened an email. | [optional] 
+**LastClicked** | **DateTime?** | When the contact last clicked a link in an email. | [optional] 
+**LastFailed** | **DateTime?** | When an email to the contact last failed. | [optional] 
+**LastIP** | **string** | The IP address of the contact&#39;s last open or click. | [optional] 
+**ErrorCode** | **int?** | The error code of the last failed email, when recorded. | [optional] 
+**FriendlyErrorMessage** | **string** | A readable description of the last failure, when recorded. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

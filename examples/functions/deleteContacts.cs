@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Deletes several contacts in one call, by a list of email addresses.
 // To delete one contact, see deleteContact.cs.
@@ -17,12 +17,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var contacts = new ContactsApi(config);
 
-var emailsPayload = new EmailsPayload(
+var emailsPayload = new ContactSelectionByEmails(
     emails: new List<string> { "johnsmith@domain.com", "janesmith@domain.com" }
 );
 

@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Uploads contacts from files/contacts.csv into the list "example list".
 // Run it from the examples/functions folder so the relative path resolves.
@@ -17,8 +17,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var contacts = new ContactsApi(config);
 
@@ -26,7 +26,12 @@ await using var csv = File.OpenRead(Path.Combine("files", "contacts.csv"));
 
 try
 {
-    await contacts.ContactsImportPostAsync(listName: "example list", encodingName: "utf-8", file: csv);
+    await contacts.ContactsImportPostAsync(
+        body: csv,
+        contentDisposition: "attachment; filename=contacts.csv",
+        listName: "example list",
+        encodingName: "utf-8"
+    );
     Console.WriteLine("Contacts uploaded.");
     return 0;
 }
