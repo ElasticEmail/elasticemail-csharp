@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Sends a transactional email with an HTML and a plain-text body (up to 50 recipients per call).
 // Passes an Idempotency-Key so a retry can't send the email twice.
@@ -17,22 +17,22 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 // README:BEGIN quickstart
 var emails = new EmailsApi(config);
 
-var message = new EmailTransactionalMessageData(
-    recipients: new TransactionalRecipient(to: new List<string> { "johnsmith@domain.com" }),
+var message = new TransactionalEmail(
+    recipients: new TransactionalEmailRecipients(to: new List<string> { "johnsmith@domain.com" }),
     content: new EmailContent(
         from: "myemail@domain.com",
         replyTo: "myemail@domain.com",
         subject: "Example transactional email",
-        body: new List<BodyPart>
+        body: new List<EmailBodyPart>
         {
-            new BodyPart(BodyContentType.HTML, "<strong>Mail content.</strong>", "utf-8"),
-            new BodyPart(BodyContentType.PlainText, "Mail content.", "utf-8")
+            new EmailBodyPart(EmailBodyType.Html, "<strong>Mail content.</strong>", "utf-8"),
+            new EmailBodyPart(EmailBodyType.PlainText, "Mail content.", "utf-8")
         }
     )
 );
@@ -41,8 +41,8 @@ var idempotencyKey = Guid.NewGuid().ToString();
 
 try
 {
-    EmailSend result = await emails.EmailsTransactionalPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Email sent. TransactionID: {result.TransactionID}");
+    EmailSendResult result = (await emails.EmailsTransactionalPostAsync(message, idempotencyKey)).Data;
+    Console.WriteLine($"Email sent. TransactionID: {result.TransactionId}");
     Console.WriteLine($"Idempotency-Key: {idempotencyKey}");
     return 0;
 }

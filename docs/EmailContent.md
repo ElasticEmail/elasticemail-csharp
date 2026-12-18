@@ -1,22 +1,21 @@
 # ElasticEmail.Model.EmailContent
-Proper e-mail content
+What an email says and who it is from. Give a Body, a TemplateName, or both.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Body** | [**List&lt;BodyPart&gt;**](BodyPart.md) | List of e-mail body parts, with user-provided MIME types (text/html, text/plain etc) | [optional] 
-**Merge** | **Dictionary&lt;string, string&gt;** | A key-value collection of custom merge fields, shared between recipients. Should be used in e-mail body like so: {firstname}, {lastname} etc. | [optional] 
-**Attachments** | [**List&lt;MessageAttachment&gt;**](MessageAttachment.md) | Attachments provided by sending binary data | [optional] 
-**Headers** | **Dictionary&lt;string, string&gt;** | A key-value collection of custom e-mail headers. | [optional] 
-**Postback** | **string** | Postback header. | [optional] 
-**EnvelopeFrom** | **string** | E-mail with an optional name to be used as the envelope from address (e.g.: John Doe &lt;email@domain.com&gt;) | [optional] 
-**From** | **string** | Your e-mail with an optional name (e.g.: John Doe &lt;email@domain.com&gt;) | 
-**ReplyTo** | **string** | To what addresses should the recipients reply to (e.g. John Doe &lt;email@domain.com&gt;) | [optional] 
-**Subject** | **string** | Default subject of email. | [optional] 
-**TemplateName** | **string** | Name of template. | [optional] 
-**AttachFiles** | **List&lt;string&gt;** | Names of previously uploaded files that should be sent as downloadable attachments | [optional] 
-**Utm** | [**Utm**](Utm.md) |  | [optional] 
+**From** | **string** | The sender, with an optional name, e.g. John Doe &lt;john@example.com&gt;. Its domain must be verified on the account. May be left out when TemplateName names a template that has a sender. | [optional] 
+**ReplyTo** | **string** | Where replies go, with an optional name, e.g. Support &lt;support@example.com&gt;. | [optional] 
+**Subject** | **string** | The subject line. | [optional] 
+**TemplateName** | **string** | Name of a template on the account to send. Body parts given as well replace the template&#39;s own. | [optional] 
+**Body** | [**List&lt;EmailBodyPart&gt;**](EmailBodyPart.md) | The body, at most one part of each type. | [optional] 
+**Merge** | [**List&lt;EmailMergeField&gt;**](EmailMergeField.md) | Merge fields shared by every recipient, used in the content as {name}. | [optional] 
+**Headers** | [**List&lt;EmailHeader&gt;**](EmailHeader.md) | Custom email headers. | [optional] 
+**Postback** | **string** | Value returned in the email&#39;s delivery notifications, to tie them to this send. | [optional] 
+**EnvelopeFrom** | **string** | The envelope (return-path) sender, with an optional name, when it should differ from From. | [optional] 
+**AttachFiles** | **List&lt;string&gt;** | Names of files already uploaded to the account, to attach. Files sent with the request itself go as parts of the operation that takes attachments, never here. | [optional] 
+**Utm** | [**EmailUtm**](EmailUtm.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

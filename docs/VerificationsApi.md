@@ -1,27 +1,28 @@
 # ElasticEmail.Api.VerificationsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**VerificationsByEmailDelete**](VerificationsApi.md#verificationsbyemaildelete) | **DELETE** /verifications/{email} | Delete Email Verification Result |
-| [**VerificationsByEmailGet**](VerificationsApi.md#verificationsbyemailget) | **GET** /verifications/{email} | Get Email Verification Result |
+| [**VerificationsByEmailDelete**](VerificationsApi.md#verificationsbyemaildelete) | **DELETE** /verifications/{email} | Delete Email Verification |
+| [**VerificationsByEmailGet**](VerificationsApi.md#verificationsbyemailget) | **GET** /verifications/{email} | Get Email Verification |
 | [**VerificationsByEmailPost**](VerificationsApi.md#verificationsbyemailpost) | **POST** /verifications/{email} | Verify Email |
-| [**VerificationsFilesByIdDelete**](VerificationsApi.md#verificationsfilesbyiddelete) | **DELETE** /verifications/files/{id} | Delete File Verification Result |
-| [**VerificationsFilesByIdResultDownloadGet**](VerificationsApi.md#verificationsfilesbyidresultdownloadget) | **GET** /verifications/files/{id}/result/download | Download File Verification Result |
-| [**VerificationsFilesByIdResultGet**](VerificationsApi.md#verificationsfilesbyidresultget) | **GET** /verifications/files/{id}/result | Get Detailed File Verification Result |
-| [**VerificationsFilesByIdVerificationPost**](VerificationsApi.md#verificationsfilesbyidverificationpost) | **POST** /verifications/files/{id}/verification | Start verification |
-| [**VerificationsFilesPost**](VerificationsApi.md#verificationsfilespost) | **POST** /verifications/files | Upload File with Emails |
-| [**VerificationsFilesResultGet**](VerificationsApi.md#verificationsfilesresultget) | **GET** /verifications/files/result | Get Files Verification Results |
-| [**VerificationsGet**](VerificationsApi.md#verificationsget) | **GET** /verifications | Get Emails Verification Results |
+| [**VerificationsFilesByIdDelete**](VerificationsApi.md#verificationsfilesbyiddelete) | **DELETE** /verifications/files/{id} | Delete Verification File |
+| [**VerificationsFilesByIdDownloadGet**](VerificationsApi.md#verificationsfilesbyiddownloadget) | **GET** /verifications/files/{id}/download | Get Verification File Download |
+| [**VerificationsFilesByIdGet**](VerificationsApi.md#verificationsfilesbyidget) | **GET** /verifications/files/{id} | Get Verification File |
+| [**VerificationsFilesByIdResultsGet**](VerificationsApi.md#verificationsfilesbyidresultsget) | **GET** /verifications/files/{id}/results | List Verification File Results |
+| [**VerificationsFilesByIdStartPost**](VerificationsApi.md#verificationsfilesbyidstartpost) | **POST** /verifications/files/{id}/start | Start Verification File |
+| [**VerificationsFilesGet**](VerificationsApi.md#verificationsfilesget) | **GET** /verifications/files | List Verification Files |
+| [**VerificationsFilesPost**](VerificationsApi.md#verificationsfilespost) | **POST** /verifications/files | Upload Verification File |
+| [**VerificationsGet**](VerificationsApi.md#verificationsget) | **GET** /verifications | List Email Verifications |
 
 <a id="verificationsbyemaildelete"></a>
 # **VerificationsByEmailDelete**
-> void VerificationsByEmailDelete (string email)
+> EmailVerificationApi5Envelope VerificationsByEmailDelete (string email, string xElasticEmailImpersonateAs = null)
 
-Delete Email Verification Result
+Delete Email Verification
 
-Delete a result with given email if exists. Required Access Level: VerifyEmails
+Permanently deletes the recorded result for one email address. Required Access Level: VerifyEmails
 
 ### Example
 ```csharp
@@ -38,19 +39,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var email = "email_example";  // string | Email address to verification
+            var email = "email_example";  // string | Email address whose result to delete.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Delete Email Verification Result
-                apiInstance.VerificationsByEmailDelete(email);
+                // Delete Email Verification
+                EmailVerificationApi5Envelope result = apiInstance.VerificationsByEmailDelete(email, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -69,8 +72,11 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Delete Email Verification Result
-    apiInstance.VerificationsByEmailDeleteWithHttpInfo(email);
+    // Delete Email Verification
+    ApiResponse<EmailVerificationApi5Envelope> response = apiInstance.VerificationsByEmailDeleteWithHttpInfo(email, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -84,11 +90,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **email** | **string** | Email address to verification |  |
+| **email** | **string** | Email address whose result to delete. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -97,23 +104,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="verificationsbyemailget"></a>
 # **VerificationsByEmailGet**
-> EmailValidationResult VerificationsByEmailGet (string email)
+> EmailVerificationApi5Envelope VerificationsByEmailGet (string email, string xElasticEmailImpersonateAs = null)
 
-Get Email Verification Result
+Get Email Verification
 
-Returns a result of verified email. Required Access Level: ViewVerifyEmails
+Returns the recorded result for one email address. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```csharp
@@ -130,19 +138,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var email = "email_example";  // string | Email address to view verification result of
+            var email = "email_example";  // string | Email address whose result to return.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Get Email Verification Result
-                EmailValidationResult result = apiInstance.VerificationsByEmailGet(email);
+                // Get Email Verification
+                EmailVerificationApi5Envelope result = apiInstance.VerificationsByEmailGet(email, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -162,8 +171,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Get Email Verification Result
-    ApiResponse<EmailValidationResult> response = apiInstance.VerificationsByEmailGetWithHttpInfo(email);
+    // Get Email Verification
+    ApiResponse<EmailVerificationApi5Envelope> response = apiInstance.VerificationsByEmailGetWithHttpInfo(email, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -180,11 +189,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **email** | **string** | Email address to view verification result of |  |
+| **email** | **string** | Email address whose result to return. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**EmailValidationResult**](EmailValidationResult.md)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -193,23 +203,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="verificationsbyemailpost"></a>
 # **VerificationsByEmailPost**
-> EmailValidationResult VerificationsByEmailPost (string email)
+> EmailVerificationApi5Envelope VerificationsByEmailPost (string email, string xElasticEmailImpersonateAs = null)
 
 Verify Email
 
-Verify single email address and returns result of verification. Required Access Level: VerifyEmails
+Verifies one email address immediately and records its result for later retrieval. Required Access Level: VerifyEmails
 
 ### Example
 ```csharp
@@ -226,19 +237,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var email = "email_example";  // string | Email address to verify
+            var email = "email_example";  // string | Email address to verify.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Verify Email
-                EmailValidationResult result = apiInstance.VerificationsByEmailPost(email);
+                EmailVerificationApi5Envelope result = apiInstance.VerificationsByEmailPost(email, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -259,7 +271,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Verify Email
-    ApiResponse<EmailValidationResult> response = apiInstance.VerificationsByEmailPostWithHttpInfo(email);
+    ApiResponse<EmailVerificationApi5Envelope> response = apiInstance.VerificationsByEmailPostWithHttpInfo(email, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -276,11 +288,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **email** | **string** | Email address to verify |  |
+| **email** | **string** | Email address to verify. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**EmailValidationResult**](EmailValidationResult.md)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -289,23 +302,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="verificationsfilesbyiddelete"></a>
 # **VerificationsFilesByIdDelete**
-> void VerificationsFilesByIdDelete (string id)
+> VerificationFileApi5Envelope VerificationsFilesByIdDelete (string id, string xElasticEmailImpersonateAs = null)
 
-Delete File Verification Result
+Delete Verification File
 
-Delete Verification Results if they exist. Required Access Level: VerifyEmails
+Permanently deletes an uploaded verification file and its results. Required Access Level: VerifyEmails
 
 ### Example
 ```csharp
@@ -322,19 +336,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var id = E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F;  // string | ID of the exported file
+            var id = "id_example";  // string | Verification file identifier.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Delete File Verification Result
-                apiInstance.VerificationsFilesByIdDelete(id);
+                // Delete Verification File
+                VerificationFileApi5Envelope result = apiInstance.VerificationsFilesByIdDelete(id, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -353,8 +369,11 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Delete File Verification Result
-    apiInstance.VerificationsFilesByIdDeleteWithHttpInfo(id);
+    // Delete Verification File
+    ApiResponse<VerificationFileApi5Envelope> response = apiInstance.VerificationsFilesByIdDeleteWithHttpInfo(id, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -368,11 +387,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **id** | **string** | ID of the exported file |  |
+| **id** | **string** | Verification file identifier. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
 
 ### Authorization
 
@@ -381,23 +401,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="verificationsfilesbyidresultdownloadget"></a>
-# **VerificationsFilesByIdResultDownloadGet**
-> System.IO.Stream VerificationsFilesByIdResultDownloadGet (string id)
+<a id="verificationsfilesbyiddownloadget"></a>
+# **VerificationsFilesByIdDownloadGet**
+> VerificationFileDownloadApi5Envelope VerificationsFilesByIdDownloadGet (string id, string xElasticEmailImpersonateAs = null)
 
-Download File Verification Result
+Get Verification File Download
 
-Download verification results as a ZIP file. Required Access Level: ViewVerifyEmails
+Returns the direct ZIP download URL for a completed verification file. This preserves the v5 JSON envelope while the result itself stays binary. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```csharp
@@ -409,29 +430,30 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class VerificationsFilesByIdResultDownloadGetExample
+    public class VerificationsFilesByIdDownloadGetExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var id = "id_example";  // string | Verification ID to download
+            var id = "id_example";  // string | Completed verification file identifier.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Download File Verification Result
-                System.IO.Stream result = apiInstance.VerificationsFilesByIdResultDownloadGet(id);
+                // Get Verification File Download
+                VerificationFileDownloadApi5Envelope result = apiInstance.VerificationsFilesByIdDownloadGet(id, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdResultDownloadGet: " + e.Message);
+                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdDownloadGet: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -440,21 +462,21 @@ namespace Example
 }
 ```
 
-#### Using the VerificationsFilesByIdResultDownloadGetWithHttpInfo variant
+#### Using the VerificationsFilesByIdDownloadGetWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
-    // Download File Verification Result
-    ApiResponse<System.IO.Stream> response = apiInstance.VerificationsFilesByIdResultDownloadGetWithHttpInfo(id);
+    // Get Verification File Download
+    ApiResponse<VerificationFileDownloadApi5Envelope> response = apiInstance.VerificationsFilesByIdDownloadGetWithHttpInfo(id, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdResultDownloadGetWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdDownloadGetWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -464,11 +486,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **id** | **string** | Verification ID to download |  |
+| **id** | **string** | Completed verification file identifier. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-**System.IO.Stream**
+[**VerificationFileDownloadApi5Envelope**](VerificationFileDownloadApi5Envelope.md)
 
 ### Authorization
 
@@ -477,23 +500,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/*
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | A ZIP file with verification details |  -  |
+| **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="verificationsfilesbyidresultget"></a>
-# **VerificationsFilesByIdResultGet**
-> VerificationFileResultDetails VerificationsFilesByIdResultGet (string id, int? limit = null, int? offset = null)
+<a id="verificationsfilesbyidget"></a>
+# **VerificationsFilesByIdGet**
+> VerificationFileApi5Envelope VerificationsFilesByIdGet (string id, string xElasticEmailImpersonateAs = null)
 
-Get Detailed File Verification Result
+Get Verification File
 
-Returns status and results (if verified) of file with given ID. Required Access Level: ViewVerifyEmails
+Returns a verification file's state. While it is processing, follow poll; when complete, follow the results or download step. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```csharp
@@ -505,31 +529,30 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class VerificationsFilesByIdResultGetExample
+    public class VerificationsFilesByIdGetExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var id = "id_example";  // string | ID of the Verification to display status of
-            var limit = 56;  // int? | Maximum number of returned email verification results (optional) 
-            var offset = 56;  // int? | How many result items should be returned ahead (optional) 
+            var id = "id_example";  // string | Verification file identifier.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Get Detailed File Verification Result
-                VerificationFileResultDetails result = apiInstance.VerificationsFilesByIdResultGet(id, limit, offset);
+                // Get Verification File
+                VerificationFileApi5Envelope result = apiInstance.VerificationsFilesByIdGet(id, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdResultGet: " + e.Message);
+                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdGet: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -538,21 +561,21 @@ namespace Example
 }
 ```
 
-#### Using the VerificationsFilesByIdResultGetWithHttpInfo variant
+#### Using the VerificationsFilesByIdGetWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
-    // Get Detailed File Verification Result
-    ApiResponse<VerificationFileResultDetails> response = apiInstance.VerificationsFilesByIdResultGetWithHttpInfo(id, limit, offset);
+    // Get Verification File
+    ApiResponse<VerificationFileApi5Envelope> response = apiInstance.VerificationsFilesByIdGetWithHttpInfo(id, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdResultGetWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdGetWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -562,13 +585,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **id** | **string** | ID of the Verification to display status of |  |
-| **limit** | **int?** | Maximum number of returned email verification results | [optional]  |
-| **offset** | **int?** | How many result items should be returned ahead | [optional]  |
+| **id** | **string** | Verification file identifier. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**VerificationFileResultDetails**](VerificationFileResultDetails.md)
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
 
 ### Authorization
 
@@ -577,23 +599,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="verificationsfilesbyidverificationpost"></a>
-# **VerificationsFilesByIdVerificationPost**
-> void VerificationsFilesByIdVerificationPost (string id)
+<a id="verificationsfilesbyidresultsget"></a>
+# **VerificationsFilesByIdResultsGet**
+> EmailVerificationListApi5Envelope VerificationsFilesByIdResultsGet (string id, int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Start verification
+List Verification File Results
 
-Start a verification of the previously uploaded file with emails. Required Access Level: VerifyEmails
+Returns a page of verified addresses from a completed verification file. When the file is still processing, follow poll on the empty page. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```csharp
@@ -605,28 +628,32 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class VerificationsFilesByIdVerificationPostExample
+    public class VerificationsFilesByIdResultsGetExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var id = "id_example";  // string | File ID to start verification
+            var id = "id_example";  // string | Verification file identifier.
+            var limit = 50;  // int? | Maximum number of result rows to return. (optional)  (default to 50)
+            var offset = 0;  // int? | Number of result rows to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Start verification
-                apiInstance.VerificationsFilesByIdVerificationPost(id);
+                // List Verification File Results
+                EmailVerificationListApi5Envelope result = apiInstance.VerificationsFilesByIdResultsGet(id, limit, offset, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdVerificationPost: " + e.Message);
+                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdResultsGet: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -635,18 +662,21 @@ namespace Example
 }
 ```
 
-#### Using the VerificationsFilesByIdVerificationPostWithHttpInfo variant
+#### Using the VerificationsFilesByIdResultsGetWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
-    // Start verification
-    apiInstance.VerificationsFilesByIdVerificationPostWithHttpInfo(id);
+    // List Verification File Results
+    ApiResponse<EmailVerificationListApi5Envelope> response = apiInstance.VerificationsFilesByIdResultsGetWithHttpInfo(id, limit, offset, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdVerificationPostWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdResultsGetWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -656,11 +686,14 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **id** | **string** | File ID to start verification |  |
+| **id** | **string** | Verification file identifier. |  |
+| **limit** | **int?** | Maximum number of result rows to return. | [optional] [default to 50] |
+| **offset** | **int?** | Number of result rows to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**EmailVerificationListApi5Envelope**](EmailVerificationListApi5Envelope.md)
 
 ### Authorization
 
@@ -669,23 +702,224 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="verificationsfilesbyidstartpost"></a>
+# **VerificationsFilesByIdStartPost**
+> VerificationFileStartApi5Envelope VerificationsFilesByIdStartPost (string id, string xElasticEmailImpersonateAs = null)
+
+Start Verification File
+
+Starts asynchronous verification of an uploaded file. This consumes verification credits; follow poll until the file completes. Required Access Level: VerifyEmails
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using ElasticEmail.Api;
+using ElasticEmail.Client;
+using ElasticEmail.Model;
+
+namespace Example
+{
+    public class VerificationsFilesByIdStartPostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.elasticemail.com/v5";
+            // Configure API key authorization: apikey
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
+
+            var apiInstance = new VerificationsApi(config);
+            var id = "id_example";  // string | Verification file identifier.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
+
+            try
+            {
+                // Start Verification File
+                VerificationFileStartApi5Envelope result = apiInstance.VerificationsFilesByIdStartPost(id, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdStartPost: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the VerificationsFilesByIdStartPostWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Start Verification File
+    ApiResponse<VerificationFileStartApi5Envelope> response = apiInstance.VerificationsFilesByIdStartPostWithHttpInfo(id, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesByIdStartPostWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **string** | Verification file identifier. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
+### Return type
+
+[**VerificationFileStartApi5Envelope**](VerificationFileStartApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="verificationsfilesget"></a>
+# **VerificationsFilesGet**
+> VerificationFileListApi5Envelope VerificationsFilesGet (int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
+
+List Verification Files
+
+Returns a page of uploaded verification files. Follow the page.next operation when page.has_more is true. Required Access Level: ViewVerifyEmails
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using ElasticEmail.Api;
+using ElasticEmail.Client;
+using ElasticEmail.Model;
+
+namespace Example
+{
+    public class VerificationsFilesGetExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.elasticemail.com/v5";
+            // Configure API key authorization: apikey
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
+
+            var apiInstance = new VerificationsApi(config);
+            var limit = 50;  // int? | Maximum number of files to return. (optional)  (default to 50)
+            var offset = 0;  // int? | Number of files to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
+
+            try
+            {
+                // List Verification Files
+                VerificationFileListApi5Envelope result = apiInstance.VerificationsFilesGet(limit, offset, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesGet: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the VerificationsFilesGetWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List Verification Files
+    ApiResponse<VerificationFileListApi5Envelope> response = apiInstance.VerificationsFilesGetWithHttpInfo(limit, offset, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesGetWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **limit** | **int?** | Maximum number of files to return. | [optional] [default to 50] |
+| **offset** | **int?** | Number of files to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
+### Return type
+
+[**VerificationFileListApi5Envelope**](VerificationFileListApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="verificationsfilespost"></a>
 # **VerificationsFilesPost**
-> VerificationFileResult VerificationsFilesPost (System.IO.Stream file = null)
+> VerificationFileApi5Envelope VerificationsFilesPost (System.IO.Stream body, string contentDisposition = null, string xElasticEmailImpersonateAs = null)
 
-Upload File with Emails
+Upload Verification File
 
-Uploads a CSV file with list of emails that can then be triggered for verification. An 'email' column is required. Required Access Level: VerifyEmails
+Uploads a CSV file with an email or e-mail column. Send the file's raw bytes as the whole request body, then follow the start step. Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. Required Access Level: VerifyEmails
 
 ### Example
 ```csharp
@@ -702,19 +936,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var file = new System.IO.MemoryStream(System.IO.File.ReadAllBytes("/path/to/file.txt"));  // System.IO.Stream |  (optional) 
+            var body = new System.IO.MemoryStream(System.IO.File.ReadAllBytes("/path/to/file.txt"));  // System.IO.Stream | Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. CSV file sent as the raw request body.
+            var contentDisposition = "contentDisposition_example";  // string | The file's name, as attachment; filename=\"name.ext\" (or filename*= for a non-ASCII name). (optional) 
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Upload File with Emails
-                VerificationFileResult result = apiInstance.VerificationsFilesPost(file);
+                // Upload Verification File
+                VerificationFileApi5Envelope result = apiInstance.VerificationsFilesPost(body, contentDisposition, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -734,8 +970,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Upload File with Emails
-    ApiResponse<VerificationFileResult> response = apiInstance.VerificationsFilesPostWithHttpInfo(file);
+    // Upload Verification File
+    ApiResponse<VerificationFileApi5Envelope> response = apiInstance.VerificationsFilesPostWithHttpInfo(body, contentDisposition, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -752,11 +988,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **file** | **System.IO.Stream****System.IO.Stream** |  | [optional]  |
+| **body** | **System.IO.Stream****System.IO.Stream** | Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. CSV file sent as the raw request body. |  |
+| **contentDisposition** | **string** | The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name). | [optional]  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**VerificationFileResult**](VerificationFileResult.md)
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
 
 ### Authorization
 
@@ -764,115 +1002,25 @@ catch (ApiException e)
 
 ### HTTP request headers
 
- - **Content-Type**: multipart/form-data
- - **Accept**: application/json
+ - **Content-Type**: application/octet-stream
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-<a id="verificationsfilesresultget"></a>
-# **VerificationsFilesResultGet**
-> List&lt;VerificationFileResult&gt; VerificationsFilesResultGet ()
-
-Get Files Verification Results
-
-Returns a list of uploaded files, their statuses and results. Required Access Level: ViewVerifyEmails
-
-### Example
-```csharp
-using System.Collections.Generic;
-using System.Diagnostics;
-using ElasticEmail.Api;
-using ElasticEmail.Client;
-using ElasticEmail.Model;
-
-namespace Example
-{
-    public class VerificationsFilesResultGetExample
-    {
-        public static void Main()
-        {
-            Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
-            // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
-
-            var apiInstance = new VerificationsApi(config);
-
-            try
-            {
-                // Get Files Verification Results
-                List<VerificationFileResult> result = apiInstance.VerificationsFilesResultGet();
-                Debug.WriteLine(result);
-            }
-            catch (ApiException  e)
-            {
-                Debug.Print("Exception when calling VerificationsApi.VerificationsFilesResultGet: " + e.Message);
-                Debug.Print("Status Code: " + e.ErrorCode);
-                Debug.Print(e.StackTrace);
-            }
-        }
-    }
-}
-```
-
-#### Using the VerificationsFilesResultGetWithHttpInfo variant
-This returns an ApiResponse object which contains the response data, status code and headers.
-
-```csharp
-try
-{
-    // Get Files Verification Results
-    ApiResponse<List<VerificationFileResult>> response = apiInstance.VerificationsFilesResultGetWithHttpInfo();
-    Debug.Write("Status Code: " + response.StatusCode);
-    Debug.Write("Response Headers: " + response.Headers);
-    Debug.Write("Response Body: " + response.Data);
-}
-catch (ApiException e)
-{
-    Debug.Print("Exception when calling VerificationsApi.VerificationsFilesResultGetWithHttpInfo: " + e.Message);
-    Debug.Print("Status Code: " + e.ErrorCode);
-    Debug.Print(e.StackTrace);
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-### Return type
-
-[**List&lt;VerificationFileResult&gt;**](VerificationFileResult.md)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="verificationsget"></a>
 # **VerificationsGet**
-> List&lt;EmailValidationResult&gt; VerificationsGet (int? limit = null, int? offset = null)
+> EmailVerificationListApi5Envelope VerificationsGet (int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Get Emails Verification Results
+List Email Verifications
 
-Returns a results of all verified single emails. Required Access Level: ViewVerifyEmails
+Returns a page of the account's recorded single-email verification results. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```csharp
@@ -889,20 +1037,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new VerificationsApi(config);
-            var limit = 100;  // int? | Maximum number of returned items. (optional) 
-            var offset = 20;  // int? | How many items should be returned ahead. (optional) 
+            var limit = 50;  // int? | Maximum number of results to return. (optional)  (default to 50)
+            var offset = 0;  // int? | Number of results to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Get Emails Verification Results
-                List<EmailValidationResult> result = apiInstance.VerificationsGet(limit, offset);
+                // List Email Verifications
+                EmailVerificationListApi5Envelope result = apiInstance.VerificationsGet(limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -922,8 +1071,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Get Emails Verification Results
-    ApiResponse<List<EmailValidationResult>> response = apiInstance.VerificationsGetWithHttpInfo(limit, offset);
+    // List Email Verifications
+    ApiResponse<EmailVerificationListApi5Envelope> response = apiInstance.VerificationsGetWithHttpInfo(limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -940,12 +1089,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** | Maximum number of returned items. | [optional]  |
-| **offset** | **int?** | How many items should be returned ahead. | [optional]  |
+| **limit** | **int?** | Maximum number of results to return. | [optional] [default to 50] |
+| **offset** | **int?** | Number of results to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**List&lt;EmailValidationResult&gt;**](EmailValidationResult.md)
+[**EmailVerificationListApi5Envelope**](EmailVerificationListApi5Envelope.md)
 
 ### Authorization
 
@@ -954,13 +1104,14 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

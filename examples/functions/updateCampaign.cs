@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Updates the campaign "hello campaign": same template and list, new subject.
 // Required API key access level: ModifyCampaigns
@@ -16,32 +16,32 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var campaigns = new CampaignsApi(config);
 
 var name = "hello campaign";
 
-var campaign = new Campaign(
+var campaign = new CampaignToSave(
     name: "hello campaign",
     status: CampaignStatus.Draft,
-    content: new List<CampaignTemplate>
+    content: new List<CampaignContent>
     {
-        new CampaignTemplate(
+        new CampaignContent(
             from: "myemail@domain.com",
             replyTo: "myemail@domain.com",
             subject: "Hello again",
             templateName: "hello_template"
         )
     },
-    recipients: new CampaignRecipient(listNames: new List<string> { "my list name" })
+    recipients: new CampaignRecipients(listNames: new List<string> { "my list name" })
 );
 
 try
 {
-    Campaign result = await campaigns.CampaignsByNamePutAsync(name, campaign);
-    Console.WriteLine(result.ToJson());
+    CampaignDetailsApi5Envelope result = await campaigns.CampaignsByCampaignnamePutAsync(name, campaign);
+    Console.WriteLine(result.Data.ToJson());
     return 0;
 }
 catch (ApiException e)

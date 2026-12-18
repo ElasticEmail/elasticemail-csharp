@@ -1,22 +1,22 @@
 # ElasticEmail.Api.StatisticsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**StatisticsCampaignsByNameGet**](StatisticsApi.md#statisticscampaignsbynameget) | **GET** /statistics/campaigns/{name} | Load Campaign Stats |
-| [**StatisticsCampaignsGet**](StatisticsApi.md#statisticscampaignsget) | **GET** /statistics/campaigns | Load Campaigns Stats |
-| [**StatisticsChannelsByNameGet**](StatisticsApi.md#statisticschannelsbynameget) | **GET** /statistics/channels/{name} | Load Channel Stats |
-| [**StatisticsChannelsGet**](StatisticsApi.md#statisticschannelsget) | **GET** /statistics/channels | Load Channels Stats |
-| [**StatisticsGet**](StatisticsApi.md#statisticsget) | **GET** /statistics | Load Statistics |
+| [**StatisticsCampaignsByNameGet**](StatisticsApi.md#statisticscampaignsbynameget) | **GET** /statistics/campaigns/{name} | Load Campaign Statistics |
+| [**StatisticsCampaignsGet**](StatisticsApi.md#statisticscampaignsget) | **GET** /statistics/campaigns | List Campaign Statistics |
+| [**StatisticsChannelsByNameGet**](StatisticsApi.md#statisticschannelsbynameget) | **GET** /statistics/channels/{name} | Load Channel Statistics |
+| [**StatisticsChannelsGet**](StatisticsApi.md#statisticschannelsget) | **GET** /statistics/channels | List Channel Statistics |
+| [**StatisticsGet**](StatisticsApi.md#statisticsget) | **GET** /statistics | Load Account Statistics |
 
 <a id="statisticscampaignsbynameget"></a>
 # **StatisticsCampaignsByNameGet**
-> ChannelLogStatusSummary StatisticsCampaignsByNameGet (string name)
+> ChannelStatisticsSummaryApi5Envelope StatisticsCampaignsByNameGet (string name, string xElasticEmailImpersonateAs = null)
 
-Load Campaign Stats
+Load Campaign Statistics
 
-Retrieve stats of an existing campaign. Required Access Level: ViewChannels
+Returns delivery and engagement totals for one campaign. Required Access Level: ViewChannels
 
 ### Example
 ```csharp
@@ -33,19 +33,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new StatisticsApi(config);
-            var name = "name_example";  // string | The name of the campaign to get.
+            var name = "name_example";  // string | Name of the campaign to retrieve.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Campaign Stats
-                ChannelLogStatusSummary result = apiInstance.StatisticsCampaignsByNameGet(name);
+                // Load Campaign Statistics
+                ChannelStatisticsSummaryApi5Envelope result = apiInstance.StatisticsCampaignsByNameGet(name, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -65,8 +66,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Campaign Stats
-    ApiResponse<ChannelLogStatusSummary> response = apiInstance.StatisticsCampaignsByNameGetWithHttpInfo(name);
+    // Load Campaign Statistics
+    ApiResponse<ChannelStatisticsSummaryApi5Envelope> response = apiInstance.StatisticsCampaignsByNameGetWithHttpInfo(name, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -83,11 +84,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | The name of the campaign to get. |  |
+| **name** | **string** | Name of the campaign to retrieve. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -96,23 +98,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="statisticscampaignsget"></a>
 # **StatisticsCampaignsGet**
-> List&lt;ChannelLogStatusSummary&gt; StatisticsCampaignsGet (int? limit = null, int? offset = null)
+> ChannelStatisticsSummaryListApi5Envelope StatisticsCampaignsGet (int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Load Campaigns Stats
+List Campaign Statistics
 
-Returns a list of your Campaigns' stats. Required Access Level: ViewChannels
+Returns statistics for the account's campaigns. Follow the page.next operation when page.has_more is true. Required Access Level: ViewChannels
 
 ### Example
 ```csharp
@@ -129,20 +132,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new StatisticsApi(config);
-            var limit = 100;  // int? | Maximum number of returned items. (optional) 
-            var offset = 20;  // int? | How many items should be returned ahead. (optional) 
+            var limit = 50;  // int? | How many campaign statistics to return. (optional)  (default to 50)
+            var offset = 0;  // int? | How many campaign statistics to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Campaigns Stats
-                List<ChannelLogStatusSummary> result = apiInstance.StatisticsCampaignsGet(limit, offset);
+                // List Campaign Statistics
+                ChannelStatisticsSummaryListApi5Envelope result = apiInstance.StatisticsCampaignsGet(limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -162,8 +166,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Campaigns Stats
-    ApiResponse<List<ChannelLogStatusSummary>> response = apiInstance.StatisticsCampaignsGetWithHttpInfo(limit, offset);
+    // List Campaign Statistics
+    ApiResponse<ChannelStatisticsSummaryListApi5Envelope> response = apiInstance.StatisticsCampaignsGetWithHttpInfo(limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -180,12 +184,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** | Maximum number of returned items. | [optional]  |
-| **offset** | **int?** | How many items should be returned ahead. | [optional]  |
+| **limit** | **int?** | How many campaign statistics to return. | [optional] [default to 50] |
+| **offset** | **int?** | How many campaign statistics to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**List&lt;ChannelLogStatusSummary&gt;**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -194,23 +199,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="statisticschannelsbynameget"></a>
 # **StatisticsChannelsByNameGet**
-> ChannelLogStatusSummary StatisticsChannelsByNameGet (string name)
+> ChannelStatisticsSummaryApi5Envelope StatisticsChannelsByNameGet (string name, string xElasticEmailImpersonateAs = null)
 
-Load Channel Stats
+Load Channel Statistics
 
-Retrieve an existing channel stats. Required Access Level: ViewChannels
+Returns delivery and engagement totals for one named channel. Required Access Level: ViewChannels
 
 ### Example
 ```csharp
@@ -227,19 +233,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new StatisticsApi(config);
-            var name = "name_example";  // string | The name of the channel to get.
+            var name = "name_example";  // string | Name of the channel to retrieve.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Channel Stats
-                ChannelLogStatusSummary result = apiInstance.StatisticsChannelsByNameGet(name);
+                // Load Channel Statistics
+                ChannelStatisticsSummaryApi5Envelope result = apiInstance.StatisticsChannelsByNameGet(name, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -259,8 +266,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Channel Stats
-    ApiResponse<ChannelLogStatusSummary> response = apiInstance.StatisticsChannelsByNameGetWithHttpInfo(name);
+    // Load Channel Statistics
+    ApiResponse<ChannelStatisticsSummaryApi5Envelope> response = apiInstance.StatisticsChannelsByNameGetWithHttpInfo(name, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -277,11 +284,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **name** | **string** | The name of the channel to get. |  |
+| **name** | **string** | Name of the channel to retrieve. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -290,23 +298,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="statisticschannelsget"></a>
 # **StatisticsChannelsGet**
-> List&lt;ChannelLogStatusSummary&gt; StatisticsChannelsGet (int? limit = null, int? offset = null)
+> ChannelStatisticsSummaryListApi5Envelope StatisticsChannelsGet (int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Load Channels Stats
+List Channel Statistics
 
-Returns a list of your Channels' stats. Required Access Level: ViewChannels
+Returns statistics for the account's active non-campaign channels. Follow the page.next operation when page.has_more is true. Required Access Level: ViewChannels
 
 ### Example
 ```csharp
@@ -323,20 +332,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new StatisticsApi(config);
-            var limit = 100;  // int? | Maximum number of returned items. (optional) 
-            var offset = 20;  // int? | How many items should be returned ahead. (optional) 
+            var limit = 50;  // int? | How many channel statistics to return. (optional)  (default to 50)
+            var offset = 0;  // int? | How many channel statistics to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Channels Stats
-                List<ChannelLogStatusSummary> result = apiInstance.StatisticsChannelsGet(limit, offset);
+                // List Channel Statistics
+                ChannelStatisticsSummaryListApi5Envelope result = apiInstance.StatisticsChannelsGet(limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -356,8 +366,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Channels Stats
-    ApiResponse<List<ChannelLogStatusSummary>> response = apiInstance.StatisticsChannelsGetWithHttpInfo(limit, offset);
+    // List Channel Statistics
+    ApiResponse<ChannelStatisticsSummaryListApi5Envelope> response = apiInstance.StatisticsChannelsGetWithHttpInfo(limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -374,12 +384,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** | Maximum number of returned items. | [optional]  |
-| **offset** | **int?** | How many items should be returned ahead. | [optional]  |
+| **limit** | **int?** | How many channel statistics to return. | [optional] [default to 50] |
+| **offset** | **int?** | How many channel statistics to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**List&lt;ChannelLogStatusSummary&gt;**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -388,23 +399,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="statisticsget"></a>
 # **StatisticsGet**
-> LogStatusSummary StatisticsGet (DateTime from, DateTime? to = null)
+> StatisticsSummaryApi5Envelope StatisticsGet (DateTime from, DateTime? to = null, string xElasticEmailImpersonateAs = null)
 
-Load Statistics
+Load Account Statistics
 
-Returns basic statistics. Required Access Level: ViewReports
+Returns aggregate account statistics for whole UTC calendar days from from through to, inclusive. When to is omitted, the range ends on the current UTC day. Required Access Level: ViewReports
 
 ### Example
 ```csharp
@@ -421,20 +433,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new StatisticsApi(config);
-            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime | Starting date for search in YYYY-MM-DDThh:mm:ss format.
-            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional) 
+            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime | UTC date and time. Its UTC calendar day is included as the first day in the range.
+            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from. (optional) 
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Statistics
-                LogStatusSummary result = apiInstance.StatisticsGet(from, to);
+                // Load Account Statistics
+                StatisticsSummaryApi5Envelope result = apiInstance.StatisticsGet(from, to, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -454,8 +467,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Statistics
-    ApiResponse<LogStatusSummary> response = apiInstance.StatisticsGetWithHttpInfo(from, to);
+    // Load Account Statistics
+    ApiResponse<StatisticsSummaryApi5Envelope> response = apiInstance.StatisticsGetWithHttpInfo(from, to, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -472,12 +485,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **from** | **DateTime** | Starting date for search in YYYY-MM-DDThh:mm:ss format. |  |
-| **to** | **DateTime?** | Ending date for search in YYYY-MM-DDThh:mm:ss format. | [optional]  |
+| **from** | **DateTime** | UTC date and time. Its UTC calendar day is included as the first day in the range. |  |
+| **to** | **DateTime?** | Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from. | [optional]  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**LogStatusSummary**](LogStatusSummary.md)
+[**StatisticsSummaryApi5Envelope**](StatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -486,13 +500,14 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -12,7 +12,7 @@ A template is a saved subject and body that you can reuse in campaigns and sends
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `loadTemplate.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `loadTemplate.cs`. Its first line, `#:package ElasticEmail@5.0.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -41,12 +41,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 ```
 
-Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v4`:
+Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v5`:
 
 ```csharp
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 ```
 
 Create an instance of `TemplatesApi`:
@@ -61,13 +61,13 @@ Name the template to load:
 var name = "My new template";
 ```
 
-Call `TemplatesByNameGetAsync` and print the template. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `TemplatesByTemplatenameGetAsync` and print the template from `Data`. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
-    Template result = await templates.TemplatesByNameGetAsync(name);
-    Console.WriteLine(result.ToJson());
+    TemplateDetailsApi5Envelope result = await templates.TemplatesByTemplatenameGetAsync(name);
+    Console.WriteLine(result.Data.ToJson());
     return 0;
 }
 catch (ApiException e)
@@ -80,7 +80,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Loads the template "My new template".
 // Required API key access level: ViewTemplates
@@ -98,8 +98,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var templates = new TemplatesApi(config);
 
@@ -107,8 +107,8 @@ var name = "My new template";
 
 try
 {
-    Template result = await templates.TemplatesByNameGetAsync(name);
-    Console.WriteLine(result.ToJson());
+    TemplateDetailsApi5Envelope result = await templates.TemplatesByTemplatenameGetAsync(name);
+    Console.WriteLine(result.Data.ToJson());
     return 0;
 }
 catch (ApiException e)

@@ -1,18 +1,18 @@
 # ElasticEmail.Model.CampaignOptions
-Different send options for a Campaign
+Scheduling, tracking and split-test options for a campaign.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeliveryOptimization** | **DeliveryOptimizationType** |  | [optional] 
-**TrackOpens** | **bool?** | Should the opens be tracked? If no value has been provided, Account&#39;s default setting will be used. | [optional] 
-**TrackClicks** | **bool?** | Should the clicks be tracked? If no value has been provided, Account&#39;s default setting will be used. | [optional] 
-**ScheduleFor** | **DateTime?** | Date when this Campaign is scheduled to be sent on | [optional] 
-**TriggerFrequency** | **double** | How often (in minutes) to send the campaign | [optional] 
-**TriggerCount** | **int** | How many times send the campaign | [optional] 
-**SplitOptions** | [**SplitOptions**](SplitOptions.md) |  | [optional] 
-**SendAtLocalTime** | **bool?** | Send email at local time of contact. | [optional] 
+**DeliveryOptimization** | **CampaignDeliveryOptimization** |  | [optional] 
+**TrackOpens** | **bool?** | Whether open tracking is enabled. Null uses the account default. | [optional] 
+**TrackClicks** | **bool?** | Whether click tracking is enabled. Null uses the account default. | [optional] 
+**ScheduleFor** | **DateTime?** | UTC date and time to send this campaign, when scheduled. | [optional] 
+**TriggerFrequency** | **double?** | Minutes between recurring sends. Defaults to 0 when omitted. | [optional] 
+**TriggerCount** | **int?** | Number of recurring sends. Defaults to 1 when omitted. | [optional] 
+**SplitOptions** | [**CampaignSplitOptions**](CampaignSplitOptions.md) |  | [optional] 
+**SendAtLocalTime** | **bool?** | Whether each recipient receives the email at its local time. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

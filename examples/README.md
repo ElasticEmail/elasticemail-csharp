@@ -13,7 +13,7 @@ One small program per API call, for the Elastic Email C# library (the [`ElasticE
 Each `.cs` file is a [file-based app](https://learn.microsoft.com/dotnet/core/sdk/file-based-apps): a single C# file with top-level statements and no project file. Its first line,
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 ```
 
 tells `dotnet run` to download the library from NuGet, so there is nothing to install by hand. These files aren't part of the library's build: the library project in `src/ElasticEmail` only compiles the files under its own folder.
@@ -57,22 +57,22 @@ Example | Guide | Method | Required access level
 [addContacts](functions/addContacts.cs) | [readme](functions/addContacts.md) | `ContactsPostAsync` | ModifyContacts
 [addList](functions/addList.cs) | [readme](functions/addList.md) | `ListsPostAsync` | ModifyContacts
 [addTemplate](functions/addTemplate.cs) | [readme](functions/addTemplate.md) | `TemplatesPostAsync` | ModifyTemplates
-[deleteCampaign](functions/deleteCampaign.cs) | [readme](functions/deleteCampaign.md) | `CampaignsByNameDeleteAsync` | ModifyCampaigns
+[deleteCampaign](functions/deleteCampaign.cs) | [readme](functions/deleteCampaign.md) | `CampaignsByCampaignnameDeleteAsync` | ModifyCampaigns
 [deleteContact](functions/deleteContact.cs) | [readme](functions/deleteContact.md) | `ContactsByEmailDeleteAsync` | ModifyContacts
 [deleteContacts](functions/deleteContacts.cs) | [readme](functions/deleteContacts.md) | `ContactsDeletePostAsync` | ModifyContacts
-[deleteList](functions/deleteList.cs) | [readme](functions/deleteList.md) | `ListsByNameDeleteAsync` | ModifyContacts
-[deleteTemplate](functions/deleteTemplate.cs) | [readme](functions/deleteTemplate.md) | `TemplatesByNameDeleteAsync` | ModifyTemplates
-[exportContacts](functions/exportContacts.cs) | [readme](functions/exportContacts.md) | `ContactsExportPostAsync` | Export
-[loadCampaign](functions/loadCampaign.cs) | [readme](functions/loadCampaign.md) | `CampaignsByNameGetAsync` | ViewCampaigns
+[deleteList](functions/deleteList.cs) | [readme](functions/deleteList.md) | `ListsByListnameDeleteAsync` | ModifyContacts
+[deleteTemplate](functions/deleteTemplate.cs) | [readme](functions/deleteTemplate.md) | `TemplatesByTemplatenameDeleteAsync` | ModifyTemplates
+[exportContacts](functions/exportContacts.cs) | [readme](functions/exportContacts.md) | `ContactsExportAllPostAsync` | Export
+[loadCampaign](functions/loadCampaign.cs) | [readme](functions/loadCampaign.md) | `CampaignsByCampaignnameGetAsync` | ViewCampaigns
 [loadCampaignsStats](functions/loadCampaignsStats.cs) | [readme](functions/loadCampaignsStats.md) | `StatisticsCampaignsGetAsync` | ViewChannels
 [loadChannelsStats](functions/loadChannelsStats.cs) | [readme](functions/loadChannelsStats.md) | `StatisticsChannelsGetAsync` | ViewChannels
-[loadList](functions/loadList.cs) | [readme](functions/loadList.md) | `ListsByNameGetAsync` | ViewContacts
+[loadList](functions/loadList.cs) | [readme](functions/loadList.md) | `ListsByListnameGetAsync` | ViewContacts
 [loadStatistics](functions/loadStatistics.cs) | [readme](functions/loadStatistics.md) | `StatisticsGetAsync` | ViewReports
-[loadTemplate](functions/loadTemplate.cs) | [readme](functions/loadTemplate.md) | `TemplatesByNameGetAsync` | ViewTemplates
+[loadTemplate](functions/loadTemplate.cs) | [readme](functions/loadTemplate.md) | `TemplatesByTemplatenameGetAsync` | ViewTemplates
 [sendBulkEmails](functions/sendBulkEmails.cs) | [readme](functions/sendBulkEmails.md) | `EmailsPostAsync` | SendHttp
 [sendTransactionalEmails](functions/sendTransactionalEmails.cs) | [readme](functions/sendTransactionalEmails.md) | `EmailsTransactionalPostAsync` | SendHttp
-[sendTransactionalEmailsWithAttachment](functions/sendTransactionalEmailsWithAttachment.cs) | [readme](functions/sendTransactionalEmailsWithAttachment.md) | `EmailsTransactionalPostAsync` | SendHttp
-[updateCampaign](functions/updateCampaign.cs) | [readme](functions/updateCampaign.md) | `CampaignsByNamePutAsync` | ModifyCampaigns
+[sendTransactionalEmailsWithAttachment](functions/sendTransactionalEmailsWithAttachment.cs) | [readme](functions/sendTransactionalEmailsWithAttachment.md) | `EmailsTransactionalWithAttachmentsPostAsync` | SendHttp
+[updateCampaign](functions/updateCampaign.cs) | [readme](functions/updateCampaign.md) | `CampaignsByCampaignnamePutAsync` | ModifyCampaigns
 [uploadContacts](functions/uploadContacts.cs) | [readme](functions/uploadContacts.md) | `ContactsImportPostAsync` | ModifyContacts
 
 The send examples pass an `Idempotency-Key`, so a send retried after a timeout can't go out twice, and print it next to the `TransactionID`. See [Retry a send safely](../README.md#retry-a-send-safely-idempotency-key) in the main README.

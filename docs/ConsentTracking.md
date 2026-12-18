@@ -1,4 +1,5 @@
 # ElasticEmail.Model.ConsentTracking
+What the contact agreed to about open and click tracking.
 
 ## Properties
 

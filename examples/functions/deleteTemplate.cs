@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Deletes the template "My new template".
 // Required API key access level: ModifyTemplates
@@ -16,8 +16,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var templates = new TemplatesApi(config);
 
@@ -25,7 +25,7 @@ var name = "My new template";
 
 try
 {
-    await templates.TemplatesByNameDeleteAsync(name);
+    await templates.TemplatesByTemplatenameDeleteAsync(name);
     Console.WriteLine($"Template \"{name}\" deleted.");
     return 0;
 }

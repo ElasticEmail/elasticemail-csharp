@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Deletes the campaign "hello campaign".
 // Required API key access level: ModifyCampaigns
@@ -16,8 +16,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var campaigns = new CampaignsApi(config);
 
@@ -25,7 +25,7 @@ var name = "hello campaign";
 
 try
 {
-    await campaigns.CampaignsByNameDeleteAsync(name);
+    await campaigns.CampaignsByCampaignnameDeleteAsync(name);
     Console.WriteLine($"Campaign \"{name}\" deleted.");
     return 0;
 }

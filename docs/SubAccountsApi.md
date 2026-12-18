@@ -1,120 +1,23 @@
 # ElasticEmail.Api.SubAccountsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**SubaccountsByEmailApikeyGet**](SubAccountsApi.md#subaccountsbyemailapikeyget) | **GET** /subaccounts/{email}/apikey | Get SubAccount ApiKey |
-| [**SubaccountsByEmailCreditsPatch**](SubAccountsApi.md#subaccountsbyemailcreditspatch) | **PATCH** /subaccounts/{email}/credits | Add, Subtract Email Credits |
-| [**SubaccountsByEmailDelete**](SubAccountsApi.md#subaccountsbyemaildelete) | **DELETE** /subaccounts/{email} | Delete SubAccount |
-| [**SubaccountsByEmailGet**](SubAccountsApi.md#subaccountsbyemailget) | **GET** /subaccounts/{email} | Load SubAccount |
-| [**SubaccountsByEmailSettingsEmailPut**](SubAccountsApi.md#subaccountsbyemailsettingsemailput) | **PUT** /subaccounts/{email}/settings/email | Update SubAccount Email Settings |
-| [**SubaccountsGet**](SubAccountsApi.md#subaccountsget) | **GET** /subaccounts | Load SubAccounts |
-| [**SubaccountsPost**](SubAccountsApi.md#subaccountspost) | **POST** /subaccounts | Add SubAccount |
-
-<a id="subaccountsbyemailapikeyget"></a>
-# **SubaccountsByEmailApikeyGet**
-> string SubaccountsByEmailApikeyGet (string email)
-
-Get SubAccount ApiKey
-
-Returns API key token for the specified SubAccount.             The default API key created for the subaccount has a 48-hour expiration period. Required Access Level: ModifySubAccounts
-
-### Example
-```csharp
-using System.Collections.Generic;
-using System.Diagnostics;
-using ElasticEmail.Api;
-using ElasticEmail.Client;
-using ElasticEmail.Model;
-
-namespace Example
-{
-    public class SubaccountsByEmailApikeyGetExample
-    {
-        public static void Main()
-        {
-            Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
-            // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
-
-            var apiInstance = new SubAccountsApi(config);
-            var email = mail@example.com;  // string | Email address of Sub-Account
-
-            try
-            {
-                // Get SubAccount ApiKey
-                string result = apiInstance.SubaccountsByEmailApikeyGet(email);
-                Debug.WriteLine(result);
-            }
-            catch (ApiException  e)
-            {
-                Debug.Print("Exception when calling SubAccountsApi.SubaccountsByEmailApikeyGet: " + e.Message);
-                Debug.Print("Status Code: " + e.ErrorCode);
-                Debug.Print(e.StackTrace);
-            }
-        }
-    }
-}
-```
-
-#### Using the SubaccountsByEmailApikeyGetWithHttpInfo variant
-This returns an ApiResponse object which contains the response data, status code and headers.
-
-```csharp
-try
-{
-    // Get SubAccount ApiKey
-    ApiResponse<string> response = apiInstance.SubaccountsByEmailApikeyGetWithHttpInfo(email);
-    Debug.Write("Status Code: " + response.StatusCode);
-    Debug.Write("Response Headers: " + response.Headers);
-    Debug.Write("Response Body: " + response.Data);
-}
-catch (ApiException e)
-{
-    Debug.Print("Exception when calling SubAccountsApi.SubaccountsByEmailApikeyGetWithHttpInfo: " + e.Message);
-    Debug.Print("Status Code: " + e.ErrorCode);
-    Debug.Print(e.StackTrace);
-}
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **email** | **string** | Email address of Sub-Account |  |
-
-### Return type
-
-**string**
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+| [**SubaccountsByEmailCreditsPatch**](SubAccountsApi.md#subaccountsbyemailcreditspatch) | **PATCH** /subaccounts/{email}/credits | Change Subaccount Credits |
+| [**SubaccountsByEmailDelete**](SubAccountsApi.md#subaccountsbyemaildelete) | **DELETE** /subaccounts/{email} | Request Subaccount Deletion |
+| [**SubaccountsByEmailGet**](SubAccountsApi.md#subaccountsbyemailget) | **GET** /subaccounts/{email} | Load Subaccount |
+| [**SubaccountsByEmailSettingsEmailPatch**](SubAccountsApi.md#subaccountsbyemailsettingsemailpatch) | **PATCH** /subaccounts/{email}/settings/email | Update Subaccount Email Settings |
+| [**SubaccountsGet**](SubAccountsApi.md#subaccountsget) | **GET** /subaccounts | List Subaccounts |
+| [**SubaccountsPost**](SubAccountsApi.md#subaccountspost) | **POST** /subaccounts | Add Subaccount |
 
 <a id="subaccountsbyemailcreditspatch"></a>
 # **SubaccountsByEmailCreditsPatch**
-> void SubaccountsByEmailCreditsPatch (string email, SubaccountEmailCreditsPayload subaccountEmailCreditsPayload)
+> Api5Envelope SubaccountsByEmailCreditsPatch (string email, CreditChange creditChange, string idempotencyKey = null, string xElasticEmailImpersonateAs = null)
 
-Add, Subtract Email Credits
+Change Subaccount Credits
 
-Update email credits of a subaccount by the given amount. Required Access Level: ModifySubAccounts
+Adds or subtracts email credits. When idempotency is enabled, an Idempotency-Key replays the response to a completed matching request. If the result is not confirmed, check the balance before attempting the change again. Required Access Level: ModifySubAccounts
 
 ### Example
 ```csharp
@@ -131,20 +34,23 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new SubAccountsApi(config);
-            var email = mail@example.com;  // string | Email address of Sub-Account
-            var subaccountEmailCreditsPayload = new SubaccountEmailCreditsPayload(); // SubaccountEmailCreditsPayload | Amount of email credits to add or subtract from the current SubAccount email credits pool (positive or negative value)
+            var email = "email_example";  // string | The subaccount's email address.
+            var creditChange = new CreditChange(); // CreditChange | The credit adjustment and optional note.
+            var idempotencyKey = 6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b;  // string | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional) 
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Add, Subtract Email Credits
-                apiInstance.SubaccountsByEmailCreditsPatch(email, subaccountEmailCreditsPayload);
+                // Change Subaccount Credits
+                Api5Envelope result = apiInstance.SubaccountsByEmailCreditsPatch(email, creditChange, idempotencyKey, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -163,8 +69,11 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Add, Subtract Email Credits
-    apiInstance.SubaccountsByEmailCreditsPatchWithHttpInfo(email, subaccountEmailCreditsPayload);
+    // Change Subaccount Credits
+    ApiResponse<Api5Envelope> response = apiInstance.SubaccountsByEmailCreditsPatchWithHttpInfo(email, creditChange, idempotencyKey, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -178,12 +87,14 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **email** | **string** | Email address of Sub-Account |  |
-| **subaccountEmailCreditsPayload** | [**SubaccountEmailCreditsPayload**](SubaccountEmailCreditsPayload.md) | Amount of email credits to add or subtract from the current SubAccount email credits pool (positive or negative value) |  |
+| **email** | **string** | The subaccount&#39;s email address. |  |
+| **creditChange** | [**CreditChange**](CreditChange.md) | The credit adjustment and optional note. |  |
+| **idempotencyKey** | **string** | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | [optional]  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -192,23 +103,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="subaccountsbyemaildelete"></a>
 # **SubaccountsByEmailDelete**
-> void SubaccountsByEmailDelete (string email)
+> Api5Envelope SubaccountsByEmailDelete (string email, string xElasticEmailImpersonateAs = null)
 
-Delete SubAccount
+Request Subaccount Deletion
 
-Deletes specified SubAccount. An email will be sent to confirm this change. Required Access Level: ModifySubAccounts
+Sends a deletion confirmation email for a subaccount belonging to the caller. The subaccount is not deleted by this request; deletion requires confirmation through the email. Required Access Level: ModifySubAccounts
 
 ### Example
 ```csharp
@@ -225,19 +137,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new SubAccountsApi(config);
-            var email = mail@example.com;  // string | Email address of Sub-Account
+            var email = "email_example";  // string | The subaccount's email address.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Delete SubAccount
-                apiInstance.SubaccountsByEmailDelete(email);
+                // Request Subaccount Deletion
+                Api5Envelope result = apiInstance.SubaccountsByEmailDelete(email, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -256,8 +170,11 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Delete SubAccount
-    apiInstance.SubaccountsByEmailDeleteWithHttpInfo(email);
+    // Request Subaccount Deletion
+    ApiResponse<Api5Envelope> response = apiInstance.SubaccountsByEmailDeleteWithHttpInfo(email, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -271,11 +188,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **email** | **string** | Email address of Sub-Account |  |
+| **email** | **string** | The subaccount&#39;s email address. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -284,23 +202,24 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="subaccountsbyemailget"></a>
 # **SubaccountsByEmailGet**
-> SubAccountInfo SubaccountsByEmailGet (string email)
+> SubaccountDetailsApi5Envelope SubaccountsByEmailGet (string email, string xElasticEmailImpersonateAs = null)
 
-Load SubAccount
+Load Subaccount
 
-Returns details for the specified SubAccount. Required Access Level: ViewSubAccounts
+Returns a subaccount belonging to the caller. API keys are not included. Required Access Level: ViewSubAccounts
 
 ### Example
 ```csharp
@@ -317,19 +236,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new SubAccountsApi(config);
-            var email = mail@example.com;  // string | Email address of Sub-Account
+            var email = "email_example";  // string | The subaccount's email address.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load SubAccount
-                SubAccountInfo result = apiInstance.SubaccountsByEmailGet(email);
+                // Load Subaccount
+                SubaccountDetailsApi5Envelope result = apiInstance.SubaccountsByEmailGet(email, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -349,8 +269,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load SubAccount
-    ApiResponse<SubAccountInfo> response = apiInstance.SubaccountsByEmailGetWithHttpInfo(email);
+    // Load Subaccount
+    ApiResponse<SubaccountDetailsApi5Envelope> response = apiInstance.SubaccountsByEmailGetWithHttpInfo(email, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -367,11 +287,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **email** | **string** | Email address of Sub-Account |  |
+| **email** | **string** | The subaccount&#39;s email address. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**SubAccountInfo**](SubAccountInfo.md)
+[**SubaccountDetailsApi5Envelope**](SubaccountDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -380,23 +301,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="subaccountsbyemailsettingsemailput"></a>
-# **SubaccountsByEmailSettingsEmailPut**
-> SubaccountEmailSettings SubaccountsByEmailSettingsEmailPut (string email, SubaccountEmailSettings subaccountEmailSettings)
+<a id="subaccountsbyemailsettingsemailpatch"></a>
+# **SubaccountsByEmailSettingsEmailPatch**
+> SubaccountDetailsApi5Envelope SubaccountsByEmailSettingsEmailPatch (string email, EmailSettingsChanges emailSettingsChanges, string xElasticEmailImpersonateAs = null)
 
-Update SubAccount Email Settings
+Update Subaccount Email Settings
 
-Update SubAccount email settings. Required Access Level: ModifySubAccounts
+Changes selected email settings. Omitted or null fields keep their current values. Required Access Level: ModifySubAccounts
 
 ### Example
 ```csharp
@@ -408,30 +330,31 @@ using ElasticEmail.Model;
 
 namespace Example
 {
-    public class SubaccountsByEmailSettingsEmailPutExample
+    public class SubaccountsByEmailSettingsEmailPatchExample
     {
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new SubAccountsApi(config);
-            var email = "email_example";  // string | 
-            var subaccountEmailSettings = new SubaccountEmailSettings(); // SubaccountEmailSettings | Updated Email Settings
+            var email = "email_example";  // string | The subaccount's email address.
+            var emailSettingsChanges = new EmailSettingsChanges(); // EmailSettingsChanges | The settings to change.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Update SubAccount Email Settings
-                SubaccountEmailSettings result = apiInstance.SubaccountsByEmailSettingsEmailPut(email, subaccountEmailSettings);
+                // Update Subaccount Email Settings
+                SubaccountDetailsApi5Envelope result = apiInstance.SubaccountsByEmailSettingsEmailPatch(email, emailSettingsChanges, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
-                Debug.Print("Exception when calling SubAccountsApi.SubaccountsByEmailSettingsEmailPut: " + e.Message);
+                Debug.Print("Exception when calling SubAccountsApi.SubaccountsByEmailSettingsEmailPatch: " + e.Message);
                 Debug.Print("Status Code: " + e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -440,21 +363,21 @@ namespace Example
 }
 ```
 
-#### Using the SubaccountsByEmailSettingsEmailPutWithHttpInfo variant
+#### Using the SubaccountsByEmailSettingsEmailPatchWithHttpInfo variant
 This returns an ApiResponse object which contains the response data, status code and headers.
 
 ```csharp
 try
 {
-    // Update SubAccount Email Settings
-    ApiResponse<SubaccountEmailSettings> response = apiInstance.SubaccountsByEmailSettingsEmailPutWithHttpInfo(email, subaccountEmailSettings);
+    // Update Subaccount Email Settings
+    ApiResponse<SubaccountDetailsApi5Envelope> response = apiInstance.SubaccountsByEmailSettingsEmailPatchWithHttpInfo(email, emailSettingsChanges, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
-    Debug.Print("Exception when calling SubAccountsApi.SubaccountsByEmailSettingsEmailPutWithHttpInfo: " + e.Message);
+    Debug.Print("Exception when calling SubAccountsApi.SubaccountsByEmailSettingsEmailPatchWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -464,12 +387,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **email** | **string** |  |  |
-| **subaccountEmailSettings** | [**SubaccountEmailSettings**](SubaccountEmailSettings.md) | Updated Email Settings |  |
+| **email** | **string** | The subaccount&#39;s email address. |  |
+| **emailSettingsChanges** | [**EmailSettingsChanges**](EmailSettingsChanges.md) | The settings to change. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**SubaccountEmailSettings**](SubaccountEmailSettings.md)
+[**SubaccountDetailsApi5Envelope**](SubaccountDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -478,23 +402,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="subaccountsget"></a>
 # **SubaccountsGet**
-> List&lt;SubAccountInfo&gt; SubaccountsGet (int? limit = null, int? offset = null)
+> SubaccountDetailsListApi5Envelope SubaccountsGet (int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Load SubAccounts
+List Subaccounts
 
-Returns a list of all your SubAccounts. Required Access Level: ViewSubAccounts
+Returns a page of the caller's subaccounts without API keys. Required Access Level: ViewSubAccounts
 
 ### Example
 ```csharp
@@ -511,20 +436,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new SubAccountsApi(config);
-            var limit = 100;  // int? | Maximum number of returned items. (optional) 
-            var offset = 20;  // int? | How many items should be returned ahead. (optional) 
+            var limit = 50;  // int? | The maximum number of subaccounts to return. (optional)  (default to 50)
+            var offset = 0;  // int? | The number of subaccounts to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load SubAccounts
-                List<SubAccountInfo> result = apiInstance.SubaccountsGet(limit, offset);
+                // List Subaccounts
+                SubaccountDetailsListApi5Envelope result = apiInstance.SubaccountsGet(limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -544,8 +470,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load SubAccounts
-    ApiResponse<List<SubAccountInfo>> response = apiInstance.SubaccountsGetWithHttpInfo(limit, offset);
+    // List Subaccounts
+    ApiResponse<SubaccountDetailsListApi5Envelope> response = apiInstance.SubaccountsGetWithHttpInfo(limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -562,12 +488,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** | Maximum number of returned items. | [optional]  |
-| **offset** | **int?** | How many items should be returned ahead. | [optional]  |
+| **limit** | **int?** | The maximum number of subaccounts to return. | [optional] [default to 50] |
+| **offset** | **int?** | The number of subaccounts to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**List&lt;SubAccountInfo&gt;**](SubAccountInfo.md)
+[**SubaccountDetailsListApi5Envelope**](SubaccountDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -576,23 +503,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="subaccountspost"></a>
 # **SubaccountsPost**
-> SubAccountInfo SubaccountsPost (SubaccountPayload subaccountPayload)
+> SubaccountCreatedApi5Envelope SubaccountsPost (SubaccountToAdd subaccountToAdd, string xElasticEmailImpersonateAs = null)
 
-Add SubAccount
+Add Subaccount
 
-Add a new SubAccount to your Account. To receive an access token for this SubAccount, make a POST security/apikeys request using the 'subaccount' parameter.             The default API key created for the subaccount has a 48-hour expiration period. Required Access Level: ModifySubAccounts
+Creates a subaccount and returns its newly created default API key. The key normally expires after 48 hours; the parent account's settings can change that expiry. API v5 does not provide a later key retrieval operation, but legacy API operations may still return the same key. The new API key is limited to access levels held by the calling key. Creation also creates SMTP credentials and requires the caller to hold SendHttp. Required Access Level: ModifySubAccounts
 
 ### Example
 ```csharp
@@ -609,19 +537,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new SubAccountsApi(config);
-            var subaccountPayload = new SubaccountPayload(); // SubaccountPayload | 
+            var subaccountToAdd = new SubaccountToAdd(); // SubaccountToAdd | The subaccount to create.
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Add SubAccount
-                SubAccountInfo result = apiInstance.SubaccountsPost(subaccountPayload);
+                // Add Subaccount
+                SubaccountCreatedApi5Envelope result = apiInstance.SubaccountsPost(subaccountToAdd, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -641,8 +570,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Add SubAccount
-    ApiResponse<SubAccountInfo> response = apiInstance.SubaccountsPostWithHttpInfo(subaccountPayload);
+    // Add Subaccount
+    ApiResponse<SubaccountCreatedApi5Envelope> response = apiInstance.SubaccountsPostWithHttpInfo(subaccountToAdd, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -659,11 +588,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **subaccountPayload** | [**SubaccountPayload**](SubaccountPayload.md) |  |  |
+| **subaccountToAdd** | [**SubaccountToAdd**](SubaccountToAdd.md) | The subaccount to create. |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**SubAccountInfo**](SubAccountInfo.md)
+[**SubaccountCreatedApi5Envelope**](SubaccountCreatedApi5Envelope.md)
 
 ### Authorization
 
@@ -672,13 +602,14 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

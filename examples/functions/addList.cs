@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Creates the list "Best contacts" with one existing contact in it.
 // Required API key access level: ModifyContacts
@@ -16,21 +16,21 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var lists = new ListsApi(config);
 
-var listPayload = new ListPayload(
-    listName: "Best contacts",
+var listPayload = new ListToAdd(
+    name: "Best contacts",
     allowUnsubscribe: true,
     emails: new List<string> { "johnsmith@domain.com" }
 );
 
 try
 {
-    ContactsList result = await lists.ListsPostAsync(listPayload);
-    Console.WriteLine(result.ToJson());
+    ListContactChangesApi5Envelope result = await lists.ListsPostAsync(listPayload);
+    Console.WriteLine(result.Data.ToJson());
     return 0;
 }
 catch (ApiException e)

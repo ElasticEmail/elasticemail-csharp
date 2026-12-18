@@ -12,7 +12,7 @@ A list is a named group of contacts. Campaigns and bulk sends can target one or 
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `addList.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `addList.cs`. Its first line, `#:package ElasticEmail@5.0.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -41,12 +41,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 ```
 
-Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v4`:
+Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v5`:
 
 ```csharp
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 ```
 
 Create an instance of `ListsApi`:
@@ -58,20 +58,20 @@ var lists = new ListsApi(config);
 Describe the list. `emails` takes contacts that already exist on your account:
 
 ```csharp
-var listPayload = new ListPayload(
-    listName: "Best contacts",
+var listPayload = new ListToAdd(
+    name: "Best contacts",
     allowUnsubscribe: true,
     emails: new List<string> { "johnsmith@domain.com" }
 );
 ```
 
-Call `ListsPostAsync` and print the new list. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `ListsPostAsync` and print the new list and its contacts from `Data`. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
-    ContactsList result = await lists.ListsPostAsync(listPayload);
-    Console.WriteLine(result.ToJson());
+    ListContactChangesApi5Envelope result = await lists.ListsPostAsync(listPayload);
+    Console.WriteLine(result.Data.ToJson());
     return 0;
 }
 catch (ApiException e)
@@ -84,7 +84,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Creates the list "Best contacts" with one existing contact in it.
 // Required API key access level: ModifyContacts
@@ -102,21 +102,21 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var lists = new ListsApi(config);
 
-var listPayload = new ListPayload(
-    listName: "Best contacts",
+var listPayload = new ListToAdd(
+    name: "Best contacts",
     allowUnsubscribe: true,
     emails: new List<string> { "johnsmith@domain.com" }
 );
 
 try
 {
-    ContactsList result = await lists.ListsPostAsync(listPayload);
-    Console.WriteLine(result.ToJson());
+    ListContactChangesApi5Envelope result = await lists.ListsPostAsync(listPayload);
+    Console.WriteLine(result.Data.ToJson());
     return 0;
 }
 catch (ApiException e)

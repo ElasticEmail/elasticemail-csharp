@@ -1,25 +1,26 @@
 # ElasticEmail.Api.DomainsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**DomainsByDomainDelete**](DomainsApi.md#domainsbydomaindelete) | **DELETE** /domains/{domain} | Delete Domain |
+| [**DomainsByDomainDkimPost**](DomainsApi.md#domainsbydomaindkimpost) | **POST** /domains/{domain}/dkim | Generate DKIM Keys |
 | [**DomainsByDomainGet**](DomainsApi.md#domainsbydomainget) | **GET** /domains/{domain} | Load Domain |
 | [**DomainsByDomainPut**](DomainsApi.md#domainsbydomainput) | **PUT** /domains/{domain} | Update Domain |
-| [**DomainsByDomainRestrictedGet**](DomainsApi.md#domainsbydomainrestrictedget) | **GET** /domains/{domain}/restricted | Check for domain restriction |
+| [**DomainsByDomainRestrictedGet**](DomainsApi.md#domainsbydomainrestrictedget) | **GET** /domains/{domain}/restricted | Check Domain Restriction |
 | [**DomainsByDomainVerificationPut**](DomainsApi.md#domainsbydomainverificationput) | **PUT** /domains/{domain}/verification | Verify Domain |
-| [**DomainsByEmailDefaultPatch**](DomainsApi.md#domainsbyemaildefaultpatch) | **PATCH** /domains/{email}/default | Set Default |
-| [**DomainsGet**](DomainsApi.md#domainsget) | **GET** /domains | Load Domains |
+| [**DomainsByEmailDefaultPatch**](DomainsApi.md#domainsbyemaildefaultpatch) | **PATCH** /domains/{email}/default | Set Default Sender |
+| [**DomainsGet**](DomainsApi.md#domainsget) | **GET** /domains | List Domains |
 | [**DomainsPost**](DomainsApi.md#domainspost) | **POST** /domains | Add Domain |
 
 <a id="domainsbydomaindelete"></a>
 # **DomainsByDomainDelete**
-> void DomainsByDomainDelete (string domain)
+> DomainDetailsApi5Envelope DomainsByDomainDelete (string domain, string xElasticEmailImpersonateAs = null)
 
 Delete Domain
 
-Deletes configured domain from Account. Required Access Level: ModifySettings
+Removes the domain from the account, along with any tracking certificate it holds. Required Access Level: ModifySettings
 
 ### Example
 ```csharp
@@ -36,19 +37,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new DomainsApi(config);
-            var domain = "domain_example";  // string | Name of the given domain
+            var domain = "domain_example";  // string | Domain name, e.g. example.com
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Delete Domain
-                apiInstance.DomainsByDomainDelete(domain);
+                DomainDetailsApi5Envelope result = apiInstance.DomainsByDomainDelete(domain, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -68,7 +71,10 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete Domain
-    apiInstance.DomainsByDomainDeleteWithHttpInfo(domain);
+    ApiResponse<DomainDetailsApi5Envelope> response = apiInstance.DomainsByDomainDeleteWithHttpInfo(domain, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -82,11 +88,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **domain** | **string** | Name of the given domain |  |
+| **domain** | **string** | Domain name, e.g. example.com |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-void (empty response body)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -95,23 +102,125 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="domainsbydomaindkimpost"></a>
+# **DomainsByDomainDkimPost**
+> DomainDkimRecordApi5Envelope DomainsByDomainDkimPost (string domain, string selector = null, string xElasticEmailImpersonateAs = null)
+
+Generate DKIM Keys
+
+Generates a DKIM key pair for the domain and returns the record to publish. A domain added without one needs this before it can be DKIM signed. Required Access Level: ModifySettings
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using ElasticEmail.Api;
+using ElasticEmail.Client;
+using ElasticEmail.Model;
+
+namespace Example
+{
+    public class DomainsByDomainDkimPostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.elasticemail.com/v5";
+            // Configure API key authorization: apikey
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
+
+            var apiInstance = new DomainsApi(config);
+            var domain = "domain_example";  // string | Domain name, e.g. example.com
+            var selector = "\"api\"";  // string | DKIM selector the record is published under. Defaults to \"api\". (optional)  (default to "api")
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
+
+            try
+            {
+                // Generate DKIM Keys
+                DomainDkimRecordApi5Envelope result = apiInstance.DomainsByDomainDkimPost(domain, selector, xElasticEmailImpersonateAs);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DomainsApi.DomainsByDomainDkimPost: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the DomainsByDomainDkimPostWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Generate DKIM Keys
+    ApiResponse<DomainDkimRecordApi5Envelope> response = apiInstance.DomainsByDomainDkimPostWithHttpInfo(domain, selector, xElasticEmailImpersonateAs);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling DomainsApi.DomainsByDomainDkimPostWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **domain** | **string** | Domain name, e.g. example.com |  |
+| **selector** | **string** | DKIM selector the record is published under. Defaults to \&quot;api\&quot;. | [optional] [default to &quot;api&quot;] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
+### Return type
+
+[**DomainDkimRecordApi5Envelope**](DomainDkimRecordApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="domainsbydomainget"></a>
 # **DomainsByDomainGet**
-> DomainData DomainsByDomainGet (string domain)
+> DomainDetailsApi5Envelope DomainsByDomainGet (string domain, string xElasticEmailImpersonateAs = null)
 
 Load Domain
 
-Retrieve a domain configured for this Account. Required Access Level: ViewSettings
+Returns a domain configured for the account, including which DNS records still need fixing. Required Access Level: ViewSettings
 
 ### Example
 ```csharp
@@ -128,19 +237,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new DomainsApi(config);
-            var domain = "domain_example";  // string | Name of the given domain
+            var domain = "domain_example";  // string | Domain name, e.g. example.com
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Load Domain
-                DomainData result = apiInstance.DomainsByDomainGet(domain);
+                DomainDetailsApi5Envelope result = apiInstance.DomainsByDomainGet(domain, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -161,7 +271,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Load Domain
-    ApiResponse<DomainData> response = apiInstance.DomainsByDomainGetWithHttpInfo(domain);
+    ApiResponse<DomainDetailsApi5Envelope> response = apiInstance.DomainsByDomainGetWithHttpInfo(domain, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -178,11 +288,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **domain** | **string** | Name of the given domain |  |
+| **domain** | **string** | Domain name, e.g. example.com |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**DomainData**](DomainData.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -191,23 +302,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="domainsbydomainput"></a>
 # **DomainsByDomainPut**
-> DomainDetail DomainsByDomainPut (string domain, DomainUpdatePayload domainUpdatePayload)
+> DomainDetailsApi5Envelope DomainsByDomainPut (string domain, DomainToUpdate domainToUpdate, string xElasticEmailImpersonateAs = null)
 
 Update Domain
 
-Updates the specified domain. Required Access Level: ModifySettings
+Updates the domain's bounce handling and tracking certificate. Required Access Level: ModifySettings
 
 ### Example
 ```csharp
@@ -224,20 +336,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new DomainsApi(config);
-            var domain = "domain_example";  // string | Name of the given domain
-            var domainUpdatePayload = new DomainUpdatePayload(); // DomainUpdatePayload | Updated Domain resource
+            var domain = "domain_example";  // string | Domain name, e.g. example.com
+            var domainToUpdate = new DomainToUpdate(); // DomainToUpdate | Values to apply
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Update Domain
-                DomainDetail result = apiInstance.DomainsByDomainPut(domain, domainUpdatePayload);
+                DomainDetailsApi5Envelope result = apiInstance.DomainsByDomainPut(domain, domainToUpdate, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -258,7 +371,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Update Domain
-    ApiResponse<DomainDetail> response = apiInstance.DomainsByDomainPutWithHttpInfo(domain, domainUpdatePayload);
+    ApiResponse<DomainDetailsApi5Envelope> response = apiInstance.DomainsByDomainPutWithHttpInfo(domain, domainToUpdate, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -275,12 +388,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **domain** | **string** | Name of the given domain |  |
-| **domainUpdatePayload** | [**DomainUpdatePayload**](DomainUpdatePayload.md) | Updated Domain resource |  |
+| **domain** | **string** | Domain name, e.g. example.com |  |
+| **domainToUpdate** | [**DomainToUpdate**](DomainToUpdate.md) | Values to apply |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**DomainDetail**](DomainDetail.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -289,23 +403,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="domainsbydomainrestrictedget"></a>
 # **DomainsByDomainRestrictedGet**
-> bool DomainsByDomainRestrictedGet (string domain)
+> DomainRestrictionApi5Envelope DomainsByDomainRestrictedGet (string domain, string xElasticEmailImpersonateAs = null)
 
-Check for domain restriction
+Check Domain Restriction
 
-Checking if domain is from free provider, or restricted. Required Access Level: ViewSettings
+Says whether a domain may be used as a sending domain at all, before trying to add it. Free providers such as gmail.com are restricted. Required Access Level: ViewSettings
 
 ### Example
 ```csharp
@@ -322,19 +437,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new DomainsApi(config);
-            var domain = "domain_example";  // string | Name of the given domain
+            var domain = "domain_example";  // string | Domain name, e.g. example.com
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Check for domain restriction
-                bool result = apiInstance.DomainsByDomainRestrictedGet(domain);
+                // Check Domain Restriction
+                DomainRestrictionApi5Envelope result = apiInstance.DomainsByDomainRestrictedGet(domain, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -354,8 +470,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Check for domain restriction
-    ApiResponse<bool> response = apiInstance.DomainsByDomainRestrictedGetWithHttpInfo(domain);
+    // Check Domain Restriction
+    ApiResponse<DomainRestrictionApi5Envelope> response = apiInstance.DomainsByDomainRestrictedGetWithHttpInfo(domain, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -372,11 +488,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **domain** | **string** | Name of the given domain |  |
+| **domain** | **string** | Domain name, e.g. example.com |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-**bool**
+[**DomainRestrictionApi5Envelope**](DomainRestrictionApi5Envelope.md)
 
 ### Authorization
 
@@ -385,23 +502,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="domainsbydomainverificationput"></a>
 # **DomainsByDomainVerificationPut**
-> DomainData DomainsByDomainVerificationPut (string domain, string body)
+> DomainDetailsApi5Envelope DomainsByDomainVerificationPut (string domain, DomainTrackingType? trackingType = null, string xElasticEmailImpersonateAs = null)
 
 Verify Domain
 
-Verifies that required DNS records exist for specified domain. Required Access Level: ModifySettings
+Re-checks the domain's DNS records and returns what is still missing. Call it after publishing the records; verification is not automatic. Required Access Level: ModifySettings
 
 ### Example
 ```csharp
@@ -418,20 +536,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new DomainsApi(config);
-            var domain = "domain_example";  // string | Name of the given domain
-            var body = "body_example";  // string | Tracking type used in the Tracking verification
+            var domain = "domain_example";  // string | Domain name, e.g. example.com
+            var trackingType = (DomainTrackingType) "None";  // DomainTrackingType? | Tracking set-up to verify against (optional) 
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Verify Domain
-                DomainData result = apiInstance.DomainsByDomainVerificationPut(domain, body);
+                DomainDetailsApi5Envelope result = apiInstance.DomainsByDomainVerificationPut(domain, trackingType, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -452,7 +571,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Verify Domain
-    ApiResponse<DomainData> response = apiInstance.DomainsByDomainVerificationPutWithHttpInfo(domain, body);
+    ApiResponse<DomainDetailsApi5Envelope> response = apiInstance.DomainsByDomainVerificationPutWithHttpInfo(domain, trackingType, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -469,12 +588,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **domain** | **string** | Name of the given domain |  |
-| **body** | **string** | Tracking type used in the Tracking verification |  |
+| **domain** | **string** | Domain name, e.g. example.com |  |
+| **trackingType** | **DomainTrackingType?** | Tracking set-up to verify against | [optional]  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**DomainData**](DomainData.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -482,24 +602,25 @@ catch (ApiException e)
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="domainsbyemaildefaultpatch"></a>
 # **DomainsByEmailDefaultPatch**
-> DomainDetail DomainsByEmailDefaultPatch (string email)
+> DomainDetailsApi5Envelope DomainsByEmailDefaultPatch (string email, string xElasticEmailImpersonateAs = null)
 
-Set Default
+Set Default Sender
 
-Sets a verified email address as default sender. Required Access Level: ModifySettings
+Makes this address the account's default sender. Its domain must already be verified on the account. Required Access Level: ModifySettings
 
 ### Example
 ```csharp
@@ -516,19 +637,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new DomainsApi(config);
-            var email = "email_example";  // string | Default email sender, example: mail@yourdomain.com
+            var email = "email_example";  // string | Address to send from by default, e.g. mail@example.com
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Set Default
-                DomainDetail result = apiInstance.DomainsByEmailDefaultPatch(email);
+                // Set Default Sender
+                DomainDetailsApi5Envelope result = apiInstance.DomainsByEmailDefaultPatch(email, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -548,8 +670,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Set Default
-    ApiResponse<DomainDetail> response = apiInstance.DomainsByEmailDefaultPatchWithHttpInfo(email);
+    // Set Default Sender
+    ApiResponse<DomainDetailsApi5Envelope> response = apiInstance.DomainsByEmailDefaultPatchWithHttpInfo(email, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -566,11 +688,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **email** | **string** | Default email sender, example: mail@yourdomain.com |  |
+| **email** | **string** | Address to send from by default, e.g. mail@example.com |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**DomainDetail**](DomainDetail.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -579,23 +702,24 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="domainsget"></a>
 # **DomainsGet**
-> List&lt;DomainDetail&gt; DomainsGet ()
+> DomainDetailsListApi5Envelope DomainsGet (int? limit = null, int? offset = null, string xElasticEmailImpersonateAs = null)
 
-Load Domains
+List Domains
 
-Returns a list of all domains configured for this Account. Required Access Level: ViewSettings
+Returns every domain configured for the account, each with the state of its DNS records. Required Access Level: ViewSettings
 
 ### Example
 ```csharp
@@ -612,18 +736,21 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new DomainsApi(config);
+            var limit = 50;  // int? | How many domains to return. (optional)  (default to 50)
+            var offset = 0;  // int? | How many domains to skip. (optional)  (default to 0)
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
-                // Load Domains
-                List<DomainDetail> result = apiInstance.DomainsGet();
+                // List Domains
+                DomainDetailsListApi5Envelope result = apiInstance.DomainsGet(limit, offset, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -643,8 +770,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Load Domains
-    ApiResponse<List<DomainDetail>> response = apiInstance.DomainsGetWithHttpInfo();
+    // List Domains
+    ApiResponse<DomainDetailsListApi5Envelope> response = apiInstance.DomainsGetWithHttpInfo(limit, offset, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -658,10 +785,16 @@ catch (ApiException e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **limit** | **int?** | How many domains to return. | [optional] [default to 50] |
+| **offset** | **int?** | How many domains to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
+
 ### Return type
 
-[**List&lt;DomainDetail&gt;**](DomainDetail.md)
+[**DomainDetailsListApi5Envelope**](DomainDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -670,23 +803,24 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="domainspost"></a>
 # **DomainsPost**
-> DomainDetail DomainsPost (DomainPayload domainPayload)
+> DomainDetailsApi5Envelope DomainsPost (DomainToAdd domainToAdd, string xElasticEmailImpersonateAs = null)
 
 Add Domain
 
-Add new domain to Account. Required Access Level: ModifySettings
+Adds a sending domain to the account. The domain cannot send until its DNS records are published and verified, which the response's blockers and next steps describe. Required Access Level: ModifySettings
 
 ### Example
 ```csharp
@@ -703,19 +837,20 @@ namespace Example
         public static void Main()
         {
             Configuration config = new Configuration();
-            config.BasePath = "https://api.elasticemail.com/v4";
+            config.BasePath = "https://api.elasticemail.com/v5";
             // Configure API key authorization: apikey
-            config.AddApiKey("X-ElasticEmail-ApiKey", "YOUR_API_KEY");
+            config.AddApiKey("X-Auth-Token", "YOUR_API_KEY");
             // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("X-ElasticEmail-ApiKey", "Bearer");
+            // config.AddApiKeyPrefix("X-Auth-Token", "Bearer");
 
             var apiInstance = new DomainsApi(config);
-            var domainPayload = new DomainPayload(); // DomainPayload | Domain to add
+            var domainToAdd = new DomainToAdd(); // DomainToAdd | Domain to add
+            var xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example";  // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional) 
 
             try
             {
                 // Add Domain
-                DomainDetail result = apiInstance.DomainsPost(domainPayload);
+                DomainDetailsApi5Envelope result = apiInstance.DomainsPost(domainToAdd, xElasticEmailImpersonateAs);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -736,7 +871,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add Domain
-    ApiResponse<DomainDetail> response = apiInstance.DomainsPostWithHttpInfo(domainPayload);
+    ApiResponse<DomainDetailsApi5Envelope> response = apiInstance.DomainsPostWithHttpInfo(domainToAdd, xElasticEmailImpersonateAs);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -753,11 +888,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **domainPayload** | [**DomainPayload**](DomainPayload.md) | Domain to add |  |
+| **domainToAdd** | [**DomainToAdd**](DomainToAdd.md) | Domain to add |  |
+| **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional]  |
 
 ### Return type
 
-[**DomainDetail**](DomainDetail.md)
+[**DomainDetailsApi5Envelope**](DomainDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -766,13 +902,14 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

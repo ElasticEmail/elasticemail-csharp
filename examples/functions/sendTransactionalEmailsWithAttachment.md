@@ -8,7 +8,7 @@ This guide shows how to send a transactional email with a file attached using th
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `sendTransactionalEmailsWithAttachment.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `sendTransactionalEmailsWithAttachment.cs`. Its first line, `#:package ElasticEmail@5.0.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -39,12 +39,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 ```
 
-Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v4`:
+Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v5`:
 
 ```csharp
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 ```
 
 Create an instance of `EmailsApi`:
@@ -53,7 +53,7 @@ Create an instance of `EmailsApi`:
 var emails = new EmailsApi(config);
 ```
 
-Read the file to attach. This example looks for `invoice.pdf` in the current folder; put any PDF there, or change the path:
+Open the file to attach. This example looks for `invoice.pdf` in the current folder; put any PDF there, or change the path:
 
 ```csharp
 var attachmentPath = "invoice.pdf";
@@ -62,26 +62,22 @@ if (!File.Exists(attachmentPath))
     Console.Error.WriteLine($"Attachment not found: {Path.GetFullPath(attachmentPath)}");
     return 1;
 }
-var attachmentBytes = await File.ReadAllBytesAsync(attachmentPath);
+await using var attachment = File.OpenRead(attachmentPath);
 ```
 
-Describe the message with an HTML and a plain-text body, and add the file to `attachments`. The library sends the bytes base64-encoded for you. The `from` address must use a domain you've [verified](https://docs.elasticemail.com/docs/verify-domain).
+Describe the message with an HTML and a plain-text body. The file isn't part of the message: the library sends it next to the message as a multipart upload, with its file name. The `from` address must use a domain you've [verified](https://docs.elasticemail.com/docs/verify-domain).
 
 ```csharp
-var message = new EmailTransactionalMessageData(
-    recipients: new TransactionalRecipient(to: new List<string> { "johnsmith@domain.com" }),
+var message = new TransactionalEmail(
+    recipients: new TransactionalEmailRecipients(to: new List<string> { "johnsmith@domain.com" }),
     content: new EmailContent(
         from: "myemail@domain.com",
         replyTo: "myemail@domain.com",
         subject: "Example transactional email with attachment",
-        body: new List<BodyPart>
+        body: new List<EmailBodyPart>
         {
-            new BodyPart(BodyContentType.HTML, "<strong>Your invoice is attached.</strong>", "utf-8"),
-            new BodyPart(BodyContentType.PlainText, "Your invoice is attached.", "utf-8")
-        },
-        attachments: new List<MessageAttachment>
-        {
-            new MessageAttachment(binaryContent: attachmentBytes, name: "invoice.pdf", contentType: "application/pdf")
+            new EmailBodyPart(EmailBodyType.Html, "<strong>Your invoice is attached.</strong>", "utf-8"),
+            new EmailBodyPart(EmailBodyType.PlainText, "Your invoice is attached.", "utf-8")
         }
     )
 );
@@ -93,13 +89,14 @@ Create an `Idempotency-Key` for this send. If the request times out, retry it wi
 var idempotencyKey = Guid.NewGuid().ToString();
 ```
 
-Call `EmailsTransactionalPostAsync` with the message and the key, and print the IDs. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `EmailsTransactionalWithAttachmentsPostAsync` with the message, the files to attach and the key, and print the IDs from `Data`. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
-    EmailSend result = await emails.EmailsTransactionalPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    EmailSendResult result = (await emails.EmailsTransactionalWithAttachmentsPostAsync(
+        message, new List<Stream> { attachment }, idempotencyKey)).Data;
+    Console.WriteLine($"Sent. TransactionID: {result.TransactionId}, MessageID: {result.MessageId}, Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)
@@ -112,7 +109,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Sends a transactional email with invoice.pdf (from the current folder) attached.
 // Passes an Idempotency-Key so a retry can't send the email twice.
@@ -131,8 +128,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var emails = new EmailsApi(config);
 
@@ -142,22 +139,18 @@ if (!File.Exists(attachmentPath))
     Console.Error.WriteLine($"Attachment not found: {Path.GetFullPath(attachmentPath)}");
     return 1;
 }
-var attachmentBytes = await File.ReadAllBytesAsync(attachmentPath);
+await using var attachment = File.OpenRead(attachmentPath);
 
-var message = new EmailTransactionalMessageData(
-    recipients: new TransactionalRecipient(to: new List<string> { "johnsmith@domain.com" }),
+var message = new TransactionalEmail(
+    recipients: new TransactionalEmailRecipients(to: new List<string> { "johnsmith@domain.com" }),
     content: new EmailContent(
         from: "myemail@domain.com",
         replyTo: "myemail@domain.com",
         subject: "Example transactional email with attachment",
-        body: new List<BodyPart>
+        body: new List<EmailBodyPart>
         {
-            new BodyPart(BodyContentType.HTML, "<strong>Your invoice is attached.</strong>", "utf-8"),
-            new BodyPart(BodyContentType.PlainText, "Your invoice is attached.", "utf-8")
-        },
-        attachments: new List<MessageAttachment>
-        {
-            new MessageAttachment(binaryContent: attachmentBytes, name: "invoice.pdf", contentType: "application/pdf")
+            new EmailBodyPart(EmailBodyType.Html, "<strong>Your invoice is attached.</strong>", "utf-8"),
+            new EmailBodyPart(EmailBodyType.PlainText, "Your invoice is attached.", "utf-8")
         }
     )
 );
@@ -166,8 +159,9 @@ var idempotencyKey = Guid.NewGuid().ToString();
 
 try
 {
-    EmailSend result = await emails.EmailsTransactionalPostAsync(message, idempotencyKey);
-    Console.WriteLine($"Sent. TransactionID: {result.TransactionID}, MessageID: {result.MessageID}, Idempotency-Key: {idempotencyKey}");
+    EmailSendResult result = (await emails.EmailsTransactionalWithAttachmentsPostAsync(
+        message, new List<Stream> { attachment }, idempotencyKey)).Data;
+    Console.WriteLine($"Sent. TransactionID: {result.TransactionId}, MessageID: {result.MessageId}, Idempotency-Key: {idempotencyKey}");
     return 0;
 }
 catch (ApiException e)

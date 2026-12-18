@@ -12,7 +12,7 @@ A list is a named group of contacts. Campaigns and bulk sends can target one or 
 
 Install the [.NET SDK](https://dotnet.microsoft.com/download) 10 or later.
 
-Create a file named `deleteList.cs`. Its first line, `#:package ElasticEmail@4.5.2`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
+Create a file named `deleteList.cs`. Its first line, `#:package ElasticEmail@5.0.0`, tells `dotnet run` to download the `ElasticEmail` package from NuGet, so you don't need a project file.
 
 Set your API key in the `ELASTICEMAIL_API_KEY` environment variable. Create the key in your [API settings](https://docs.elasticemail.com/docs/create-api-key) with the access level above:
 
@@ -41,12 +41,12 @@ if (string.IsNullOrEmpty(apiKey))
 }
 ```
 
-Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v4`:
+Configure the client. `BasePath` is optional and defaults to `https://api.elasticemail.com/v5`:
 
 ```csharp
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 ```
 
 Create an instance of `ListsApi`:
@@ -61,12 +61,12 @@ Name the list to delete:
 var name = "Best contacts";
 ```
 
-Call `ListsByNameDeleteAsync`. The contacts in the list stay on your account. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
+Call `ListsByListnameDeleteAsync`. The contacts in the list stay on your account. Errors from the API arrive as an `ApiException`, with the HTTP status in `ErrorCode`:
 
 ```csharp
 try
 {
-    await lists.ListsByNameDeleteAsync(name);
+    await lists.ListsByListnameDeleteAsync(name);
     Console.WriteLine($"List \"{name}\" deleted.");
     return 0;
 }
@@ -80,7 +80,7 @@ catch (ApiException e)
 ## The whole code to copy and paste
 
 ```csharp
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Deletes the list "Best contacts". The contacts in it stay on your account.
 // Required API key access level: ModifyContacts
@@ -98,8 +98,8 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var lists = new ListsApi(config);
 
@@ -107,7 +107,7 @@ var name = "Best contacts";
 
 try
 {
-    await lists.ListsByNameDeleteAsync(name);
+    await lists.ListsByListnameDeleteAsync(name);
     Console.WriteLine($"List \"{name}\" deleted.");
     return 0;
 }

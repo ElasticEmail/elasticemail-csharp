@@ -1,4 +1,4 @@
-#:package ElasticEmail@4.5.2
+#:package ElasticEmail@5.0.0
 
 // Loads delivery statistics for each channel, up to 100 at a time.
 // Required API key access level: ViewChannels
@@ -16,15 +16,15 @@ if (string.IsNullOrEmpty(apiKey))
 }
 
 var config = new Configuration();
-config.BasePath = "https://api.elasticemail.com/v4";
-config.ApiKey.Add("X-ElasticEmail-ApiKey", apiKey);
+config.BasePath = "https://api.elasticemail.com/v5";
+config.ApiKey.Add("X-Auth-Token", apiKey);
 
 var statistics = new StatisticsApi(config);
 
 try
 {
-    List<ChannelLogStatusSummary> result = await statistics.StatisticsChannelsGetAsync(limit: 100, offset: 0);
-    foreach (var channel in result)
+    ChannelStatisticsSummaryListApi5Envelope result = await statistics.StatisticsChannelsGetAsync(limit: 100, offset: 0);
+    foreach (var channel in result.Data)
     {
         Console.WriteLine($"{channel.ChannelName}: {channel.Recipients} recipients, {channel.Delivered} delivered, {channel.Opened} opened, {channel.Clicked} clicked");
     }
